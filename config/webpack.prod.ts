@@ -10,7 +10,7 @@ const UglifyJsPlugin = require('uglifyjs-webpack-plugin')
 module.exports = merge(common, {
   mode: "production",
   output: {
-    path: path.resolve(__dirname, "../../../public_html"),
+    path: path.resolve(__dirname, "../../../laddergame.johnsikstri.com/public_html"),
   },
   plugins: [
     new BrotliPlugin({
