@@ -38,7 +38,7 @@ module.exports = {
             const packageName = module.context.match(/[\\/]node_modules[\\/](.*?)([\\/]|$)/)[1];
 
             // npm package names are URL-safe, but some servers don't like @ symbols
-            return `npmpackage.${packageName.replace('@', '')}`;
+            return `package.${packageName.replace('@', '')}`;
           },
         },
       },
