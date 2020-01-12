@@ -4,7 +4,7 @@ const common = require("./webpack.common");
 const merge = require("webpack-merge");
 const BrotliPlugin = require("brotli-webpack-plugin");
 const TerserPlugin = require("terser-webpack-plugin");
-const UglifyJsPlugin = require('uglifyjs-webpack-plugin')
+const UglifyJsPlugin = require('uglifyjs-webpack-plugin');
 
 
 module.exports = merge(common, {
