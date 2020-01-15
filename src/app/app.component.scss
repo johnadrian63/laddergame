@@ -1,3 +1,12 @@
 td {
-  border: solid 1px #333 !important;
+  border: dotted 1px #333 !important;
+  height: 1em;
+}
+
+.dropdown-menu {
+  min-width: 0 !important;
+}
+
+.dropdown-item {
+  cursor: pointer;
 }
