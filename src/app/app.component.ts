@@ -2,6 +2,7 @@ import * as _ from "lodash";
 import { Component, ElementRef, ViewChild } from "@angular/core";
 import { NgbModal, ModalDismissReasons } from "@ng-bootstrap/ng-bootstrap";
 import { Player } from "../types/player";
+import { AppService } from "./app.service";
 
 @Component({
   selector: 'app-root',
@@ -14,16 +15,19 @@ export class AppComponent {
   name: string;
   rungColor: string;
   private id: number = 0;
-  constructor(public modalService: NgbModal) {
+  constructor(public modalService: NgbModal,
+              private appService: AppService) {
   }
 
   open(): void {
-    this.modalService.open(this.setupModal);
+    this.modalService.open(this.setupModal, {
+    });
   }
 
   addPlayer(): void {
+    this.id += 1;
     this.playerList.push({
-      id: this.id++,
+      id: this.id,
       name: this.name,
       rungColor: this.rungColor
     });
@@ -45,6 +49,27 @@ export class AppComponent {
 
   getPlayerJson(): string {
     return JSON.stringify(this.getPlayerList());
+  }
+
+  isStepOne(): boolean {
+    return this.appService.isStepOne();
+  }
+
+  isStepTwo(): boolean {
+    return this.appService.isStepTwo();
+  }
+
+  getCurrentStep(): number {
+    return this.appService.getCurrentStep();
+  }
+
+  goNext(): void {
+    this.appService.goNext();
+  }
+
+  goBack(): void {
+
+    this.appService.goBack();
   }
 
   getData(): any[] {

@@ -3,3 +3,10 @@ td {
   height: 1em;
 }
 
+.dropdown-menu {
+  min-width: 0 !important;
+}
+
+.dropdown-item {
+  cursor: pointer;
+}
