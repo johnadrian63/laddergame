@@ -87,6 +87,12 @@ module.exports = {
             loader: "file-loader"
           }
         ]
+      },
+      {
+        test: /\.(ts|js)$/,
+        loaders: [
+          "angular-router-loader"
+        ]
       }
     ]
   },

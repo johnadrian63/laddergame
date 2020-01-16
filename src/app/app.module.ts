@@ -1,10 +1,8 @@
 import { BrowserModule } from "@angular/platform-browser";
+import { RouterModule } from "@angular/router";
 import { NgModule } from "@angular/core";
-import { FormsModule } from "@angular/forms";
-import { NgbModule } from "@ng-bootstrap/ng-bootstrap";
-import { ColorPickerModule } from "ngx-color-picker";
 import { AppComponent } from "./app.component";
-import { AppService } from "./app.service";
+import { AppRouteModule } from "./app-route.module";
 
 @NgModule({
   declarations: [
@@ -12,13 +10,11 @@ import { AppService } from "./app.service";
   ],
   imports: [
     BrowserModule,
-    NgbModule,
-    FormsModule,
-    ColorPickerModule
+    RouterModule,
+    AppRouteModule,
   ],
-  providers: [
-    AppService
-  ],
-  bootstrap: [AppComponent]
+  bootstrap: [
+    AppComponent
+  ]
 })
 export class AppModule { }
