@@ -13,6 +13,9 @@ import { AppRouteModule } from "./app-route.module";
     RouterModule,
     AppRouteModule,
   ],
+  exports: [
+    BrowserModule
+  ],
   bootstrap: [
     AppComponent
   ]

@@ -1,0 +1,62 @@
+import * as _ from "lodash";
+import { Injectable } from "@angular/core";
+@Injectable()
+export class RungGeneratorService {
+
+}
+
+export const rungGenerator = (list) => {
+  const totalList = list.length;
+  const totalListByIndex = totalList - 1;
+  let baseIndex;
+  const NUMBER_OF_ITEMS_TO_BE_REMOVED = 1;
+  const PADDING_FOR_CURRENT_INDEX = 2;
+  const PADDING_FOR_NEXT_INDEX = 1;
+  const totalRungList = _.chain(list)
+    .filter((value) => {
+      return value > 0;
+    })
+    .size()
+    .value();
+
+  if (totalRungList === 0) {
+    baseIndex = _.random(1, totalList);
+    list.splice(baseIndex - 1, NUMBER_OF_ITEMS_TO_BE_REMOVED, 1);
+  }
+
+  const maxValueOnTheList = _.max(list);
+  const currentIndex = _.findIndex(list, (value) => {
+    return value === maxValueOnTheList;
+  });
+
+  let adjustedIndex = currentIndex + PADDING_FOR_CURRENT_INDEX;
+  if (adjustedIndex > totalListByIndex) {
+    adjustedIndex = 0;
+  }
+
+  let adjustedNextIndex = adjustedIndex + PADDING_FOR_NEXT_INDEX;
+  if (adjustedNextIndex > totalListByIndex) {
+    adjustedNextIndex = (adjustedNextIndex % 2) === 0 ? 0 : PADDING_FOR_NEXT_INDEX;
+  }
+
+  if (list[adjustedIndex] === 0 && list[adjustedNextIndex] === 0) {
+    list.splice(adjustedIndex, NUMBER_OF_ITEMS_TO_BE_REMOVED, maxValueOnTheList + 1);
+
+    return rungGenerator(list);
+  }
+
+  return convertToSwitchOnOffMode(list);
+};
+
+export const convertToSwitchOnOffMode = (list) => {
+  const MODE_OFF = 0;
+  const MODE_ON = 1;
+  return _.chain(list)
+    .map((value) => {
+      return value > MODE_OFF ? MODE_ON : MODE_OFF;
+    })
+    .value();
+};
+
+
+

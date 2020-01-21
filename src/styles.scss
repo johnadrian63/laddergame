@@ -7,3 +7,11 @@ body {
 .cursor-pointer {
   cursor: pointer;
 }
+
+
+html,
+body,
+main,
+app-root {
+  height: 100%;
+}
