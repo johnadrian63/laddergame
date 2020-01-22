@@ -5,7 +5,7 @@ export class RungGeneratorService {
 
 }
 
-export const rungGenerator = (list) => {
+export const rungGenerator = (list: number[], customIndex: number = 0): number[] => {
   const totalList = list.length;
   const totalListByIndex = totalList - 1;
   let baseIndex;
@@ -20,7 +20,7 @@ export const rungGenerator = (list) => {
     .value();
 
   if (totalRungList === 0) {
-    baseIndex = _.random(1, totalList);
+    baseIndex = customIndex > 0 ? customIndex : _.random(1, totalList);
     list.splice(baseIndex - 1, NUMBER_OF_ITEMS_TO_BE_REMOVED, 1);
   }
 
@@ -48,13 +48,19 @@ export const rungGenerator = (list) => {
   return convertToSwitchOnOffMode(list);
 };
 
-export const convertToSwitchOnOffMode = (list) => {
+export const convertToSwitchOnOffMode = (list): number[] => {
   const MODE_OFF = 0;
   const MODE_ON = 1;
   return _.chain(list)
     .map((value) => {
       return value > MODE_OFF ? MODE_ON : MODE_OFF;
     })
+    .value();
+};
+
+export const generateEmptyRungs = (num): number[] => {
+  return _.chain(_.range(0, num))
+    .fill(0)
     .value();
 };
 
