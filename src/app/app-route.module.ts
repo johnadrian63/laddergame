@@ -16,8 +16,16 @@ const routes: Routes = [
     loadChildren: "./setup/setup.module#SetupModule"
   },
   {
+    path: "play",
+    loadChildren: "./play/play.module#PlayModule"
+  },
+  {
     path: "game",
     loadChildren: "./game/game.module#GameModule"
+  },
+  {
+    path: "payment",
+    loadChildren: "./payment/payment.module#PaymentModule"
   }
 ];
 

@@ -1,18 +1,7 @@
 <div class="container">
   <div class="row">
-    <div class="col-6 offset-3 py-3">
-      <h3 class="mb-3">Game Setup:</h3>
-      <div classs="p-2">
-        <div class="input-group input-group-sm mb-1">
-          <input type="text" class="form-control" placeholder="Name">
-          <input type="text" class="form-control col-2" placeholder="Color"
-                 [(colorPicker)]="color" [style.background]="color">
-          <div class="input-group-append">
-            <button class="btn btn-secondary" type="button">
-              <span class="fas fa-plus"></span>
-            </button>
-          </div>
-      </div>
+    <div class="col-lg-6 offset-lg-3 py-3 col-sm-12">
+      <app-game-setup></app-game-setup>
     </div>
   </div>
 </div>

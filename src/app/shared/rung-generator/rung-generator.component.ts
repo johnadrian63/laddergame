@@ -1,6 +1,7 @@
 import * as _ from "lodash";
-import { Component } from "@angular/core";
-import { generateEmptyRungs, rungGenerator } from "./rung-generator.service";
+import { Component, Input } from "@angular/core";
+import { generateEmptyRungs, getTotalAllowableRandomNumbers, rungGenerator } from "./rung-generator.service";
+import { Player } from "../../model/types/player";
 @Component({
   selector: "app-rung-generator",
   templateUrl: "./rung-generator.component.html",
@@ -9,62 +10,27 @@ import { generateEmptyRungs, rungGenerator } from "./rung-generator.service";
   ]
 })
 export class RungGeneratorComponent {
-  private rungs: number[];
+  @Input() players: Player[] = [];
   constructor() {
-    this.rungs = rungGenerator([0, 0, 0, 0, 0, 0]);
-  }
 
-  getColumns(): any[] {
-    const list = generateEmptyRungs(10);
-    const THRESHOLD = 2;
+    let b = 10;
 
-    if (list.length > THRESHOLD) {
-      //customIndex = _.random(1, 2);
+    console.log(getTotalAllowableRandomNumbers(b));
+
+
+
+
+/*
+    for (let i = 0; i < 4; i++) {
+      let d = rungGenerator(generateEmptyRungs(5), 2);
     }
-    return rungGenerator(list);
+*/
   }
 
-  getRows(): any[] {
-    return [
-      {
-        id: 1,
-      },
-      {
-        id: 2,
-      },
-      {
-        id: 3,
-      },
-      {
-        id: 4,
-      },
-      {
-        id: 4,
-      },
-      {
-        id: 4,
-      },
-      {
-        id: 4,
-      },
-      {
-        id: 4,
-      },
-      {
-        id: 4,
-      },
-      {
-        id: 4,
-      },
-      {
-        id: 4,
-      }
-    ];
+  getList(): any[] {
+    return _.range(0, 10);
   }
 
-  trackBy(index): number {
-    return index;
-  }
 }
 
 

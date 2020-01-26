@@ -41,7 +41,6 @@ export const rungGenerator = (list: number[], customIndex: number = 0): number[]
 
   if (list[adjustedIndex] === 0 && list[adjustedNextIndex] === 0) {
     list.splice(adjustedIndex, NUMBER_OF_ITEMS_TO_BE_REMOVED, maxValueOnTheList + 1);
-
     return rungGenerator(list);
   }
 
@@ -64,5 +63,20 @@ export const generateEmptyRungs = (num): number[] => {
     .value();
 };
 
+export const getTotalAllowableRandomNumbers = (num): number => {
+  const numberToArray = _.range(0, num);
+  return _.chain(numberToArray)
+    .filter((value, index) => {
+      return isEven(index);
+    })
+    .value()
+    .length;
+};
 
+export const isEven = (num): boolean => {
+  return num % 2 === 0;
+};
 
+export const isOdd = (num): boolean => {
+  return !isEven(num);
+};
