@@ -1,8 +1,14 @@
-<h3 class="mb-3d p-0">Enter Players:</h3>
+<h3 class="mb-3d p-0">
+  <span *ngIf="isStepPlayer()">Enter Players:</span>
+  <span *ngIf="isStepBet()">Enter Bets:</span>
+</h3>
 <div classs="p-2">
   <app-game-setup-player *ngIf="isStepPlayer()"></app-game-setup-player>
   <app-game-setup-bet *ngIf="isStepBet()"></app-game-setup-bet>
   <div class="form-group text-right mt-2">
+    <button *ngIf="getCurrentStep() > 0"
+            (click)="goBack()" type="button" class="btn btn-outline-info btn-sm px-3 m-2"
+            >Back</button>
     <button (click)="goNext()" type="button" class="btn btn-info btn-sm px-3"
     [disabled]="getTotalPlayers() < 2">Next</button>
   </div>

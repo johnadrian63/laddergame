@@ -33,6 +33,15 @@ export class GameSetupComponent {
     this.gameSetupStateService.goNextStep(currentStep + 1);
   }
 
+  goBack(): void {
+    const currentStep = this.gameSetupStateService.getCurrentStep();
+    this.gameSetupStateService.goNextStep(currentStep - 1);
+  }
+
+  getCurrentStep(): number {
+    return this.gameSetupStateService.getCurrentStep();
+  }
+
   isDebugMode(): boolean {
     return this.gameSetupService.isDebugMode();
   }

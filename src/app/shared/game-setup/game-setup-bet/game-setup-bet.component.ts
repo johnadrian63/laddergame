@@ -14,6 +14,10 @@ export class GameSetupBetComponent {
   constructor(private gameSetupService: GameSetupService) {
   }
 
+  getList(): Player[] {
+    return this.gameSetupService.getPlayers();
+  }
+
   private reset(): void {
   }
 }

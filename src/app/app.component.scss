@@ -14,3 +14,34 @@ td {
 .active {
   background-color: #E2E6EA;
 }
+
+.nav-item .btn {
+  outline: none;
+}
+
+main {
+  position: relative;
+}
+
+.loading-overlay {
+  position: absolute;
+  height: 100%;
+  width: 100%;
+  top: 0;
+  z-index: 4;
+}
+
+.loading-bg {
+  height: 100%;
+  width: 100%;
+  opacity: 0.5;
+  background: #fff;
+}
+
+
+.loading-content {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: 100%;
+}
