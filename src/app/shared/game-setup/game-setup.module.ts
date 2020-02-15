@@ -12,28 +12,28 @@ import { GameSetupPlayerComponent } from "./game-setup-player/game-setup-player.
 import { GameSetupBetComponent } from "./game-setup-bet/game-setup-bet.component";
 
 @NgModule({
-  imports: [
-    NgbModule,
-    CommonModule,
-    FormsModule,
-    ColorPickerModule,
-    EmojiPickerModule,
-  ],
-  declarations: [
-    GameSetupComponent,
-    GameSetupPlayerComponent,
-    GameSetupBetComponent,
-    GameSetupDebugComponent
-  ],
-  exports: [
-    GameSetupComponent,
-    GameSetupPlayerComponent,
-    GameSetupBetComponent,
-    GameSetupDebugComponent
-  ],
-  providers: [
-    GameSetupService,
-    GameSetupStateService
-  ]
+    imports: [
+        NgbModule,
+        CommonModule,
+        FormsModule,
+        ColorPickerModule,
+        EmojiPickerModule,
+    ],
+    declarations: [
+        GameSetupComponent,
+        GameSetupPlayerComponent,
+        GameSetupBetComponent,
+        GameSetupDebugComponent
+    ],
+    exports: [
+        GameSetupComponent,
+        GameSetupPlayerComponent,
+        GameSetupBetComponent,
+        GameSetupDebugComponent
+    ],
+    providers: [
+        GameSetupService,
+        GameSetupStateService
+    ]
 })
 export class GameSetupModule {}

@@ -7,34 +7,34 @@ export class AppService {
   static readonly STEP_THREE: number = 2;
   private currentStep: number = AppService.STEP_ONE;
 
-  constructor() {
-  }
-
-  goNext(): void {
-    if (this.currentStep < 3) {
-      this.currentStep += 1;
+    constructor() {
     }
-  }
 
-  goBack(): void {
-    if (this.currentStep > 0) {
-      this.currentStep -= 1;
+    goNext(): void {
+        if (this.currentStep < 3) {
+            this.currentStep += 1;
+        }
     }
-  }
 
-  isStepOne(): boolean {
-    return this.currentStep === AppService.STEP_ONE;
-  }
+    goBack(): void {
+        if (this.currentStep > 0) {
+            this.currentStep -= 1;
+        }
+    }
 
-  isStepTwo(): boolean {
-    return this.currentStep === AppService.STEP_TWO;
-  }
+    isStepOne(): boolean {
+        return this.currentStep === AppService.STEP_ONE;
+    }
 
-  isStepThree(): boolean {
-    return this.currentStep === AppService.STEP_THREE;
-  }
+    isStepTwo(): boolean {
+        return this.currentStep === AppService.STEP_TWO;
+    }
 
-  getCurrentStep(): number {
-    return this.currentStep
-  }
+    isStepThree(): boolean {
+        return this.currentStep === AppService.STEP_THREE;
+    }
+
+    getCurrentStep(): number {
+        return this.currentStep;
+    }
 }

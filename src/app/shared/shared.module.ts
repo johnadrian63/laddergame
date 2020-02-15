@@ -2,14 +2,14 @@ import { NgModule } from "@angular/core";
 import { AppService } from "./app.service";
 
 @NgModule({
-  declarations: [
-    AppService
-  ],
-  imports: [
+    declarations: [
+        AppService
+    ],
+    imports: [
 
-  ],
-  providers: [
-    AppService
-  ],
+    ],
+    providers: [
+        AppService
+    ],
 })
 export class AppModule { }

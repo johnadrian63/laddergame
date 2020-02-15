@@ -6,22 +6,22 @@ import { RungGeneratorService } from "./rung-generator.service";
 import { RungGeneratorComponent } from "./rung-generator.component";
 
 @NgModule({
-  declarations: [
-    RungGeneratorComponent
-  ],
-  imports: [
-    NgbModule,
-    CommonModule,
-    FormsModule,
-  ],
-  exports: [
-    RungGeneratorComponent
-  ],
-  providers: [
-    RungGeneratorService
-  ],
-  bootstrap: [
-    RungGeneratorComponent
-  ]
+    declarations: [
+        RungGeneratorComponent
+    ],
+    imports: [
+        NgbModule,
+        CommonModule,
+        FormsModule,
+    ],
+    exports: [
+        RungGeneratorComponent
+    ],
+    providers: [
+        RungGeneratorService
+    ],
+    bootstrap: [
+        RungGeneratorComponent
+    ]
 })
 export class RungGeneratorModule {}

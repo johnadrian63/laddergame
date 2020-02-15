@@ -4,58 +4,56 @@ import { Observable, of, throwError } from "rxjs";
 import { Player } from "../../model/types/player";
 @Injectable()
 export class GameSetupService {
-  static readonly ERROR_MISSING_REQUIRED_PARAMETERS: string = "MISSING_REQUIRED_PARAMETERS";
-  private debug: boolean = false;
-  private players: Player[] = [];
-  constructor() {
-  }
-
-  addPlayer(player: Player): Observable<Player[]> {
-    if (!_.get(player, "name")) {
-      return throwError(GameSetupService.ERROR_MISSING_REQUIRED_PARAMETERS);
+    static readonly ERROR_MISSING_REQUIRED_PARAMETERS: string = "MISSING_REQUIRED_PARAMETERS";
+    private debug: boolean = false;
+    private players: Player[] = [];
+    constructor() {
     }
-    player.id = _.get(_.last(this.getPlayers()), "id", 0) + 1;
-    this.players.push(player);
-    console.log("New player added: "
-      + " Name: " + player.name
-      + " Rung color: ", player.lineColor
-      + " Player List: ", this.getPlayers());
-    return of(this.players);
-  }
 
-  removePlayer(id: number): Observable<Player[]> {
+    addPlayer(player: Player): Observable<Player[]> {
+        if (!_.get(player, "name")) {
+            return throwError(GameSetupService.ERROR_MISSING_REQUIRED_PARAMETERS);
+        }
+        player.id = _.get(_.last(this.getPlayers()), "id", 0) + 1;
+        this.players.push(player);
+        console.log("New player added: "
+            + " Name: " + player.name
+            + " Rung color: ", player.lineColor
+            + " Player List: ", this.getPlayers());
+        return of(this.players);
+    }
 
-    _.remove(this.players, {
-      id: id
-    });
+    removePlayer(id: number): Observable<Player[]> {
+        _.remove(this.players, {
+            id: id
+        });
+        console.log("DDDD", this.players);
+        return of(this.players);
+    }
 
-    console.log("DDDD", this.players);
-    return of(this.players);
-  }
+    getTotalPlayers(): number {
+        return _.size(this.getPlayers());
+    }
 
-  getTotalPlayers(): number {
-    return _.size(this.getPlayers());
-  }
+    getPlayers(): Player[] {
+        return this.players;
+    }
 
-  getPlayers(): Player[] {
-    return this.players;
-  }
+    getPlayersObservable(): Observable<Player[]> {
+        return of(this.getPlayers());
+    }
 
-  getPlayersObservable(): Observable<Player[]> {
-    return of(this.getPlayers());
-  }
+    getDataToString(): string {
+        return JSON.stringify(this.getPlayers());
+    }
 
-  getDataToString(): string {
-    return JSON.stringify(this.getPlayers());
-  }
+    setDebugMode(debug: boolean = false): void {
+        this.debug = debug;
+    }
 
-  setDebugMode(debug: boolean = false): void {
-    this.debug = debug;
-  }
-
-  isDebugMode(): boolean {
-    return this.debug;
-  }
+    isDebugMode(): boolean {
+        return this.debug;
+    }
 }
 
 
