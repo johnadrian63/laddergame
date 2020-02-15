@@ -1,32 +1,16 @@
-.cell {
-    position: relative;
-    padding: 0;
+.col-cell {
+    border-right: solid 5px #333;
+}
+
+.col-cell:first-child {
+    border-left: solid 5px #333;
+}
+
+.row-cell {
     height: 1.5em;
-    border-top: none;
-    border-bottom: none;
-}
-
-.cell-inner {
-    position: absolute;
-    height: 100%;
-    border-top: 0;
-}
-
-.cell-left {
-    left: 0;
-    width: 10%;
-    border-top: 0;
-    border-right: 0;
-}
-
-.cell-right {
-    right: 0;
-    width: 10%;
-    border-top: 0;
-    border-left: 0;
 }
 
 
-.cell.selected-cell {
-    border-bottom: solid 3px red;
+.row-cell.runged {
+    border-bottom: solid 5px #333;
 }

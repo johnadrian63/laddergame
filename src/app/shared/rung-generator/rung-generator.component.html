@@ -1,47 +1,10 @@
-<div class="d-flex flex-column game-container">
-    <div class="border w-100"></div>
-    <ng-container *ngFor="let row of getList()" >
-        <div class="d-flex flex-row">
-            <div class="cell col">
-                <div class="cell-inner cell-left"></div>
-                <div class="cell-inner cell-right"></div>
-            </div>
-
-            <!--
-                <ng-container *ngFor="let column of getColumns()">
-                    <div
-                    class="cell col">
-                    <div class="cell-inner cell-left"></div>
-                    <div class="cell-inner cell-right"></div>
-                    </div>
-                </ng-container>
-            -->
-        </div>
-    </ng-container>
-</div>
-
-
-<!--
-<div class="d-flex flex-column game-container">
-  <div class="border w-100"></div>
-  <ng-container *ngFor="let row of getRows()" >
-    <div class="d-flex flex-row">
-      <ng-container *ngFor="let column of getColumns()">
-        <div
-          [class.selected-cell]="column == 1"
-          class="cell col">
-          <div class="cell-inner cell-left"></div>
-          <div class="cell-inner cell-right"></div>
-        </div>
-      </ng-container>
+<div class="d-flex flex-row h-100">
+    <div *ngFor="let columns of getList()" class="col-cell w-100 h-100 shadow-lg mt-2">
+        <span>Hello</span>
+        <div *ngFor="let row of columns"
+            class="row-cell"
+            [class.runged]="isOn(row)"></div>
     </div>
-  </ng-container>
-  <div class="d-flex flex-row">
-      <div
-        class="cell col">
-        <div class="cell-inner cell-left"></div>
-        <div class="cell-inner cell-right"></div>
-      </div>
-  </div>
 </div>
--->
+
+
