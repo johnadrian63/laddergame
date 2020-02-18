@@ -1,16 +1,13 @@
 .col-cell {
-    border-right: solid 5px #333;
+    margin-left: -5px;
 }
 
-.col-cell:first-child {
-    border-left: solid 5px #333;
+.col-cell-0 {
+    margin-left: 0;
 }
 
 .row-cell {
     height: 1.5em;
+    position: relative;
 }
 
-
-.row-cell.runged {
-    border-bottom: solid 5px #333;
-}

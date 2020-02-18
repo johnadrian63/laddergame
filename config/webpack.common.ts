@@ -22,7 +22,7 @@ module.exports = {
     path: path.resolve(__dirname, "../src/dist"),
     publicPath: "/"
   },
-  devtool: "",
+  devtool: "eval-source-map",
   optimization: {
     runtimeChunk: 'single',
     splitChunks: {
