@@ -1,0 +1,38 @@
+.cell-inner.runged {
+    border-bottom: solid 5px #333;
+}
+
+.cell-inner {
+    position: absolute;
+    top: 0;
+    height: 100%;
+}
+
+.cell-default {
+    border-left: solid 5px #333;
+    border-right: solid 5px #333;
+    width: 100%;
+}
+
+.cell-left {
+    left: 0;
+    width: 0;
+    border: dashed 5px red;
+    border-top: 0;
+    border-right: 0;
+    z-index: 5;
+}
+
+.cell-right {
+    right: 0;
+    width: 0;
+    border: solid 5px green;
+    border-top: 0;
+    border-left: 0;
+    z-index: 5;
+}
+
+.cell-label {
+    color: #ccc;
+    font-size: 0.8em;
+}

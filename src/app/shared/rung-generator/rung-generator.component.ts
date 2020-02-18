@@ -1,9 +1,11 @@
 import * as _ from "lodash";
-import { Component, Input, OnInit } from "@angular/core";
+import { Component, Input, OnInit, OnDestroy } from "@angular/core";
 import {
-    generateRungV2
+    RungCell
 } from "./rung-util";
 import { Player } from "../../model/types/player";
+import { RungGeneratorService } from './rung-generator.service';
+import { RungGeneratorStateService } from './rung-generator.state.service';
 @Component({
     selector: "app-rung-generator",
     templateUrl: "./rung-generator.component.html",
@@ -11,31 +13,40 @@ import { Player } from "../../model/types/player";
         "./rung-generator.component.scss"
     ]
 })
-export class RungGeneratorComponent implements OnInit {
+export class RungGeneratorComponent implements OnInit, OnDestroy {
     @Input() players: Player[] = [];
-    private currentList: number[][];
-    constructor() {
+    private currentList: RungCell[][];
+    constructor(private rungGeneratorService: RungGeneratorService,
+                private rungGeneratorStateService: RungGeneratorStateService) {
 
     }
 
     private initialize(): void {
-        const TOTAL_PLAYERS = 5;
+        const TOTAL_PLAYERS = 3;
         const TOTAL_ROWS = 20;
-        this.currentList = generateRungV2(TOTAL_PLAYERS, TOTAL_ROWS);
-        console.log("DDD", this.currentList);
+        this.rungGeneratorService.generateRungs(TOTAL_PLAYERS, TOTAL_ROWS)
+            .subscribe((list: RungCell[][]) => {
+                this.currentList = list;
+                console.log("currentList", this.currentList);
+                this.rungGeneratorStateService.initialize(this.currentList);
+            });
     }
 
     isOn(row: number): boolean {
         return row === 1;
     }
 
-    getList(): number[][]{
+    getList(): RungCell[][] {
         return this.currentList;
     }
 
 
     ngOnInit() {
         this.initialize();
+    }
+
+    ngOnDestroy() {
+        this.rungGeneratorStateService.reset();
     }
 }
 
