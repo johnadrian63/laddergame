@@ -1,0 +1,42 @@
+<form>
+  <div class="input-group input-group-sm mb-2">
+    <input type="text" [(ngModel)]="currentName"
+           class="form-control"
+           name="current-name"
+           placeholder="Name here" #currentNameInput>
+    <input type="text"
+           class="form-control col-2 pick-color"
+           name="current-color"
+           [(ngModel)]="currentColor"
+           [(colorPicker)]="currentColor"
+           [style.background]="currentColor">
+    <div class="input-group-append">
+      <button class="btn btn-info"
+              type="submit"
+              placement="top" ngbTooltip="Add Player"
+              (click)="addPlayer()">
+        <span class="fas fa-plus"></span>
+      </button>
+    </div>
+  </div>
+</form>
+
+<div *ngFor="let player of getPlayers()"
+     class="input-group input-group-sm mb-1">
+  <input type="text"
+         [(ngModel)]="player.name"
+         class="form-control"
+         placeholder="Name here">
+  <input type="text"
+         [(ngModel)]="player.lineColor"
+         class="form-control col-2 pick-color"
+         [(colorPicker)]="player.lineColor" [style.background]="player?.lineColor">
+  <div class="input-group-append">
+    <button class="btn btn-danger"
+            type="button"
+            placement="top" ngbTooltip="Remove player"
+            (click)="removePlayer(player)">
+      <span class="fas fa-minus"></span>
+    </button>
+  </div>
+</div>

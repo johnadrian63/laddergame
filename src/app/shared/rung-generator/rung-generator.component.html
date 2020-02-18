@@ -1,0 +1,10 @@
+<div class="d-flex flex-row h-100">
+    <div *ngFor="let columns of getList()" class="col-cell w-100 h-100 shadow-lg mt-2">
+        <span>Hello</span>
+        <div *ngFor="let row of columns"
+            class="row-cell"
+            [class.runged]="isOn(row)"></div>
+    </div>
+</div>
+
+

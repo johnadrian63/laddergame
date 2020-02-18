@@ -1,78 +1,55 @@
-import * as _ from "lodash";
-import { Component, ElementRef, ViewChild } from "@angular/core";
-import { NgbModal, ModalDismissReasons } from "@ng-bootstrap/ng-bootstrap";
-import { Player } from "../types/player";
-import { AppService } from "./app.service";
-
+import { Component } from "@angular/core";
+import {
+    ActivatedRoute,
+    Router,
+    NavigationStart,
+    NavigationEnd,
+    RouterEvent
+} from "@angular/router";
 @Component({
-  selector: 'app-root',
-  templateUrl: './app.component.html',
-  styleUrls: ['./app.component.scss']
+    selector: "app-root",
+    templateUrl: "./app.component.html",
+    styleUrls: [
+        "./app.component.scss"
+    ]
 })
 export class AppComponent {
-  @ViewChild("setupModal", {static: false}) setupModal: ElementRef;
-  private playerList: Player[] = [];
-  name: string;
-  rungColor: string;
-  private id: number = 0;
-  constructor(public modalService: NgbModal,
-              private appService: AppService) {
-  }
+    private loading: boolean = false;
+    constructor(private route: ActivatedRoute,
+        private router: Router) {
 
-  open(): void {
-    this.modalService.open(this.setupModal, {
-    });
-  }
+        this.router
+            .events
+            .subscribe((event: RouterEvent) => {
+                if (event instanceof NavigationStart) {
+                    this.setLoading(true);
+                    console.log("START NAVIGATION");
+                }
 
-  addPlayer(): void {
-    this.id += 1;
-    this.playerList.push({
-      id: this.id,
-      name: this.name,
-      rungColor: this.rungColor
-    });
+                if (event instanceof NavigationEnd) {
+                    this.setLoading(false);
+                    console.log("END NAVIGATION");
+                }
+            });
+    }
+    open(): void {
+    }
 
-    this.name = "";
-    this.rungColor = "";
-  }
+    isLoading(): boolean {
+        return this.loading;
+    }
 
-  removePlayer(player: Player): void {
-    this.playerList = _.remove(this.getPlayerList(), currentPlayer => {
-      return player.id === currentPlayer.id;
-    });
-    this.id -= 1;
-  }
+    setLoading(loading: boolean): void {
+        this.loading = loading;
+    }
 
-  getPlayerList(): Player[] {
-    return this.playerList;
-  }
+    onActivate(): void {
+        console.log("ON ACTIVATE");
+    }
 
-  getPlayerJson(): string {
-    return JSON.stringify(this.getPlayerList());
-  }
+    onDeactivate(): void {
+        console.log("ON DEACTIVATE");
 
-  isStepOne(): boolean {
-    return this.appService.isStepOne();
-  }
+    }
 
-  isStepTwo(): boolean {
-    return this.appService.isStepTwo();
-  }
-
-  getCurrentStep(): number {
-    return this.appService.getCurrentStep();
-  }
-
-  goNext(): void {
-    this.appService.goNext();
-  }
-
-  goBack(): void {
-
-    this.appService.goBack();
-  }
-
-  getData(): any[] {
-    return [1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15];
-  }
 }

@@ -29,7 +29,10 @@ speed-measure-plugin*.json
 !.vscode/tasks.json
 !.vscode/launch.json
 !.vscode/extensions.json
+.vscode/settings.json
 .history/*
+.vs
+.vs/*
 
 # misc
 /.sass-cache
