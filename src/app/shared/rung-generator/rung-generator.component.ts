@@ -22,7 +22,7 @@ export class RungGeneratorComponent implements OnInit, OnDestroy {
     }
 
     private initialize(): void {
-        const TOTAL_PLAYERS = 3;
+        const TOTAL_PLAYERS = 10;
         const TOTAL_ROWS = 20;
         this.rungGeneratorService.generateRungs(TOTAL_PLAYERS, TOTAL_ROWS)
             .subscribe((list: RungCell[][]) => {
