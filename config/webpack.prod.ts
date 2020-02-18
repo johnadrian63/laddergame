@@ -8,22 +8,23 @@ const UglifyJsPlugin = require('uglifyjs-webpack-plugin');
 
 
 module.exports = merge(common, {
-  mode: "production",
-  output: {
-    path: path.resolve(__dirname, "../../../laddergame.johnsikstri.com/public_html"),
-  },
-  plugins: [
-    new BrotliPlugin({
-      asset: '[path].br[query]',
-      test: /\.(js|css|html|svg)$/,
-      threshold: 10240,
-      minRatio: 0.8
-    }),
-  ],
-  optimization: {
-    minimizer: [
-      // new TerserPlugin(),
-      new UglifyJsPlugin()
+    mode: "production",
+    output: {
+        path: path.resolve(__dirname, "../../../laddergame.johnsikstri.com/public_html"),
+    },
+    devtool: "",
+    plugins: [
+        new BrotliPlugin({
+            asset: '[path].br[query]',
+            test: /\.(js|css|html|svg)$/,
+            threshold: 10240,
+            minRatio: 0.8
+        }),
     ],
-  }
+    optimization: {
+        minimizer: [
+            // new TerserPlugin(),
+            new UglifyJsPlugin()
+        ],
+    }
 });
