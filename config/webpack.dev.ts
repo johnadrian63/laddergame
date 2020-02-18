@@ -5,14 +5,14 @@ const BundleAnalyzerPlugin = require('webpack-bundle-analyzer').BundleAnalyzerPl
 const compression = require('compression');
 
 module.exports = merge(common, {
-  mode: "development",
-  watch: false,
-  devServer: {
-    port: 9000,
-    compress: true,
-    historyApiFallback: true
-  },
-  plugins: [
+    mode: "development",
+    watch: false,
+    devServer: {
+        port: 9000,
+        compress: true,
+        historyApiFallback: true
+    },
+    plugins: [
     // new BundleAnalyzerPlugin(),
-  ]
+    ]
 });
