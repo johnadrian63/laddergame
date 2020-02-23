@@ -45,8 +45,12 @@ export class RungCellComponent implements OnInit {
         return this.cell.right + "%";
     }
 
-    getColor(): string {
-        return _.get(this.getCell(), "color");
+    borderRightColor(): string {
+        return _.get(this.getCell(), "borderColorRight",  _.get(this.getCell(), "borderColorRightBottom"));
+    }
+
+    borderLeftColor(): string {
+        return _.get(this.getCell(), "borderColorLeft", _.get(this.getCell(), "borderColorLeftBottom"));
     }
 
     getLeftHeight(): string {
