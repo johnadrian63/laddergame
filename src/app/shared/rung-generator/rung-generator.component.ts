@@ -54,7 +54,7 @@ export class RungGeneratorComponent implements OnInit, OnDestroy {
                 s5.setColor("#ce26b4");
                 s5.go(8);
 
-                s6.setColor("#f77108");
+                s6.setColor("#fb0beb");
                 s6.go(10);
 
                 s7.setColor("#fffe15");
@@ -66,7 +66,7 @@ export class RungGeneratorComponent implements OnInit, OnDestroy {
                 s9.setColor("#d8ffd8");
                 s9.go(6);
 
-                s10.setColor("#11e20e");
+                s10.setColor("#0d33bc");
                 s10.go(7);
             });
     }
