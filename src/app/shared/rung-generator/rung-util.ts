@@ -3,21 +3,32 @@ import * as _ from "lodash";
 export const MODE_OFF = 0;
 export const MODE_ON = 1;
 
-export const generateRungs = (totalPlayer: number, totalRows: number): RungCell[][] => {
-    const columnRange = _.range(0, totalPlayer);
+export const generateRungs = (totalPlayer: number, totalRows: number): RungContainer[] => {
+    const columnRange = _.range(0, totalPlayer - 1);
     const RUNG_THRESHOLD = 3;
     const FIRST_ROW = 0;
     const COUNTER_RESET_VALUE = 0;
 
-    return _.reduce(columnRange, (acc: number[], colKey: number) => {
+    const nullRungs = _.map(_.range(0, totalRows), () => {
+        const rung = new RungCell();
+        rung.disabled = true;
+        return rung;
+    });
+    const disableRungContainer = new RungContainer();
+    disableRungContainer.disabled = true;
+    disableRungContainer.list = nullRungs;
+
+    const rungList: RungContainer[] = _.reduce(columnRange, (acc: RungContainer[], colKey: number) => {
         let offStateCounter = COUNTER_RESET_VALUE;
         let onStateCounter = COUNTER_RESET_VALUE;
         const rowRange = _.range(0, totalRows);
-        acc[colKey] = _.map(rowRange, (rowKey: number) => {
+        const rungContainer = new RungContainer();
+        const rungs = _.map(rowRange, (rowKey: number) => {
             const rungCell = new RungCell();
             const mode = getRandomMode();
             rungCell.row = rowKey;
             rungCell.column = colKey;
+            rungCell.color = "";
             if (mode === MODE_OFF) {
                 offStateCounter += 1;
             }
@@ -37,7 +48,7 @@ export const generateRungs = (totalPlayer: number, totalRows: number): RungCell[
                 return rungCell;
             }
 
-            if (acc[colKey - 1][rowKey].mode === MODE_ON) {
+            if (acc[colKey - 1].list[rowKey].mode === MODE_ON) {
                 rungCell.mode = MODE_OFF;
                 return rungCell;
             }
@@ -50,8 +61,14 @@ export const generateRungs = (totalPlayer: number, totalRows: number): RungCell[
             rungCell.mode = mode;
             return rungCell;
         });
+
+        rungContainer.list = rungs;
+        acc.push(rungContainer);
         return acc;
     }, []);
+
+    rungList.push(disableRungContainer);
+    return rungList;
 };
 
 export const getRandomMode = (): number => {
@@ -60,6 +77,10 @@ export const getRandomMode = (): number => {
     return _.random(MIN_RANGE, MAX_RANGE);
 };
 
+export class RungContainer {
+    disabled?: boolean = false;
+    list?: RungCell[];
+};
 
 export class RungCell {
     mode?: number = 0;
@@ -69,6 +90,8 @@ export class RungCell {
     rightBottom?: number = 0;
     column?: number = 0;
     row?: number = 0;
+    disabled?: boolean = false;
+    color?: string;
 }
 
 

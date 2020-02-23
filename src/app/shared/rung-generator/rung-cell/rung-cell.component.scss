@@ -1,5 +1,5 @@
 .cell-inner.runged {
-    border-bottom: solid 5px #333;
+    border-bottom: solid 5px #ccc;
 }
 
 .cell-inner {
@@ -9,15 +9,15 @@
 }
 
 .cell-default {
-    border-left: solid 5px #333;
-    border-right: solid 5px #333;
+    border-left: solid 5px #ccc;
+    border-right: solid 5px #ccc;
     width: 100%;
 }
 
 .cell-left {
     left: 0;
     width: 0;
-    border: dashed 5px red;
+    border: solid 5px yellowgreen;
     border-top: 0;
     border-right: 0;
     z-index: 5;
@@ -26,7 +26,7 @@
 .cell-right {
     right: 0;
     width: 0;
-    border: solid 5px green;
+    border: solid 5px yellowgreen;
     border-top: 0;
     border-left: 0;
     z-index: 5;

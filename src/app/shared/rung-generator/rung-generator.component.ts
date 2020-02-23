@@ -1,11 +1,11 @@
 import * as _ from "lodash";
 import { Component, Input, OnInit, OnDestroy } from "@angular/core";
 import {
-    RungCell
+    RungCell, RungContainer, MODE_ON
 } from "./rung-util";
 import { Player } from "../../model/types/player";
-import { RungGeneratorService } from './rung-generator.service';
-import { RungGeneratorStateService } from './rung-generator.state.service';
+import { RungGeneratorService } from "./rung-generator.service";
+import { RungState } from './rung-state';
 @Component({
     selector: "app-rung-generator",
     templateUrl: "./rung-generator.component.html",
@@ -15,28 +15,47 @@ import { RungGeneratorStateService } from './rung-generator.state.service';
 })
 export class RungGeneratorComponent implements OnInit, OnDestroy {
     @Input() players: Player[] = [];
-    private currentList: RungCell[][];
-    constructor(private rungGeneratorService: RungGeneratorService,
-                private rungGeneratorStateService: RungGeneratorStateService) {
+    private currentList: RungContainer[];
+    constructor(private rungGeneratorService: RungGeneratorService) {
 
     }
 
     private initialize(): void {
-        const TOTAL_PLAYERS = 10;
+        const TOTAL_PLAYERS = 13;
         const TOTAL_ROWS = 20;
         this.rungGeneratorService.generateRungs(TOTAL_PLAYERS, TOTAL_ROWS)
-            .subscribe((list: RungCell[][]) => {
+            .subscribe((list: RungContainer[]) => {
                 this.currentList = list;
                 console.log("currentList", this.currentList);
-                this.rungGeneratorStateService.initialize(this.currentList);
+
+                const s1 = new RungState(this.currentList);
+                const s2 = new RungState(this.currentList);
+                const s3 = new RungState(this.currentList);
+                const s4 = new RungState(this.currentList);
+                const s5 = new RungState(this.currentList);
+                const s6 = new RungState(this.currentList);
+
+                s1.setColor("#1444cc");
+                s1.go(1);
+
+                s2.setColor("#2ce40d");
+                s2.go(4);
+
+
+                s3.setColor("#f70825");
+                s3.go(8);
+
+
+                s6.setColor("#f77108");
+                s6.go(12);
             });
     }
 
     isOn(row: number): boolean {
-        return row === 1;
+        return row === MODE_ON;
     }
 
-    getList(): RungCell[][] {
+    getList(): RungContainer[] {
         return this.currentList;
     }
 
@@ -46,7 +65,6 @@ export class RungGeneratorComponent implements OnInit, OnDestroy {
     }
 
     ngOnDestroy() {
-        this.rungGeneratorStateService.reset();
     }
 }
 

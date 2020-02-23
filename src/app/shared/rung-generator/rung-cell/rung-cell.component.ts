@@ -12,6 +12,7 @@ import { RungCell } from "../rung-util";
 })
 export class RungCellComponent implements OnInit {
     @Input() cell: RungCell;
+    @Input() showLabel: boolean = false;
     constructor() {
 
     }
@@ -44,6 +45,10 @@ export class RungCellComponent implements OnInit {
         return this.cell.right + "%";
     }
 
+    getColor(): string {
+        return _.get(this.getCell(), "color");
+    }
+
     getLeftHeight(): string {
         return this.cell.leftBottom + "%";
     }
@@ -58,6 +63,10 @@ export class RungCellComponent implements OnInit {
 
     showRight(): boolean {
         return this.cell.rightBottom > 0;
+    }
+
+    isShowLabel(): boolean {
+        return this.showLabel;
     }
 
     ngOnInit() {
