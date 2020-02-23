@@ -2,13 +2,17 @@
     class="d-block text-center cell-label">{{"C" + getColumn()}}/{{"R" + getRow()}}</span>
 <div class="cell-inner cell-default"
     [class.runged]="isOn()"></div>
+
+
 <div *ngIf="showLeft()"
     class="cell-inner shadow-sm cell-left cell-left-{{getRow()}}"
-    [style.border-color]="getColor()"
     [style.width]="getLeftWidth()"
-    [style.height]="getLeftHeight()"></div>
+    [style.height]="getLeftHeight()"
+    [style.border-color]="borderLeftColor()"></div>
+
+
 <div *ngIf="showRight()"
     class="cell-inner shadow-sm cell-right cell-right-{{getRow()}}"
-    [style.border-color]="getColor()"
     [style.width]="getRightWidth()"
-    [style.height]="getRightHeight( )"></div>
+    [style.height]="getRightHeight()"
+    [style.border-color]="borderRightColor()"></div>

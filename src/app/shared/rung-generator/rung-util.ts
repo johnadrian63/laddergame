@@ -28,7 +28,11 @@ export const generateRungs = (totalPlayer: number, totalRows: number): RungConta
             const mode = getRandomMode();
             rungCell.row = rowKey;
             rungCell.column = colKey;
-            rungCell.color = "";
+
+            rungCell.borderColorLeft = undefined;
+            rungCell.borderColorRight = undefined;
+            rungCell.borderColorLeftBottom = undefined;
+            rungCell.borderColorRightBottom = undefined;
             if (mode === MODE_OFF) {
                 offStateCounter += 1;
             }
@@ -91,7 +95,10 @@ export class RungCell {
     column?: number = 0;
     row?: number = 0;
     disabled?: boolean = false;
-    color?: string;
+    borderColorLeft?: string = undefined;
+    borderColorRight?: string = undefined;
+    borderColorRightBottom?: string = undefined;
+    borderColorLeftBottom?: string = undefined;
 }
 
 

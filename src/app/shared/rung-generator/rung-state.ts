@@ -32,6 +32,7 @@ export class RungState {
 
     go(index: number): void {
         this.currentColumnIndex = index;
+        this.currentRowIndex = 0;
         this.determineDirection();
     }
 
@@ -59,7 +60,7 @@ export class RungState {
             return;
         }
         currentCell.right = 100;
-        currentCell.color = this.getColor();
+        currentCell.borderColorRight = this.getColor();
     }
 
     moveRight(): void {
@@ -68,8 +69,7 @@ export class RungState {
             return;
         }
         currentCell.left = 100;
-        currentCell.color = this.getColor();
-        console.log("Currentttt", currentCell);
+        currentCell.borderColorLeft = this.getColor();
     }
 
     moveLeftDown(): void {
@@ -78,7 +78,7 @@ export class RungState {
             return;
         }
         currentCell.leftBottom = 100;
-        currentCell.color = this.getColor();
+        currentCell.borderColorLeftBottom = this.getColor();
     }
 
     moveRightDown(): void {
@@ -87,11 +87,21 @@ export class RungState {
             return;
         }
         currentCell.rightBottom = 100;
-        currentCell.color = this.getColor();
+        currentCell.borderColorRightBottom = this.getColor();
+    }
+
+    private hasBorderLeftColor(): boolean {
+        const currentCell = this.getCurrentCell();
+        return !_.isUndefined(currentCell.borderColorLeft);
+    }
+
+    private hasBorderRightColor(): boolean {
+        const currentCell = this.getCurrentCell();
+        return !_.isUndefined(currentCell.borderColorRight);
     }
 
     private determineDirection(): void {
-        if (this.currentRowIndex === this.getTotalRows() - 1) {
+        if (this.currentRowIndex === this.getTotalRows()) {
             console.log("END GAME: ");
             return;
         }
@@ -101,7 +111,8 @@ export class RungState {
                 this.moveRightDown();
                 this.moveLeft();
                 this.incrementRowIndex();
-                return this.determineDirection();
+                this.determineDirection();
+                return;
             }
 
             this.moveRightDown();
