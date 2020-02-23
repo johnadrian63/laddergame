@@ -4,7 +4,6 @@ import { FormsModule } from "@angular/forms";
 import { NgbModule } from "@ng-bootstrap/ng-bootstrap";
 import { RungCellModule } from "./rung-cell/rung-cell.module";
 import { RungGeneratorComponent } from "./rung-generator.component";
-import { RungGeneratorStateService } from "./rung-generator.state.service";
 import { RungGeneratorService } from "./rung-generator.service";
 
 @NgModule({
@@ -21,7 +20,6 @@ import { RungGeneratorService } from "./rung-generator.service";
         RungGeneratorComponent
     ],
     providers: [
-        RungGeneratorStateService,
         RungGeneratorService
     ],
     bootstrap: [

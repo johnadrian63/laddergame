@@ -1,21 +1,21 @@
 import * as _ from "lodash";
 import { Injectable } from "@angular/core";
 import { Observable, of, from } from "rxjs";
-import { timeout } from "rxjs/operators";
-import { RungCell, generateRungs } from './rung-util';
-import { RungGeneratorStateService } from './rung-generator.state.service';
+import { RungContainer, generateRungs } from "./rung-util";
 @Injectable()
 export class RungGeneratorService {
-    private currentColumn = 0;
-    private currentRow = 0;
-    constructor(private rungGeneratorStateService: RungGeneratorStateService) {
+    constructor() {
     }
 
-    generateRungs(totalPlayers: number, totalRows: number): Observable<RungCell[][]> {
+    generateRungs(totalPlayers: number, totalRows: number): Observable<RungContainer[]> {
         return of(generateRungs(totalPlayers, totalRows));
     }
 
 }
+
+
+
+
 
 
 
