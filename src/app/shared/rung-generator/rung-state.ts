@@ -90,16 +90,6 @@ export class RungState {
         currentCell.borderColorRightBottom = this.getColor();
     }
 
-    private hasBorderLeftColor(): boolean {
-        const currentCell = this.getCurrentCell();
-        return !_.isUndefined(currentCell.borderColorLeft);
-    }
-
-    private hasBorderRightColor(): boolean {
-        const currentCell = this.getCurrentCell();
-        return !_.isUndefined(currentCell.borderColorRight);
-    }
-
     private determineDirection(): void {
         if (this.currentRowIndex === this.getTotalRows()) {
             console.log("END GAME: ");

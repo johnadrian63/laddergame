@@ -33,6 +33,11 @@ export const generateRungs = (totalPlayer: number, totalRows: number): RungConta
             rungCell.borderColorRight = undefined;
             rungCell.borderColorLeftBottom = undefined;
             rungCell.borderColorRightBottom = undefined;
+
+            if ((totalRows - 1) === rowKey) {
+                rungCell.mode = MODE_OFF;
+                return rungCell;
+            }
             if (mode === MODE_OFF) {
                 offStateCounter += 1;
             }
