@@ -5,14 +5,14 @@
 
 
 <div *ngIf="showLeft()"
-    class="cell-inner shadow-sm cell-left cell-left-{{getRow()}}"
+    class="cell-inner cell-left cell-left-{{getRow()}}"
     [style.width]="getLeftWidth()"
     [style.height]="getLeftHeight()"
     [style.border-color]="borderLeftColor()"></div>
 
 
 <div *ngIf="showRight()"
-    class="cell-inner shadow-sm cell-right cell-right-{{getRow()}}"
+    class="cell-inner cell-right cell-right-{{getRow()}}"
     [style.width]="getRightWidth()"
     [style.height]="getRightHeight()"
     [style.border-color]="borderRightColor()"></div>
