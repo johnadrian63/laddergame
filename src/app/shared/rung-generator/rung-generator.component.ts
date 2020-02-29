@@ -5,7 +5,9 @@ import {
 } from "./rung-util";
 import { Player } from "../../model/types/player";
 import { RungGeneratorService } from "./rung-generator.service";
-import { RungState } from './rung-state';
+import { RungState } from "./rung-state";
+import { interval, of } from "rxjs";
+import { takeUntil } from "rxjs/operators";
 @Component({
     selector: "app-rung-generator",
     templateUrl: "./rung-generator.component.html",
@@ -15,6 +17,7 @@ import { RungState } from './rung-state';
 })
 export class RungGeneratorComponent implements OnInit, OnDestroy {
     @Input() players: Player[] = [];
+    @Input() total: Player[] = [];
     private currentList: RungContainer[];
     constructor(private rungGeneratorService: RungGeneratorService) {
 
