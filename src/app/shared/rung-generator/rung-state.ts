@@ -1,8 +1,14 @@
 import * as _ from "lodash";
 import { RungCell, MODE_ON, MODE_OFF, RungContainer } from "./rung-util";
 import { RungDirection } from "./rung-direction";
+import { Observable, interval, Subject, of } from "rxjs";
+import { map, takeUntil, flatMap } from "rxjs/operators";
 
 export class RungState {
+    static readonly MOVE_INTERVAL = 300;
+    static readonly MAX_WIDTH_HEIGHT = 100;
+    static readonly COUNTER_OFFSET = 50;
+
     private rungs: RungContainer[] = [];
     private totalColumns: number;
     private totalRows: number;
@@ -54,40 +60,98 @@ export class RungState {
         });
     }
 
-     moveLeft(): void {
+     moveLeft(): Observable<any> {
+        let lengthCounter = 0;
         const currentCell = this.getCurrentCell();
         if (!currentCell) {
-            return;
+            return of(undefined);
         }
-        currentCell.right = 100;
         currentCell.borderColorRight = this.getColor();
+        const currentObservable = Observable.create((observable) => {
+            const timeInterval = interval(RungState.MOVE_INTERVAL)
+                .subscribe(() => {
+                    if (lengthCounter <= RungState.MAX_WIDTH_HEIGHT) {
+                        currentCell.right = lengthCounter;
+                        lengthCounter += RungState.COUNTER_OFFSET;
+                        return;
+                    }
+                    timeInterval.unsubscribe();
+                    observable.next(true);
+                    observable.complete();
+                });
+        });
+
+        return currentObservable;
     }
 
-    moveRight(): void {
+    moveRight(): Observable<any> {
+        let lengthCounter = 0;
+        const currentCell = this.getCurrentCell();
+        if (!currentCell) {
+            return of(undefined);
+        }
+        currentCell.borderColorLeft = this.getColor();
+        const currentObservable = Observable.create((observable) => {
+            const timeInterval = interval(RungState.MOVE_INTERVAL)
+                .subscribe(() => {
+                    if (lengthCounter <= RungState.MAX_WIDTH_HEIGHT) {
+                        currentCell.left = lengthCounter;
+                        lengthCounter += RungState.COUNTER_OFFSET;
+                        return;
+                    }
+                    timeInterval.unsubscribe();
+                    observable.next(true);
+                    observable.complete();
+                });
+        });
+        return currentObservable;
+    }
+
+    moveLeftDown(): Observable<any> {
+        let lengthCounter = 0;
         const currentCell = this.getCurrentCell();
         if (!currentCell) {
             return;
         }
-        currentCell.left = 100;
-        currentCell.borderColorLeft = this.getColor();
-    }
-
-    moveLeftDown(): void {
-        const currentCell = this.getCurrentCell(); // C0/R0
-        if (!currentCell) {
-            return;
-        }
-        currentCell.leftBottom = 100;
         currentCell.borderColorLeftBottom = this.getColor();
+
+        const currentObservable = Observable.create((observable) => {
+            const timeInterval = interval(RungState.MOVE_INTERVAL)
+                .subscribe(() => {
+                    if (lengthCounter <= RungState.MAX_WIDTH_HEIGHT) {
+                        currentCell.leftBottom = lengthCounter;
+                        lengthCounter += RungState.COUNTER_OFFSET;
+                        return;
+                    }
+                    timeInterval.unsubscribe();
+                    observable.next(true);
+                    observable.complete();
+                });
+        });
+        return currentObservable;
     }
 
-    moveRightDown(): void {
-        const currentCell = this.getCurrentCell(); // C0/R0
+    moveRightDown(): Observable<any> {
+        let lengthCounter = 0;
+        const currentCell = this.getCurrentCell();
         if (!currentCell) {
             return;
         }
-        currentCell.rightBottom = 100;
         currentCell.borderColorRightBottom = this.getColor();
+        const currentObservable = Observable.create((observable) => {
+            const timeInterval = interval(RungState.MOVE_INTERVAL)
+                .subscribe(() => {
+                    if (lengthCounter <= RungState.MAX_WIDTH_HEIGHT) {
+                        currentCell.rightBottom = lengthCounter;
+                        lengthCounter += RungState.COUNTER_OFFSET;
+                        return;
+                    }
+                    timeInterval.unsubscribe();
+                    observable.next(true);
+                    observable.complete();
+                });
+        });
+        return currentObservable;
     }
 
     private determineDirection(): void {
@@ -98,58 +162,81 @@ export class RungState {
         if (!this.hasRightCell() && !this.isCurrentCellOn()) {
             this.decrementColumnIndex();
             if (this.isCurrentCellOn()) {
-                this.moveRightDown();
-                this.moveLeft();
-                this.incrementRowIndex();
-                this.determineDirection();
+                this.moveRightDown()
+                    .pipe(flatMap(() => {
+                        return this.moveLeft();
+                    }))
+                    .subscribe(() => {
+                        this.incrementRowIndex();
+                        this.determineDirection();
+                    });
+
                 return;
             }
 
-            this.moveRightDown();
-            this.incrementColumnIndex();
-            this.incrementRowIndex();
-            this.determineDirection();
+            this.moveRightDown()
+                .subscribe(() => {
+                    this.incrementColumnIndex();
+                    this.incrementRowIndex();
+                    this.determineDirection();
+                });
             return;
         }
 
         if (!this.hasLeftCell() && this.isCurrentCellOn()) {
-            this.moveLeftDown();
-            this.moveRight();
-            this.incrementColumnIndex();
-            this.incrementRowIndex();
-            this.determineDirection();
+            this.moveLeftDown()
+                .pipe(flatMap(() => {
+                    return this.moveRight();
+                }))
+                .subscribe(() => {
+                    this.incrementColumnIndex();
+                    this.incrementRowIndex();
+                    this.determineDirection();
+                });
             return;
         }
 
         if (!this.isLeftCellOn() && !this.isCurrentCellOn()) {
-            this.moveLeftDown();
-            this.incrementRowIndex();
-            this.determineDirection();
+            this.moveLeftDown()
+                .subscribe(() => {
+                    this.incrementRowIndex();
+                    this.determineDirection();
+                });
             return;
         }
 
         if (!this.isLeftCellOn() && this.isCurrentCellOn()) {
-            this.moveLeftDown();
-            this.moveRight();
-            this.incrementColumnIndex();
-            this.incrementRowIndex();
-            this.determineDirection();
+            this.moveLeftDown()
+                .pipe(flatMap(() => {
+                    return this.moveRight();
+                }))
+                .subscribe(() => {
+                    this.incrementColumnIndex();
+                    this.incrementRowIndex();
+                    this.determineDirection();
+                });
             return;
         }
 
         if (this.isLeftCellOn() && !this.isCurrentCellOn()) {
             this.decrementColumnIndex();
-            this.moveRightDown();
-            this.moveLeft();
-            this.incrementRowIndex();
-            this.determineDirection();
+            this.moveRightDown()
+                .pipe(flatMap(() => {
+                    return this.moveLeft();
+                }))
+                .subscribe(() => {
+                    this.incrementRowIndex();
+                    this.determineDirection();
+                })
             return;
         }
 
         if (!this.hasRightCell()) {
-            this.moveRightDown();
-            this.incrementRowIndex();
-            this.determineDirection();
+            this.moveRightDown()
+                .subscribe(() => {
+                    this.incrementRowIndex();
+                    this.determineDirection();
+                });
         }
     }
 
