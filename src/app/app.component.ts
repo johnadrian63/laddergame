@@ -15,6 +15,7 @@ import {
 })
 export class AppComponent {
     private loading: boolean = false;
+    private navCanvasOpen: boolean = false;
     constructor(private route: ActivatedRoute,
         private router: Router) {
 
@@ -32,6 +33,15 @@ export class AppComponent {
                 }
             });
     }
+
+    toggle(): void {
+        this.navCanvasOpen = !this.navCanvasOpen;
+    }
+
+    isNavCanvasOpen(): boolean {
+        return this.navCanvasOpen;
+    }
+
     open(): void {
     }
 
