@@ -29,6 +29,7 @@ export class AppComponent {
 
                 if (event instanceof NavigationEnd) {
                     this.setLoading(false);
+                    this.navCanvasOpen = false;
                     console.log("END NAVIGATION");
                 }
             });
