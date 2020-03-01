@@ -22,12 +22,12 @@ export class GameSetupPlayerComponent implements OnInit {
 
     private initialize(): void {
         // Minimum player should be 2
-        _.map(_.range(0, 2), (index) => {
-            const player = new Player();
-            player.id = index;
-            player.name = "";
-            this.gameSetupService.addPlayer(player).subscribe();
-        });
+        // _.map(_.range(0, 2), (index) => {
+        //     const player = new Player();
+        //     player.id = index;
+        //     player.name = "";
+        //     this.gameSetupService.addPlayer(player).subscribe();
+        // });
     }
 
     private reset(): void {
