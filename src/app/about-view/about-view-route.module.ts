@@ -1,15 +1,19 @@
 import { NgModule } from "@angular/core";
 import { RouterModule, Routes } from "@angular/router";
-import { PlayComponent } from "./play.component";
+import { AboutViewComponent } from "./about-view.component";
+
 const routes: Routes = [
   {
     path: "",
-    component: PlayComponent
+    component: AboutViewComponent
   }
 ];
 @NgModule({
+  declarations: [
+    AboutViewComponent
+  ],
   imports: [
     RouterModule.forChild(routes)
   ],
 })
-export class PlayRouteModule {}
+export class AboutViewRouteModule {}

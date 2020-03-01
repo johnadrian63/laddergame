@@ -5,27 +5,27 @@ import { RouterModule, Routes } from "@angular/router";
 const routes: Routes = [
   {
     path: "",
-    loadChildren: "./about/about.module#AboutModule"
+    loadChildren: "./about-view/about-view.module#AboutViewModule"
   },
   {
     path: "about",
-    loadChildren: "./about/about.module#AboutModule"
+    loadChildren: "./about-view/about-view.module#AboutViewModule"
   },
   {
     path: "setup",
-    loadChildren: "./setup/setup.module#SetupModule"
+    loadChildren: "./setup-view/setup-view.module#SetupViewModule"
   },
   {
     path: "play",
-    loadChildren: "./play/play.module#PlayModule"
+    loadChildren: "./play-view/play-view.module#PlayViewModule"
   },
   {
     path: "game",
-    loadChildren: "./game/game.module#GameModule"
+    loadChildren: "./game-view/game-view.module#GameViewModule"
   },
   {
     path: "purchase",
-    loadChildren: "./purchase/purchase.module#PurchaseModule"
+    loadChildren: "./purchase-view/purchase-view.module#PurchaseViewModule"
   }
 ];
 

@@ -1,13 +1,13 @@
 import { Component, ElementRef, ViewChild } from "@angular/core";
 
 @Component({
-  selector: "app-setup",
-  templateUrl: "./setup.component.html",
+  selector: "app-setup-view",
+  templateUrl: "./setup-view.component.html",
   styleUrls: [
-    "./setup.component.scss"
+    "./setup-view.component.scss"
   ]
 })
-export class SetupComponent {
+export class SetupViewComponent {
 
   color: string;
   constructor() {

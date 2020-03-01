@@ -1,10 +1,11 @@
 import { NgModule } from "@angular/core";
 import { RouterModule, Routes } from "@angular/router";
-import { SetupComponent } from "./setup.component";
+import { GameViewComponent } from "./game-view.component";
+
 const routes: Routes = [
   {
     path: "",
-    component: SetupComponent
+    component: GameViewComponent
   }
 ];
 @NgModule({
@@ -12,4 +13,4 @@ const routes: Routes = [
     RouterModule.forChild(routes)
   ],
 })
-export class SetupRouteModule {}
+export class GameViewRouteModule {}

@@ -3,21 +3,21 @@ import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
 import { NgbModule } from "@ng-bootstrap/ng-bootstrap";
 import { RungGeneratorModule } from "../shared/rung-generator/rung-generator.module";
-import { GameRouteModule } from "./game-route.module";
-import { GameComponent } from "./game.component";
+import { GameViewRouteModule } from "./game-view-route.module";
+import { GameViewComponent } from "./game-view.component";
 
 @NgModule({
   declarations: [
-    GameComponent
+    GameViewComponent
   ],
   imports: [
     NgbModule,
     CommonModule,
     FormsModule,
     RungGeneratorModule,
-    GameRouteModule,
+    GameViewRouteModule,
   ],
   providers: [
   ],
 })
-export class GameModule {}
+export class GameViewModule {}
