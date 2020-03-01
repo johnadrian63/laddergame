@@ -25,7 +25,7 @@ export class GameSetupPlayerComponent implements OnInit {
         _.map(_.range(0, 2), (index) => {
             const player = new Player();
             player.id = index;
-            player.name = "d";
+            player.name = "";
             this.gameSetupService.addPlayer(player).subscribe();
         });
     }
