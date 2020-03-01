@@ -1,7 +1,7 @@
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { NgbModule } from "@ng-bootstrap/ng-bootstrap";
-import { PaymentRouteModule } from "./payment-route.module";
+import { PurchaseRouteModule } from "./purchase-route.module";
 
 @NgModule({
   declarations: [
@@ -9,9 +9,9 @@ import { PaymentRouteModule } from "./payment-route.module";
   imports: [
     NgbModule,
     FormsModule,
-    PaymentRouteModule
+    PurchaseRouteModule
   ],
   providers: [
   ],
 })
-export class PaymentModule {}
+export class PurchaseModule {}

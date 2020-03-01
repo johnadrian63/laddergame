@@ -27,7 +27,6 @@ export class GameSetupService {
         _.remove(this.players, {
             id: id
         });
-        console.log("DDDD", this.players);
         return of(this.players);
     }
 
