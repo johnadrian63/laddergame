@@ -1,7 +1,7 @@
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { NgbModule } from "@ng-bootstrap/ng-bootstrap";
-import { StubRouteModule } from "./authentication-view-route.module";
+import { AuthenticationViewRouteModule } from "./authentication-view-route.module";
 import { AuthenticationViewComponent } from "./authentication-view.component";
 
 @NgModule({
@@ -11,7 +11,7 @@ import { AuthenticationViewComponent } from "./authentication-view.component";
   imports: [
     NgbModule,
     FormsModule,
-    StubRouteModule
+    AuthenticationViewRouteModule
   ],
   providers: [
   ],

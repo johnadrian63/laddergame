@@ -1,10 +1,10 @@
 import { NgModule } from "@angular/core";
 import { RouterModule, Routes } from "@angular/router";
-import { StubComponent } from "./authentication-app.component";
+import { AuthenticationAppComponent } from "./authentication-app.component";
 const routes: Routes = [
   {
     path: "",
-    component: StubComponent
+    component: AuthenticationAppComponent
   }
 ];
 @NgModule({
