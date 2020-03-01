@@ -28,7 +28,8 @@ main {
   position: relative;
 }
 
-.nav-link {
+.nav-link,
+.auth-link {
     cursor: pointer;
     outline: 0;
 }
