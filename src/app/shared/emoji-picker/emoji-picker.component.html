@@ -2,6 +2,8 @@
   <button class="btn btn-light border btn-sm"
           ngbDropdownToggle>Select Emoji</button>
   <div class="p-0" ngbDropdownMenu>
-    <button *ngFor="let emoji of getEmojiList()" ngbDropdownItem>{{ emoji?.character }}</button>
+    <button *ngFor="let emoji of getEmojiList()"
+        class="px-1"
+        ngbDropdownItem>{{ emoji?.character }}</button>
   </div>
 </div>

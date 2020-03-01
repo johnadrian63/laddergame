@@ -1,4 +1,5 @@
-import { Component, ElementRef, ViewChild } from "@angular/core";
+import * as _ from "lodash";
+import { Component, ElementRef, ViewChild, OnInit } from "@angular/core";
 import { GameSetupService } from "../game-setup.service";
 import { Player } from "../../../model/types/player";
 
@@ -9,13 +10,23 @@ import { Player } from "../../../model/types/player";
     "./game-setup-player.component.scss"
   ]
 })
-export class GameSetupPlayerComponent {
+export class GameSetupPlayerComponent implements OnInit {
     @ViewChild("currentNameInput", {static: false}) currentNameInput: ElementRef;
 
     private currentColor: string;
     private currentName: string;
     constructor(private gameSetupService: GameSetupService) {
         this.gameSetupService.setDebugMode(true);
+        this.initialize();
+    }
+
+    private initialize(): void {
+        // Minimum player should be 2
+        _.map(_.range(0, 2), () => {
+            const player = new Player();
+            player.name = "";
+            this.gameSetupService.addPlayer(player).subscribe();
+        });
     }
 
     private reset(): void {
@@ -66,5 +77,9 @@ export class GameSetupPlayerComponent {
 
     getDataToString(): string {
         return this.gameSetupService.getDataToString();
+    }
+
+    ngOnInit() {
+
     }
 }

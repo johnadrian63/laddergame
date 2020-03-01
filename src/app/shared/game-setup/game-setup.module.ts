@@ -10,6 +10,8 @@ import { GameSetupDebugComponent } from "./game-setup-debug/game-setup-debug.com
 import { GameSetupComponent } from "./game-setup.component";
 import { GameSetupPlayerComponent } from "./game-setup-player/game-setup-player.component";
 import { GameSetupBetComponent } from "./game-setup-bet/game-setup-bet.component";
+import { GameSetupRungComponent } from "./game-setup-rung/game-setup-rung.component";
+import { RungGeneratorModule } from "../rung-generator/rung-generator.module";
 
 @NgModule({
     imports: [
@@ -18,17 +20,20 @@ import { GameSetupBetComponent } from "./game-setup-bet/game-setup-bet.component
         FormsModule,
         ColorPickerModule,
         EmojiPickerModule,
+        RungGeneratorModule,
     ],
     declarations: [
         GameSetupComponent,
         GameSetupPlayerComponent,
         GameSetupBetComponent,
+        GameSetupRungComponent,
         GameSetupDebugComponent
     ],
     exports: [
         GameSetupComponent,
         GameSetupPlayerComponent,
         GameSetupBetComponent,
+        GameSetupRungComponent,
         GameSetupDebugComponent
     ],
     providers: [

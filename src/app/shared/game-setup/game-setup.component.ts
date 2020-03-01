@@ -2,6 +2,7 @@ import { Component, ElementRef, ViewChild } from "@angular/core";
 import { GameSetupService } from "./game-setup.service";
 import { Player } from "../../model/types/player";
 import { GameSetupStateService } from "./game-setup-state.service";
+import { RungGeneratorService } from '../rung-generator/rung-generator.service';
 
 @Component({
     selector: "app-game-setup",
@@ -12,7 +13,8 @@ import { GameSetupStateService } from "./game-setup-state.service";
 })
 export class GameSetupComponent {
     constructor(private gameSetupStateService: GameSetupStateService,
-                private gameSetupService: GameSetupService) {
+                private gameSetupService: GameSetupService,
+                private rungGeneratorService: RungGeneratorService) {
         this.gameSetupService.setDebugMode(true);
     }
 
@@ -28,6 +30,10 @@ export class GameSetupComponent {
         return this.gameSetupStateService.isStepBet();
     }
 
+    isStepGenerateRungs(): boolean {
+        return this.gameSetupStateService.isStepGenerateRungs();
+    }
+
     goNext(): void {
         const currentStep = this.gameSetupStateService.getCurrentStep();
         this.gameSetupStateService.goNextStep(currentStep + 1);
@@ -40,6 +46,10 @@ export class GameSetupComponent {
 
     getCurrentStep(): number {
         return this.gameSetupStateService.getCurrentStep();
+    }
+
+    draw(): void {
+        this.rungGeneratorService.draw();
     }
 
     isDebugMode(): boolean {
