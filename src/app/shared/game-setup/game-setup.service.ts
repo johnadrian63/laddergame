@@ -11,7 +11,7 @@ export class GameSetupService {
     }
 
     addPlayer(player: Player): Observable<Player[]> {
-        if (!_.get(player, "name")) {
+        if (!_.has(player, "name")) {
             return throwError(GameSetupService.ERROR_MISSING_REQUIRED_PARAMETERS);
         }
         player.id = _.get(_.last(this.getPlayers()), "id", 0) + 1;

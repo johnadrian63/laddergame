@@ -1,10 +1,16 @@
-<h3 class="mb-3d p-0">
-    <span *ngIf="isStepPlayer()">Enter Players:</span>
-    <span *ngIf="isStepBet()">Enter Bets:</span>
-</h3>
+<h4 class="mb-3d p-0">
+    <span [ngClass]="{'d-none': !isStepPlayer()}">Enter Players:</span>
+    <span [ngClass]="{'d-none': !isStepBet()}">Enter Bets:</span>
+    <span [ngClass]="{'d-none': !isStepGenerateRungs()}">
+        <span class="mr-2">Draw Rungs: </span>
+        <span (click)="draw()" class="btn btn-info btn-sm">
+            <span class="fas fa-pencil-alt"></span> Draw</span>
+    </span>
+</h4>
 <div classs="p-2">
-    <app-game-setup-player *ngIf="isStepPlayer()"></app-game-setup-player>
-    <app-game-setup-bet *ngIf="isStepBet()"></app-game-setup-bet>
+    <app-game-setup-player [ngClass]="{'d-none': !isStepPlayer()}"></app-game-setup-player>
+    <app-game-setup-bet [ngClass]="{'d-none': !isStepBet()}"></app-game-setup-bet>
+    <app-game-setup-rung [ngClass]="{'d-none': !isStepGenerateRungs()}"></app-game-setup-rung>
     <div class="form-group text-right mt-2">
         <button *ngIf="getCurrentStep() > 0"
                 (click)="goBack()" type="button" class="btn btn-outline-info btn-sm px-3 m-2"
