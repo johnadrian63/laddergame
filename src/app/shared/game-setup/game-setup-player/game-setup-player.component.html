@@ -10,7 +10,9 @@
     <input type="text"
             [(ngModel)]="player.lineColor"
             class="form-control col-2 pick-color"
+            [cpDisableInput]="true"
             [(colorPicker)]="player.lineColor" [style.background]="player?.lineColor"
+            readonly="readonly"
             placeholder="Line color">
     <div class="input-group-append">
         <button class="btn btn-danger"
