@@ -1,19 +1,19 @@
 import { NgModule } from "@angular/core";
 import { RouterModule, Routes } from "@angular/router";
-import { PaymentComponent } from "./payment.component";
+import { PurchaseComponent } from "./purchase.component";
 
 const routes: Routes = [
   {
     path: "",
-    component: PaymentComponent
+    component: PurchaseComponent
   }
 ];
 @NgModule({
   declarations: [
-    PaymentComponent
+    PurchaseComponent
   ],
   imports: [
     RouterModule.forChild(routes)
   ],
 })
-export class PaymentRouteModule {}
+export class PurchaseRouteModule {}

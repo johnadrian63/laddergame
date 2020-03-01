@@ -24,8 +24,8 @@ const routes: Routes = [
     loadChildren: "./game/game.module#GameModule"
   },
   {
-    path: "payment",
-    loadChildren: "./payment/payment.module#PaymentModule"
+    path: "purchase",
+    loadChildren: "./purchase/purchase.module#PurchaseModule"
   }
 ];
 

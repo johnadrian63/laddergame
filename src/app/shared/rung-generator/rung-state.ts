@@ -111,7 +111,7 @@ export class RungState {
         let lengthCounter = 0;
         const currentCell = this.getCurrentCell();
         if (!currentCell) {
-            return;
+            return of(undefined);
         }
         currentCell.borderColorLeftBottom = this.getColor();
 
@@ -135,7 +135,7 @@ export class RungState {
         let lengthCounter = 0;
         const currentCell = this.getCurrentCell();
         if (!currentCell) {
-            return;
+            return of(undefined);
         }
         currentCell.borderColorRightBottom = this.getColor();
         const currentObservable = Observable.create((observable) => {
