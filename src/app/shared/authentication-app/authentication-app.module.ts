@@ -6,15 +6,19 @@ import { AuthenticationAppComponent } from "./authentication-app.component";
 import { AuthenticationAppService } from "./authentication-app.service";
 
 @NgModule({
-  declarations: [
-    AuthenticationAppComponent
-  ],
-  imports: [
-    NgbModule,
-    FormsModule,
-    AuthenticationAppRouteModule
-  ],
-  providers: [
-  ],
+    imports: [
+        NgbModule,
+        FormsModule,
+        AuthenticationAppRouteModule
+    ],
+    declarations: [
+        AuthenticationAppComponent
+    ],
+    exports: [
+        AuthenticationAppComponent
+    ],
+    providers: [
+        AuthenticationAppService
+    ]
 })
 export class AuthenticationAppModule {}
