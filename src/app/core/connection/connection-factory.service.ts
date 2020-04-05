@@ -1,0 +1,127 @@
+import { SERVICE_URL } from './service-url';
+import * as _ from "lodash";
+import { Injectable } from "@angular/core";
+import { HttpClient, HttpResponse } from '@angular/common/http';
+import { Observable, throwError } from "rxjs";
+import { catchError } from "rxjs/operators";
+
+@Injectable()
+export class ConnectionFactoryService {
+    constructor(private http: HttpClient) {
+    }
+
+    service(serviceUrl: string): BaseConnection {
+        let baseServiceUrl = SERVICE_URL[serviceUrl];        
+        return new BaseConnection(this.http, baseServiceUrl);
+    }                                              
+}
+
+export const METHOD_GET = "GET";
+export const METHOD_POST = "POST";
+export const METHOD_PUT = "PUT";
+export const METHOD_DELETE = "DELETE";
+
+export class BaseConnection {
+    private path: string = "";
+    constructor(private http: HttpClient, private baseServiceUrl: string) {
+
+    }
+
+    setPath(path: string): BaseConnection {
+        this.path = path;
+        return this;
+    }
+
+    getServiceUrl(): string {
+        return `${this.baseServiceUrl}/${this.path}`;
+    }
+    
+    get(query?: object, 
+        postBody?: any, 
+        version?: string, 
+        additionalOptions?: object, 
+        additionalHeaders?: object): Observable<any> {
+        return this.request(METHOD_GET, 
+            this.getServiceUrl(), 
+            query, 
+            postBody, 
+            additionalOptions,
+            additionalHeaders);
+    }
+
+    post(query?: object, 
+        postBody?: any, 
+        version?: string, 
+        additionalOptions?: object, 
+        additionalHeaders?: object): Observable<any> {
+            return this.request(METHOD_POST, 
+                this.getServiceUrl(), 
+                query, 
+                postBody, 
+                additionalOptions,
+                additionalHeaders);
+    }
+
+    put(query?: object, 
+        postBody?: any, 
+        version?: string, 
+        additionalOptions?: object, 
+        additionalHeaders?: object): Observable<any> {
+            return this.request(METHOD_PUT, 
+                this.getServiceUrl(), 
+                query, 
+                postBody, 
+                additionalOptions,
+                additionalHeaders);
+    }
+
+
+    delete(query?: object, 
+        postBody?: any, 
+        version?: string, 
+        additionalOptions?: object, 
+        additionalHeaders?: object): Observable<any> {
+            return this.request(METHOD_PUT, 
+                this.getServiceUrl(), 
+                query, 
+                postBody, 
+                additionalOptions,
+                additionalHeaders);
+    }
+
+    private request(method: string,
+                    requestUrl: string,
+                    query?: object,
+                    postBody?: any,
+                    additionalHeaders?: object,
+                    additionalOptions?: object): Observable<any> {
+        let request;
+        let options = _.assign({
+            params: query
+        }, additionalOptions);
+
+        switch(method) {
+            case METHOD_GET:
+                request = this.http.get(requestUrl, options);
+                break;
+            case METHOD_POST:
+                request = this.http.post(requestUrl, postBody, options);
+                break;
+            case METHOD_PUT:
+                request = this.http.put(requestUrl, postBody, options);
+                break;
+            case METHOD_DELETE:
+                request = this.http.delete(requestUrl, options);
+                break;
+            default:
+                return throwError("Invalid HTTP Verb");
+        }
+
+        return request
+            .pipe(catchError(error => this.handleError(error)));
+    }
+
+    private handleError(response: HttpResponse<any>): Observable<any> {
+        return throwError(response);
+    }
+}

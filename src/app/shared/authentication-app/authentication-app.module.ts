@@ -1,6 +1,7 @@
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { NgbModule } from "@ng-bootstrap/ng-bootstrap";
+import { ConnectionModule } from "../../core/connection/connection.module";
 import { AuthenticationAppComponent } from "./authentication-app.component";
 import { AuthenticationLoginAppComponent } from "./authentication-login-app/authentication-login-app.component";
 import { AuthenticationRegisterAppComponent } from "./authentication-register-app/authentication-register-app.component";
@@ -12,7 +13,8 @@ import { AuthenticationRegisterAppService } from "./authentication-register-app.
 @NgModule({
     imports: [
         NgbModule,
-        FormsModule
+        FormsModule,
+        ConnectionModule
     ],
     declarations: [
         AuthenticationAppComponent,

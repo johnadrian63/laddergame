@@ -1,3 +1,4 @@
+import { ConnectionFactoryService } from '../../../core/connection/connection-factory.service';
 import { Component, ElementRef, ViewChild } from "@angular/core";
 
 @Component({
@@ -8,6 +9,13 @@ import { Component, ElementRef, ViewChild } from "@angular/core";
   ]
 })
 export class AuthenticationLoginAppComponent {
-  constructor() {
+  constructor(private connectionFactoryService: ConnectionFactoryService) {
+    this.connectionFactoryService
+      .service("content")
+      .setPath("account")
+      .get(undefined)
+      .subscribe((response) => {
+          console.log("RESPONSE: ", response);
+      });
   }
 }
