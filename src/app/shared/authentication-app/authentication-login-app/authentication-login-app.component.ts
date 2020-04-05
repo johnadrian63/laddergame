@@ -17,5 +17,16 @@ export class AuthenticationLoginAppComponent {
       .subscribe((response) => {
           console.log("RESPONSE: ", response);
       });
+
+      this.connectionFactoryService
+      .service("content")
+      .setPath(`account/1`)
+      .post(undefined, {
+        accountId: 1,
+        firstName: "John Adrian"
+      })
+      .subscribe((response) => {
+          console.log("RESPONSE: ", response);
+      });
   }
 }
