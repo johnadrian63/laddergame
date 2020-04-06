@@ -20,7 +20,7 @@ import { AuthenticationRegisterAppService } from "./authentication-register-app.
         FormsModule,
         ReactiveFormsModule,
         ConnectionModule,
-        AuthenticationAdapterModule
+        AuthenticationAdapterModule,
     ],
     declarations: [
         AuthenticationAppComponent,

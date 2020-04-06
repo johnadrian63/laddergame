@@ -2,6 +2,7 @@ import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { RouterModule } from "@angular/router";
 import { NgbModule } from "@ng-bootstrap/ng-bootstrap";
+import { IdentityModule } from "../../model/identity/identity.module";
 import { AuthenticationAppModule } from "../../shared/authentication-app/authentication-app.module";
 import { HeaderNavigationViewComponent } from "./header-navigation-view.component";
 @NgModule({
@@ -13,6 +14,7 @@ import { HeaderNavigationViewComponent } from "./header-navigation-view.componen
         CommonModule,
         RouterModule,
         AuthenticationAppModule,
+        IdentityModule,
     ],
     exports: [
         HeaderNavigationViewComponent

@@ -1,19 +1,25 @@
 import { SERVICE_URL } from './service-url';
 import * as _ from "lodash";
 import { Injectable } from "@angular/core";
-import { HttpClient, HttpResponse } from '@angular/common/http';
+import { CookieService } from "ngx-cookie-service";
+import { HttpClient, HttpResponse, HttpHeaders } from '@angular/common/http';
 import { Observable, throwError } from "rxjs";
 import { catchError } from "rxjs/operators";
 
 @Injectable()
 export class ConnectionFactoryService {
-    constructor(private http: HttpClient) {
+    constructor(private http: HttpClient, private cookieService: CookieService) {
     }
 
     service(serviceUrl: string): BaseConnection {
         let baseServiceUrl = SERVICE_URL[serviceUrl];        
-        return new BaseConnection(this.http, baseServiceUrl);
-    }                                              
+        return new BaseConnection(this.http, baseServiceUrl, this.getAuthorizationAccessToken());
+    }
+
+    getAuthorizationAccessToken(): string {
+        return this.cookieService.get("accessToken");
+    }
+
 }
 
 export const METHOD_GET = "GET";
@@ -23,8 +29,9 @@ export const METHOD_DELETE = "DELETE";
 
 export class BaseConnection {
     private path: string = "";
-    constructor(private http: HttpClient, private baseServiceUrl: string) {
-
+    constructor(private http: HttpClient, 
+                private baseServiceUrl: string, 
+                private authorizationAccessToken: string) {
     }
 
     setPath(path: string): BaseConnection {
@@ -89,6 +96,14 @@ export class BaseConnection {
                 additionalHeaders);
     }
 
+    private getAuthorizationAccessToken(): string {
+        return this.authorizationAccessToken;
+    }
+
+    private hasAuthorizationtAccessToken(): boolean {
+        return !_.isEmpty(this.authorizationAccessToken);
+    }
+
     private request(method: string,
                     requestUrl: string,
                     query?: object,
@@ -96,10 +111,15 @@ export class BaseConnection {
                     additionalHeaders?: object,
                     additionalOptions?: object): Observable<any> {
         let request;
+        let headers = new HttpHeaders();
+        
+        if (this.hasAuthorizationtAccessToken()) {
+            headers = headers.append("Authorization", `Bearer ${this.getAuthorizationAccessToken()}`); 
+        }
+
         let options = _.assign({
             params: query,
-            headers: {
-            }
+            headers: headers
         }, additionalOptions);
 
         switch(method) {

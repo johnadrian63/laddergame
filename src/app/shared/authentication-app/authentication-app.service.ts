@@ -1,13 +1,12 @@
-import { AuthenticationAdapterAppService } from './authentication-adapter-app-service';
 import { Injectable } from "@angular/core";
 
 @Injectable()
 export class AuthenticationAppService {
-    
     static readonly AUTH_TYPE_REGISTER = "register";
     static readonly AUTH_TYPE_LOGIN = "login";
 
     private authType: string = AuthenticationAppService.AUTH_TYPE_LOGIN;
+    private loading: boolean = false;
     constructor() {
     }
 
@@ -29,5 +28,13 @@ export class AuthenticationAppService {
     
     setAuthTypeLogin(): void {
         this.setAuthType(AuthenticationAppService.AUTH_TYPE_LOGIN);
-    }    
+    }
+
+    setLoading(loading: boolean): void {
+        this.loading = loading;
+    }
+
+    isLoading(): boolean {
+        return this.loading;
+    }
 }

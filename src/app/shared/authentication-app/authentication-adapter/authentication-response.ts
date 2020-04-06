@@ -6,3 +6,10 @@ export class AuthenticationResponse {
     dateCreated?: string;
 }
 
+export class AuthenticationLoginResponse {
+    accessToken?: string;
+    tokenType?: string;
+    token?: string;
+    message?: string;
+}
+

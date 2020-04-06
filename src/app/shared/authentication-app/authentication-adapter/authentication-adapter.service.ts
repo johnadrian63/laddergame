@@ -1,8 +1,9 @@
-import { Observable } from 'rxjs';
+import { Observable } from "rxjs";
+import { map } from "rxjs/operators";
 import { Injectable } from "@angular/core";
 import { AuthenticationInterface } from "./authentication-interface";
-import { AuthenticationRequest } from './authentication-request';
-import { AuthenticationResponse } from './authentication-response';
+import { AuthenticationRequest } from "./authentication-request";
+import { AuthenticationResponse, AuthenticationLoginResponse } from "./authentication-response";
 import { EmailAuthenticationService } from "./email-authentication.service";
 import { GoogleAuthenticationService } from "./google-authentication.service";
 import { FacebookAuthenticationService } from "./facebook-authentication.service";
@@ -30,7 +31,7 @@ export class AuthenticationAdapterService {
         }
     }
 
-    login(type: string, requestParams?: AuthenticationRequest): Observable<AuthenticationResponse> {
+    login(type: string, requestParams?: AuthenticationRequest): Observable<AuthenticationLoginResponse> {
         return this.getAdapter(type)
             .login(requestParams);
     }

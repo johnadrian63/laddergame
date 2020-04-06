@@ -1,11 +1,17 @@
 <h3 class="mb-3">Registration</h3>
 <form [formGroup]="currentForm" (ngSubmit)="onSubmit()">
+    <div *ngIf="isLoading()" class="loading-overlay">
+        <div class="loading-overlay-bg"></div>
+        <div class="d-flex justify-content-center align-items-center w-100 h-100">
+            <span class="fas fa-circle-notch fa-spin fa-2x"></span>
+        </div>
+    </div>
     <div class="form-group">
         <input 
             type="text" 
             [formControl]="firstName" 
             [class.border-danger]="firstName.hasError('required') && firstName.touched"
-            class="form-control" 
+            class="form-control rounded-0" 
             id="firstName" 
             name="firstName"
             placeholder="First Name">
@@ -19,7 +25,7 @@
             type="text" 
             [formControl]="lastName"
             [class.border-danger]="lastName.hasError('required') && lastName.touched"
-            class="form-control" 
+            class="form-control rounded-0" 
             id="lastName" 
             name="lastName"
             placeholder="Last Name">
@@ -33,7 +39,7 @@
             type="text" 
             [formControl]="email" 
             [class.border-danger]="(email.hasError('required') || email.hasError('email')) && email.touched"
-            class="form-control" 
+            class="form-control rounded-0" 
             id="email" 
             name="email"
             placeholder="Email">
@@ -47,7 +53,7 @@
             type="text" 
             [formControl]="confirmEmail" 
             [class.border-danger]="(confirmEmail.hasError('required') || confirmEmail.hasError('email')) && confirmEmail.touched"
-            class="form-control" 
+            class="form-control rounded-0" 
             id="confirmEmail" 
             name="confirmEmail"
             placeholder="Confirm Email">
@@ -62,7 +68,7 @@
             type="password" 
             [formControl]="password" 
             [class.border-danger]="password.hasError('required') && password.touched"
-            class="form-control" 
+            class="form-control rounded-0" 
             id="password" 
             name="password"
             placeholder="Password">
@@ -71,7 +77,7 @@
                 <span *ngIf="password.hasError('minlength')">Password should have minimum of 5 characters</span>
             </p>
     </div>
-    <button type="submit" class="btn btn-primary mb-2 w-100">Submit</button>
+    <button type="submit" class="btn btn-primary mb-2 w-100 rounded-0">Register</button>
     <div class="text-center">
         <span class="mr-2">Existing User?</span> <a [routerLink]="" (click)="gotoLogin()">Login</a>
     </div>

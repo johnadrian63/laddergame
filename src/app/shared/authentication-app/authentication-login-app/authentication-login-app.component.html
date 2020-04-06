@@ -1,14 +1,42 @@
 <h3 class="mb-3">Login</h3>
-<form>
-    <div class="form-group mb-2">
-        <input type="email" class="form-control" placeholder="Email">
+<div *ngIf="isCredentialsInvalid()" class="alert alert-danger">
+    Invalid Email or Password.
+</div>
+<form [formGroup]="currentForm" (ngSubmit)="onSubmit()">
+    <div *ngIf="isLoading()" class="loading-overlay">
+        <div class="loading-overlay-bg"></div>
+        <div class="d-flex justify-content-center align-items-center w-100 h-100">
+            <span class="fas fa-circle-notch fa-spin fa-2x"></span>
+        </div>
     </div>
-    <div class="form-group mb-2">
-        <input type="password" class="form-control" placeholder="Password">
+    <div class="form-group">
+        <input 
+            type="text" 
+            [formControl]="email" 
+            [class.border-danger]="(email.hasError('required') || email.hasError('email')) && email.touched"
+            class="form-control rounded-0" 
+            id="email" 
+            name="email"
+            placeholder="Email">
+            <p *ngIf="email.invalid && email.touched" class="input-errors">
+                <span *ngIf="email.hasError('required')">Email is required</span>
+                <span *ngIf="email.hasError('email')">Your Email is invalid</span>
+            </p>
     </div>
-    <div class="d-flex justify-content-center mb-1">
-        <button type="submit" class="btn btn-primary flex-fill">Login</button>
+    <div class="form-group">
+        <input 
+            type="password" 
+            [formControl]="password" 
+            [class.border-danger]="password.hasError('required') && password.touched"
+            class="form-control rounded-0" 
+            id="password" 
+            name="password"
+            placeholder="Password">
+            <p *ngIf="password.invalid && password.touched" class="input-errors">
+                <span *ngIf="password.hasError('required')">Password is required</span>
+            </p>
     </div>
+    <button type="submit" class="btn btn-primary mb-2 w-100 rounded-0">Login</button>
     <div class="text-center">
         <span class="mr-2">New to Laddergame?</span> <a [routerLink]="" (click)="gotoRegister()">Create an account</a>
     </div>

@@ -1,5 +1,6 @@
 import { Component, ElementRef, ViewChild } from "@angular/core";
-import { Validators, FormGroup, FormControl, FormBuilder } from '@angular/forms';
+import { Validators, FormGroup, FormControl, FormBuilder } from "@angular/forms";
+import { finalize } from "rxjs/operators";
 import { AuthenticationAdapterService } from "../authentication-adapter/authentication-adapter.service";
 import { AuthenticationAppService } from "../authentication-app.service";
 
@@ -79,7 +80,12 @@ export class AuthenticationRegisterAppComponent {
         this.register();
     }
 
+    isLoading(): boolean {
+        return this.authenticationAppService.isLoading();
+    }
+
     private register(): void {
+        this.authenticationAppService.setLoading(true);
         this.registerEmail();
     }
 
@@ -89,8 +95,12 @@ export class AuthenticationRegisterAppComponent {
         };
         this.authenticationAdapterService
             .register(AuthenticationAdapterService.TYPE_EMAIL, params)
+            .pipe(finalize(() => {
+                this.authenticationAppService.setLoading(false);
+            }))
             .subscribe(() => {
-                alert("REGISTER SUCCESS!");
+            }, (error) => {
+                console.log("LOGIN ERROR: ", error);
             });
     }
 
