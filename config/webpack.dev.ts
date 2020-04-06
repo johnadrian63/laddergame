@@ -10,7 +10,8 @@ module.exports = merge(common, {
     devServer: {
         port: 9000,
         compress: true,
-        historyApiFallback: true
+        historyApiFallback: true,
+        liveReload: false
     },
     plugins: [
     // new BundleAnalyzerPlugin(),

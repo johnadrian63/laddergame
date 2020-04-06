@@ -1,13 +1,107 @@
 import { Component, ElementRef, ViewChild } from "@angular/core";
+import { Validators, FormGroup, FormControl, FormBuilder } from '@angular/forms';
+import { AuthenticationAdapterService } from "../authentication-adapter/authentication-adapter.service";
+import { AuthenticationAppService } from "../authentication-app.service";
 
 @Component({
-  selector: "app-authentication-register-app",
-  templateUrl: "./authentication-register-app.component.html",
-  styleUrls: [
-    "./authentication-register-app.component.scss"
-  ]
+    selector: "app-authentication-register-app",
+    templateUrl: "./authentication-register-app.component.html",
+    styleUrls: [
+        "../authentication-app.component.scss",
+        "./authentication-register-app.component.scss"
+    ]
 })
 export class AuthenticationRegisterAppComponent {
-  constructor() {
-  }
+    currentForm: FormGroup;
+    firstName = new FormControl();
+    lastName = new FormControl();
+    email = new FormControl();
+    confirmEmail = new FormControl();
+    password = new FormControl();
+
+    constructor(private authenticationAppService: AuthenticationAppService,
+                private authenticationAdapterService: AuthenticationAdapterService,
+                private formBuilder: FormBuilder) {
+        this.initializeForm();
+    }
+
+    private initializeForm(): void {
+        const MIN_LENGTH_THRESHOLD = 2;
+        const MIN_LENGTH_PASSWORD_THRESHOLD = 5;
+        const MAX_LENGTH_THRESHOLD = 100;
+
+        this.currentForm = this.formBuilder.group({
+            firstName: this.firstName,
+            lastName: this.lastName,
+            email: this.email,
+            confirmEmail: this.confirmEmail,
+            password: this.password
+        });
+
+        this.currentForm.controls["firstName"].setValidators([
+            Validators.required,
+            Validators.minLength(MIN_LENGTH_THRESHOLD),
+            Validators.maxLength(MAX_LENGTH_THRESHOLD)
+        ]);
+
+        this.currentForm.controls["lastName"].setValidators([
+            Validators.required,
+            Validators.minLength(MIN_LENGTH_THRESHOLD),
+            Validators.maxLength(MAX_LENGTH_THRESHOLD)
+        ]);
+
+        this.currentForm.controls["email"].setValidators([
+            Validators.required,
+            Validators.email
+        ]);
+
+        this.currentForm.controls["confirmEmail"].setValidators([
+            Validators.required,
+            Validators.email
+        ]);
+
+        this.currentForm.controls["password"].setValidators([
+            Validators.required,
+            Validators.minLength(MIN_LENGTH_PASSWORD_THRESHOLD)
+        ]);
+    }
+
+    gotoLogin(): void {
+        this.authenticationAppService.setAuthTypeLogin();
+    }
+
+    onSubmit(): void {
+        if (!this.currentForm.valid) {
+          this.validateFormFields(this.currentForm);
+            return;
+        }
+
+        this.register();
+    }
+
+    private register(): void {
+        this.registerEmail();
+    }
+
+    private registerEmail(): void {
+        const params = {
+            email: "johnadriantan@gmail.com"
+        };
+        this.authenticationAdapterService
+            .register(AuthenticationAdapterService.TYPE_EMAIL, params)
+            .subscribe(() => {
+                alert("REGISTER SUCCESS!");
+            });
+    }
+
+    private validateFormFields(formGroup: FormGroup): void {
+        Object.keys(formGroup.controls).forEach(field => {
+            const control = formGroup.get(field);            
+            if (control instanceof FormControl) {            
+                control.markAsTouched({ onlySelf: true });
+            } else if (control instanceof FormGroup) {       
+                this.validateFormFields(control);           
+            }
+        });
+    }
 }

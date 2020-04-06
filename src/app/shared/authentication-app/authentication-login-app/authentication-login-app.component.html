@@ -1,4 +1,4 @@
-<h3 class="mb-3">Login Here</h3>
+<h3 class="mb-3">Login</h3>
 <form>
     <div class="form-group mb-2">
         <input type="email" class="form-control" placeholder="Email">
@@ -9,11 +9,14 @@
     <div class="d-flex justify-content-center mb-1">
         <button type="submit" class="btn btn-primary flex-fill">Login</button>
     </div>
-    <div class="d-flex flex-column">
+    <div class="text-center">
+        <span class="mr-2">New to Laddergame?</span> <a [routerLink]="" (click)="gotoRegister()">Create an account</a>
+    </div>
+    <!-- <div class="d-flex flex-column">
         <p class="text-center py-0 my-1">or</p>
         <div class="d-flex justify-content-center mb-2 py-1 w-100">
             <button class="btn btn-danger mr-1 flex-fill">Google</button>
             <button class="btn btn-info ml-1 py-0 flex-fill">Facebook</button>
         </div>
-    </div>
+    </div> -->
 </form>

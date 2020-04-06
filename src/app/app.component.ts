@@ -6,6 +6,7 @@ import {
     NavigationEnd,
     RouterEvent
 } from "@angular/router";
+import { AppService } from "./app.service";
 @Component({
     selector: "app-root",
     templateUrl: "./app.component.html",
@@ -15,39 +16,29 @@ import {
 })
 export class AppComponent {
     private loading: boolean = false;
-    private navCanvasOpen: boolean = false;
     constructor(private route: ActivatedRoute,
-        private router: Router) {
-
+        private router: Router,
+        private appService: AppService) {
         this.router
             .events
             .subscribe((event: RouterEvent) => {
                 if (event instanceof NavigationStart) {
-                    this.setLoading(true);
+                    this.appService.setLoading(true);
                     console.log("START NAVIGATION");
                 }
 
                 if (event instanceof NavigationEnd) {
-                    this.setLoading(false);
-                    this.navCanvasOpen = false;
+                    this.appService.setLoading(false);
                     console.log("END NAVIGATION");
                 }
             });
-    }
-
-    toggle(): void {
-        this.navCanvasOpen = !this.navCanvasOpen;
-    }
-
-    isNavCanvasOpen(): boolean {
-        return this.navCanvasOpen;
     }
 
     open(): void {
     }
 
     isLoading(): boolean {
-        return this.loading;
+        return this.appService.isLoading();
     }
 
     setLoading(loading: boolean): void {
@@ -60,7 +51,6 @@ export class AppComponent {
 
     onDeactivate(): void {
         console.log("ON DEACTIVATE");
-
     }
 
 }

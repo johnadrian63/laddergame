@@ -1,0 +1,27 @@
+.navbar-brand {
+    cursor: pointer;
+    outline: none;
+}
+
+.nav-link,
+.auth-link {
+    cursor: pointer;
+    outline: 0;
+}
+
+.dropdown-menu {
+    min-width: 0 !important;
+  }
+  
+  .dropdown-item {
+    cursor: pointer;
+  }
+  
+  .active {
+    background-color: #E2E6EA;
+  }
+  
+  .nav-item .btn {
+    outline: none;
+  }
+  

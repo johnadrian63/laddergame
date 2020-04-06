@@ -1,4 +1,12 @@
 .pick-color[readonly] {
-  background: #fff;
-  cursor: pointer;
+    background: #fff;
+    cursor: pointer;
+}
+
+
+.input-errors {
+    color: #FF0000;
+    font-size: 0.85em;
+    margin-top: 0.2em;
+    padding: 0;
 }

@@ -1,1 +1,4 @@
-<app-authentication-login-app></app-authentication-login-app>
+<app-authentication-login-app
+    *ngIf="isAuthTypeLogin()"></app-authentication-login-app>
+<app-authentication-register-app
+    *ngIf="isAuthTypeRegister()"></app-authentication-register-app>

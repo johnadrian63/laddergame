@@ -26,14 +26,6 @@ const routes: Routes = [
     {
         path: "purchase",
         loadChildren: "./front/purchase-view/purchase-view.module#PurchaseViewModule"
-    },
-    {
-        path: "login",
-        loadChildren: "./front/authentication-view/authentication-view.module#AuthenticationViewModule"
-    },
-    {
-        path: "register",
-        loadChildren: "./front/authentication-view/authentication-view.module#AuthenticationViewModule"
     }
 ];
 

@@ -1,4 +1,5 @@
-import { Component, ElementRef, ViewChild } from "@angular/core";
+import { Component, ElementRef, ViewChild, OnDestroy } from "@angular/core";
+import { AuthenticationAppService } from './authentication-app.service';
 
 @Component({
   selector: "app-authentication-app",
@@ -7,7 +8,19 @@ import { Component, ElementRef, ViewChild } from "@angular/core";
     "./authentication-app.component.scss"
   ]
 })
-export class AuthenticationAppComponent {
-  constructor() {
-  }
+export class AuthenticationAppComponent implements OnDestroy {
+    constructor(private authenticationAppService: AuthenticationAppService) {
+    }
+
+    isAuthTypeLogin(): boolean {
+        return this.authenticationAppService.isAuthTypeLogin();
+    }
+
+    isAuthTypeRegister(): boolean {
+        return this.authenticationAppService.isAuthTypeRegister();
+    }
+
+    ngOnDestroy() {
+        this.authenticationAppService.setAuthTypeLogin();
+    }
 }

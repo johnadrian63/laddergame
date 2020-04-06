@@ -3,7 +3,7 @@ import { Injectable } from "@angular/core";
 import { AuthenticationInterface } from "./authentication-interface";
 import { Observable, of } from "rxjs";
 @Injectable()
-export class AuthenticationLoginAppService implements AuthenticationInterface {
+export class AuthenticationLoginAppService {
     constructor(private connectionFactoryService: ConnectionFactoryService) {
     }
 

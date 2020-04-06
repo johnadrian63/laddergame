@@ -1,0 +1,20 @@
+import { Injectable } from "@angular/core";
+import { Observable, of } from "rxjs";
+import { ConnectionFactoryService } from "../../../core/connection/connection-factory.service";
+import { AuthenticationInterface } from "./authentication-interface";
+import { AuthenticationResponse } from "./authentication-response";
+import { AuthenticationRequest } from "./authentication-request";
+
+@Injectable()
+export class GoogleAuthenticationService implements AuthenticationInterface {
+    constructor() {
+    }
+
+    login(requestData?: AuthenticationRequest): Observable<AuthenticationResponse> {
+        return of(undefined);
+    }
+
+    register(requestData?: AuthenticationRequest): Observable<AuthenticationResponse> {
+        return of(undefined);
+    }
+}

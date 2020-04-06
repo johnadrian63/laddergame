@@ -81,7 +81,7 @@ export class BaseConnection {
         version?: string, 
         additionalOptions?: object, 
         additionalHeaders?: object): Observable<any> {
-            return this.request(METHOD_PUT, 
+            return this.request(METHOD_DELETE, 
                 this.getServiceUrl(), 
                 query, 
                 postBody, 
@@ -97,7 +97,9 @@ export class BaseConnection {
                     additionalOptions?: object): Observable<any> {
         let request;
         let options = _.assign({
-            params: query
+            params: query,
+            headers: {
+            }
         }, additionalOptions);
 
         switch(method) {
