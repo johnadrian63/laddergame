@@ -14,4 +14,11 @@ export class IdentityAccountModelService {
             .setPath(`account/${accountId}`)
             .get({});
     }
+
+    logout(): Observable<void> {
+        return this.ConnectionFactoryService
+            .service("identity")
+            .setPath(`account/logout`)
+            .post({});
+    }
 }

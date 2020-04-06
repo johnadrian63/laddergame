@@ -1,6 +1,6 @@
 import { Component, ElementRef, ViewChild, OnInit } from "@angular/core";
 import { NgbModal, ModalDismissReasons } from "@ng-bootstrap/ng-bootstrap";
-import { IdentityAccountModelService } from "../../model/identity/identity-account-model.service";
+import { IdentityService } from "../../model/site/identity.service";
 import { IdentityAccount } from "../../model/types/identity-account";
 @Component({
     selector: "app-header-navigation-view",
@@ -13,7 +13,7 @@ export class HeaderNavigationViewComponent implements OnInit {
     @ViewChild("authenticationAppContent", {static: false}) authenticationAppContent: NgbModal;
     private navCanvasOpen: boolean = false;
     constructor(private modalService: NgbModal,
-                private identityAccountModelService: IdentityAccountModelService) {
+                private identityService: IdentityService) {
     }
 
     ngOnInit() {
@@ -21,10 +21,15 @@ export class HeaderNavigationViewComponent implements OnInit {
     }
 
     private initialize(): void {
-        this.identityAccountModelService.getAccount(123)
-            .subscribe((account: IdentityAccount) => {
-                console.log("ACCOUNT INFO: ", account);
-            });
+        this.identityService.initialize(123);
+    }
+
+    hasIdentity(): boolean {
+        return this.identityService.hasIdentity();
+    }
+
+    isInitialized(): boolean {
+        return this.identityService.isInitialized();
     }
 
     toggle(): void {
@@ -39,6 +44,13 @@ export class HeaderNavigationViewComponent implements OnInit {
         this.modalService.open(this.authenticationAppContent);
     }
 
+    logout(): void {
+        this.identityService
+            .logout()
+            .subscribe((response) => {
+                console.log("Logout success", response);
+            });
+    }
 }
 
 
