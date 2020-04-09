@@ -1,5 +1,5 @@
 import * as _ from "lodash";
-import { Component, ElementRef, ViewChild } from "@angular/core";
+import { Component, ElementRef, ViewChild, Output, EventEmitter } from "@angular/core";
 import { Validators, FormGroup, FormControl, FormBuilder } from "@angular/forms";
 import { finalize, map } from "rxjs/operators";
 import { CookieService } from "ngx-cookie-service";
@@ -17,6 +17,7 @@ import { IdentityService } from "../../../model/site/identity.service";
     ]
 })
 export class AuthenticationLoginAppComponent {
+    @Output() onAuthenticate: EventEmitter<boolean> = new EventEmitter<boolean>();
     currentForm: FormGroup;
     email = new FormControl();
     password = new FormControl();
@@ -29,6 +30,7 @@ export class AuthenticationLoginAppComponent {
                 private formBuilder: FormBuilder) {
         this.initializeForm();
     }
+
     private initializeForm(): void {
         const MIN_LENGTH_THRESHOLD = 2;
         const MIN_LENGTH_PASSWORD_THRESHOLD = 5;
@@ -91,8 +93,10 @@ export class AuthenticationLoginAppComponent {
                 this.authenticationAppService.setLoading(false);
             }))
             .subscribe(() => {
+                this.onAuthenticate.emit(true);
                 this.identityService.initialize();
             }, error => {
+                this.onAuthenticate.emit(false);
                 this.setCredentialInvalid(true);
                 console.log("LOGIN ERROR: ", error);
             });

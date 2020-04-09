@@ -51,6 +51,14 @@ export class HeaderNavigationViewComponent implements OnInit {
                 console.log("Logout success", response);
             });
     }
+
+    onAuthenticate(authenticated: boolean): void {
+        console.log("AUTHENTICATED", authenticated);
+        if (!authenticated) {
+            return;
+        }
+        this.modalService.dismissAll();
+    }
 }
 
 

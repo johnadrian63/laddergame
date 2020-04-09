@@ -1,8 +1,9 @@
-import { Component, ElementRef, ViewChild } from "@angular/core";
+import { Component, ElementRef, ViewChild, Output, EventEmitter } from "@angular/core";
 import { Validators, FormGroup, FormControl, FormBuilder } from "@angular/forms";
 import { finalize } from "rxjs/operators";
 import { AuthenticationAdapterService } from "../authentication-adapter/authentication-adapter.service";
 import { AuthenticationAppService } from "../authentication-app.service";
+import { matchValueValidator } from "../../../core/utilities/validator/match-value-validator";
 
 @Component({
     selector: "app-authentication-register-app",
@@ -13,12 +14,13 @@ import { AuthenticationAppService } from "../authentication-app.service";
     ]
 })
 export class AuthenticationRegisterAppComponent {
+    @Output() onAuthenticate: EventEmitter<boolean> = new EventEmitter<boolean>();
     currentForm: FormGroup;
     firstName = new FormControl();
     lastName = new FormControl();
     email = new FormControl();
-    confirmEmail = new FormControl();
     password = new FormControl();
+    passwordConfirm = new FormControl();
 
     constructor(private authenticationAppService: AuthenticationAppService,
                 private authenticationAdapterService: AuthenticationAdapterService,
@@ -35,8 +37,8 @@ export class AuthenticationRegisterAppComponent {
             firstName: this.firstName,
             lastName: this.lastName,
             email: this.email,
-            confirmEmail: this.confirmEmail,
-            password: this.password
+            password: this.password,
+            passwordConfirm: this.passwordConfirm,
         });
 
         this.currentForm.controls["firstName"].setValidators([
@@ -56,14 +58,14 @@ export class AuthenticationRegisterAppComponent {
             Validators.email
         ]);
 
-        this.currentForm.controls["confirmEmail"].setValidators([
-            Validators.required,
-            Validators.email
-        ]);
-
         this.currentForm.controls["password"].setValidators([
             Validators.required,
             Validators.minLength(MIN_LENGTH_PASSWORD_THRESHOLD)
+        ]);
+
+        this.currentForm.controls["passwordConfirm"].setValidators([
+            Validators.required,
+            matchValueValidator("password", this.currentForm)
         ]);
     }
 

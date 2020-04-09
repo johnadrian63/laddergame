@@ -57,6 +57,6 @@
         </span>
     </div>
     <div class="modal-body pt-0 pb-3 px-4">
-        <app-authentication-app></app-authentication-app>
+        <app-authentication-app (onAuthenticate)="onAuthenticate($event)"></app-authentication-app>
     </div>
 </ng-template>

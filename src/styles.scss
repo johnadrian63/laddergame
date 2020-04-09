@@ -19,6 +19,9 @@ body {
     cursor: pointer;
 }
 
+.modal-content {
+  border-radius: 0;
+}
 
 @media (max-width: 991.98px) {
   .offcanvas-collapse {

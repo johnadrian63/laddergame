@@ -1,4 +1,11 @@
-import { Component, ElementRef, ViewChild, OnDestroy } from "@angular/core";
+import { 
+  Component, 
+  ElementRef, 
+  ViewChild, 
+  Output, 
+  EventEmitter, 
+  OnDestroy 
+} from "@angular/core";
 import { AuthenticationAppService } from "./authentication-app.service";
 import { IdentityAccountModelService } from "../../model/identity/identity-account-model.service";
 
@@ -10,6 +17,7 @@ import { IdentityAccountModelService } from "../../model/identity/identity-accou
   ]
 })
 export class AuthenticationAppComponent implements OnDestroy {
+    @Output() onAuthenticate: EventEmitter<boolean> = new EventEmitter<boolean>();
     constructor(private authenticationAppService: AuthenticationAppService) {
 
     }
@@ -20,6 +28,10 @@ export class AuthenticationAppComponent implements OnDestroy {
 
     isAuthTypeRegister(): boolean {
         return this.authenticationAppService.isAuthTypeRegister();
+    }
+
+    authenticate(authenticated: boolean): void {
+        this.onAuthenticate.emit(authenticated);
     }
 
     ngOnDestroy() {
