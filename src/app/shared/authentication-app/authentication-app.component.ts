@@ -8,6 +8,7 @@ import {
 } from "@angular/core";
 import { AuthenticationAppService } from "./authentication-app.service";
 import { IdentityAccountModelService } from "../../model/identity/identity-account-model.service";
+import { IdentityService } from "../../model/site/identity.service";
 
 @Component({
   selector: "app-authentication-app",
@@ -18,7 +19,8 @@ import { IdentityAccountModelService } from "../../model/identity/identity-accou
 })
 export class AuthenticationAppComponent implements OnDestroy {
     @Output() onAuthenticate: EventEmitter<boolean> = new EventEmitter<boolean>();
-    constructor(private authenticationAppService: AuthenticationAppService) {
+    constructor(private authenticationAppService: AuthenticationAppService,
+                private identityService: IdentityService) {
 
     }
 
@@ -32,6 +34,9 @@ export class AuthenticationAppComponent implements OnDestroy {
 
     authenticate(authenticated: boolean): void {
         this.onAuthenticate.emit(authenticated);
+        if (authenticated) {
+            this.identityService.initialize();
+        }
     }
 
     ngOnDestroy() {

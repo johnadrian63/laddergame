@@ -1,4 +1,7 @@
 <h3 class="mb-3">Registration</h3>
+<div *ngIf="isEmailTaken()" class="alert alert-danger">
+    Email is already taken.
+</div>
 <form [formGroup]="currentForm" (ngSubmit)="onSubmit()">
     <div *ngIf="isLoading()" class="loading-overlay">
         <div class="loading-overlay-bg"></div>
@@ -76,7 +79,7 @@
                 <span *ngIf="passwordConfirm.hasError('matchValue') && !passwordConfirm.hasError('required')">Your Password and Confirmation Password do not match</span>
             </p>
     </div>
-    <button type="submit" class="btn btn-primary mb-2 w-100 rounded-0">Register</button>
+    <button type="submit" class="btn btn-primary mb-2 w-100 rounded-0" [disabled]="isLoading()">Register</button>
     <div class="text-center">
         <span class="mr-2">Existing User?</span> <a [routerLink]="" (click)="gotoLogin()">Login</a>
     </div>

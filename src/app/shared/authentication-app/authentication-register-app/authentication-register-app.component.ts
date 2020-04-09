@@ -1,9 +1,12 @@
+import * as _ from "lodash";
 import { Component, ElementRef, ViewChild, Output, EventEmitter } from "@angular/core";
 import { Validators, FormGroup, FormControl, FormBuilder } from "@angular/forms";
-import { finalize } from "rxjs/operators";
+import { finalize, flatMap } from "rxjs/operators";
 import { AuthenticationAdapterService } from "../authentication-adapter/authentication-adapter.service";
+import { AuthenticationErrorResponse } from "../authentication-adapter/authentication-response";
 import { AuthenticationAppService } from "../authentication-app.service";
 import { matchValueValidator } from "../../../core/utilities/validator/match-value-validator";
+import { EMAIL_EXISTS } from "../../../core/constant/error-key";
 
 @Component({
     selector: "app-authentication-register-app",
@@ -22,6 +25,7 @@ export class AuthenticationRegisterAppComponent {
     password = new FormControl();
     passwordConfirm = new FormControl();
 
+    private error: AuthenticationErrorResponse;
     constructor(private authenticationAppService: AuthenticationAppService,
                 private authenticationAdapterService: AuthenticationAdapterService,
                 private formBuilder: FormBuilder) {
@@ -74,6 +78,7 @@ export class AuthenticationRegisterAppComponent {
     }
 
     onSubmit(): void {
+        this.setError(undefined);
         if (!this.currentForm.valid) {
           this.validateFormFields(this.currentForm);
             return;
@@ -92,18 +97,46 @@ export class AuthenticationRegisterAppComponent {
     }
 
     private registerEmail(): void {
-        const params = {
-            email: "johnadriantan@gmail.com"
+        const registrationData = {
+            firstName: this.firstName.value,
+            lastName: this.lastName.value,
+            email: this.email.value,
+            password: this.password.value,
         };
+        console.log("AUTHENTICATION DATA: ", registrationData);
         this.authenticationAdapterService
-            .register(AuthenticationAdapterService.TYPE_EMAIL, params)
+            .register(AuthenticationAdapterService.TYPE_EMAIL, registrationData)
             .pipe(finalize(() => {
                 this.authenticationAppService.setLoading(false);
+            }), flatMap(() => {
+                const loginData = _.pick(registrationData, ["email", "password"])
+                return this.authenticationAdapterService
+                    .login(AuthenticationAdapterService.TYPE_EMAIL, loginData);
             }))
             .subscribe(() => {
+                this.onAuthenticate.emit(true);
             }, (error) => {
-                console.log("LOGIN ERROR: ", error);
+                this.onAuthenticate.emit(false);
+                this.setError(_.get(error, "error"));
+                console.log("LOGIN ERROR: ", this.getErrors());
             });
+    }
+
+    private setError(error): void {
+        this.error = error;
+        console.log("ERRORS");
+    }
+
+    getErrors(): AuthenticationErrorResponse {
+        return this.error;
+    }
+
+    getEmailErrors(): string[] {
+        return _.get(this.getErrors(), "email");
+    }
+
+    isEmailTaken(): boolean {
+        return _.includes(this.getEmailErrors(), EMAIL_EXISTS);
     }
 
     private validateFormFields(formGroup: FormGroup): void {

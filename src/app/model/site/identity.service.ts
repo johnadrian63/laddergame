@@ -16,10 +16,10 @@ export class IdentityService {
                 private cookieService: CookieService) {
     }
 
-    initialize(accountId?: number): void {
+    initialize(): void {
         this.setInitialize(false);
         this.identityAccountModelService
-            .getAccount(accountId)
+            .getAccount()
             .pipe(finalize(() => {
                 this.setInitialize(true);                
             }))

@@ -7,7 +7,6 @@ import { AuthenticationAppService } from "../authentication-app.service";
 import { AuthenticationLoginResponse } from "../authentication-adapter/authentication-response";
 import { AuthenticationAdapterService } from "../authentication-adapter/authentication-adapter.service";
 import { ConnectionFactoryService } from "../../../core/connection/connection-factory.service";
-import { IdentityService } from "../../../model/site/identity.service";
 @Component({
     selector: "app-authentication-login-app",
     templateUrl: "./authentication-login-app.component.html",
@@ -26,7 +25,6 @@ export class AuthenticationLoginAppComponent {
     constructor(private authenticationAppService: AuthenticationAppService,
                 private authenticationAdapterService: AuthenticationAdapterService,
                 private cookieService: CookieService,
-                private identityService: IdentityService,
                 private formBuilder: FormBuilder) {
         this.initializeForm();
     }
@@ -84,17 +82,12 @@ export class AuthenticationLoginAppComponent {
         };
         this.authenticationAdapterService
             .login(AuthenticationAdapterService.TYPE_EMAIL, requestData)
-            .pipe(
-                map((response: AuthenticationLoginResponse) => {
-                    this.cookieService.set("accessToken", _.get(response, "accessToken"));
-                    return response;
-                }),                
+            .pipe(          
                 finalize(() => {
                 this.authenticationAppService.setLoading(false);
             }))
             .subscribe(() => {
                 this.onAuthenticate.emit(true);
-                this.identityService.initialize();
             }, error => {
                 this.onAuthenticate.emit(false);
                 this.setCredentialInvalid(true);

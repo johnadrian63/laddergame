@@ -21,7 +21,7 @@ export class HeaderNavigationViewComponent implements OnInit {
     }
 
     private initialize(): void {
-        this.identityService.initialize(123);
+        this.identityService.initialize();
     }
 
     hasIdentity(): boolean {

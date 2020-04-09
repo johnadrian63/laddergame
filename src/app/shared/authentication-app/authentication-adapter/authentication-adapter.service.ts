@@ -1,8 +1,10 @@
+import * as _ from "lodash";
 import { Observable } from "rxjs";
 import { map } from "rxjs/operators";
 import { Injectable } from "@angular/core";
 import { AuthenticationInterface } from "./authentication-interface";
 import { AuthenticationRequest } from "./authentication-request";
+import { CookieService } from "ngx-cookie-service";
 import { AuthenticationResponse, AuthenticationLoginResponse } from "./authentication-response";
 import { EmailAuthenticationService } from "./email-authentication.service";
 import { GoogleAuthenticationService } from "./google-authentication.service";
@@ -15,7 +17,8 @@ export class AuthenticationAdapterService {
     static readonly TYPE_FACEBOOK = "facebook";
     constructor(private emailAuthenticationService: EmailAuthenticationService,
                 private googleAuthenticationService: GoogleAuthenticationService,
-                private facebookAuthenticationService: FacebookAuthenticationService) {
+                private facebookAuthenticationService: FacebookAuthenticationService,
+                private cookieService: CookieService) {
     }
 
     getAdapter(type: string): AuthenticationInterface {
@@ -33,7 +36,11 @@ export class AuthenticationAdapterService {
 
     login(type: string, requestParams?: AuthenticationRequest): Observable<AuthenticationLoginResponse> {
         return this.getAdapter(type)
-            .login(requestParams);
+            .login(requestParams)
+            .pipe(map((response: AuthenticationLoginResponse) => {
+                this.cookieService.set("accessToken", _.get(response, "accessToken"));
+                return response;
+            }));
     }
 
     register(type: string, requestParams?: AuthenticationRequest): Observable<AuthenticationResponse> {

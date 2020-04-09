@@ -8,10 +8,10 @@ export class IdentityAccountModelService {
     constructor(private ConnectionFactoryService: ConnectionFactoryService) {
     }
 
-    getAccount(accountId: number): Observable<IdentityAccount> {
+    getAccount(): Observable<IdentityAccount> {
         return this.ConnectionFactoryService
             .service("identity")
-            .setPath(`account/${accountId}`)
+            .setPath("account")
             .get({});
     }
 
