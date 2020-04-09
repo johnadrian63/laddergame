@@ -16,7 +16,7 @@ export class GameSetupPlayerComponent implements OnInit {
     private currentColor: string;
     private currentName: string;
     constructor(private gameSetupService: GameSetupService) {
-        this.gameSetupService.setDebugMode(true);
+        this.gameSetupService.setDebugMode(false);
         this.initialize();
     }
 

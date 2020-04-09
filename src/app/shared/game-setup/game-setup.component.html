@@ -20,6 +20,7 @@
                 >Back</button>
             <button (click)="goNext()" type="button" class="btn btn-info px-3"
                 [disabled]="getTotalPlayers() < 2">Next</button>
+            <button (click)="save()" type="button" class="btn btn-info px-3">Save</button>
         </div>
     </div>
     <app-game-setup-debug *ngIf="isDebugMode()"></app-game-setup-debug>
