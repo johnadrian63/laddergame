@@ -26,6 +26,10 @@ const routes: Routes = [
     {
         path: "purchase",
         loadChildren: "./front/purchase-view/purchase-view.module#PurchaseViewModule"
+    },
+    {
+        path: "account",
+        loadChildren: "./front/account-view/account-view.module#AccountViewModule"
     }
 ];
 

@@ -18,12 +18,20 @@
                 <span class="nav-link" routerLink="/purchase" routerLinkActive="active">Buy Token</span>
             </li>
         </ul>
-        <span *ngIf="isInitialized() && !hasIdentity()" 
-            routerLink="" (click)="openAuthenticationApp()" 
-            class="text-dark auth-link cursor-pointer my-2 my-sm-0 mr-2">Login</span>
-        <span *ngIf="isInitialized() && hasIdentity()"  
-            routerLink="" (click)="logout()" 
-            class="text-dark auth-link my-2 my-sm-0 mr-2">Logout</span>
+        <ng-template [ngIf]="isInitialized() && !hasIdentity()">
+            <span
+                routerLink="" (click)="openAuthenticationApp()" 
+                class="text-dark auth-link cursor-pointer my-2 my-sm-0 mr-2">Login</span>
+        </ng-template>
+
+        <ng-template [ngIf]="isInitialized() && hasIdentity()">
+            <span
+                routerLink="/account" 
+                class="text-dark auth-link cursor-pointer my-2 my-sm-0 mr-2">Account</span>
+            <span
+                routerLink="" (click)="logout()" 
+                class="text-dark auth-link my-2 my-sm-0 mr-2">Logout</span>
+        </ng-template>
     </div>
     <!--
     <div class="navbar-collapse offcanvas-collapse">

@@ -15,7 +15,7 @@ export class GameSetupComponent {
     constructor(private gameSetupStateService: GameSetupStateService,
                 private gameSetupService: GameSetupService,
                 private rungGeneratorService: RungGeneratorService) {
-        this.gameSetupService.setDebugMode(true);
+        this.gameSetupService.setDebugMode(false);
     }
 
     getTotalPlayers(): number {
