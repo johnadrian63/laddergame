@@ -12,8 +12,8 @@ export class GameSetupDebugComponent {
     constructor(private gameSetupService: GameSetupService) {
     }
 
-    getTotalPlayers(): number {
-        return this.gameSetupService.getTotalPlayers();
+    getTotalLegs(): number {
+        return this.gameSetupService.getTotalLegs();
     }
 
     getDataToString(): string {

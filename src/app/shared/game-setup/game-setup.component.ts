@@ -1,6 +1,6 @@
-import { Component, ElementRef, ViewChild } from "@angular/core";
+import { Component, ElementRef, ViewChild, OnInit } from "@angular/core";
 import { GameSetupService } from "./game-setup.service";
-import { Player } from "../../model/types/player";
+import { LegItem } from "../../model/types/leg-item";
 import { GameSetupStateService } from "./game-setup-state.service";
 import { RungGeneratorService } from "../rung-generator/rung-generator.service";
 import { IdentityRungModelService } from "../../model/identity/identity-rung-model.service";
@@ -12,20 +12,23 @@ import { IdentityRungModelService } from "../../model/identity/identity-rung-mod
         "./game-setup.component.scss"
     ]
 })
-export class GameSetupComponent {
+export class GameSetupComponent implements OnInit {
     constructor(private gameSetupStateService: GameSetupStateService,
                 private gameSetupService: GameSetupService,
                 private rungGeneratorService: RungGeneratorService,
                 private identityRungModelService: IdentityRungModelService) {
-        this.gameSetupService.setDebugMode(false);
     }
 
-    getTotalPlayers(): number {
-        return this.gameSetupService.getTotalPlayers();
+    ngOnInit() {
+        this.gameSetupService.setDebugMode(true);
     }
 
-    isStepPlayer(): boolean {
-        return this.gameSetupStateService.isStepPlayer();
+    getTotalLegs(): number {
+        return this.gameSetupService.getTotalLegs();
+    }
+
+    isStepLeg(): boolean {
+        return this.gameSetupStateService.isStepLeg();
     }
 
     isStepBet(): boolean {

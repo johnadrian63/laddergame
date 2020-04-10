@@ -1,18 +1,17 @@
 import * as _ from "lodash";
 import { Component, ElementRef, ViewChild, OnInit } from "@angular/core";
 import { GameSetupService } from "../game-setup.service";
-import { Player } from "../../../model/types/player";
+import { LegItem } from "../../../model/types/leg-item";
 
 @Component({
-  selector: "app-game-setup-player",
-  templateUrl: "./game-setup-player.component.html",
+  selector: "app-game-setup-leg",
+  templateUrl: "./game-setup-leg.component.html",
   styleUrls: [
-    "./game-setup-player.component.scss"
+    "./game-setup-leg.component.scss"
   ]
 })
-export class GameSetupPlayerComponent implements OnInit {
+export class GameSetupLegComponent implements OnInit {
     @ViewChild("currentNameInput", {static: false}) currentNameInput: ElementRef;
-
     private currentColor: string;
     private currentName: string;
     constructor(private gameSetupService: GameSetupService) {
@@ -21,13 +20,6 @@ export class GameSetupPlayerComponent implements OnInit {
     }
 
     private initialize(): void {
-        // Minimum player should be 2
-        // _.map(_.range(0, 2), (index) => {
-        //     const player = new Player();
-        //     player.id = index;
-        //     player.name = "";
-        //     this.gameSetupService.addPlayer(player).subscribe();
-        // });
     }
 
     private reset(): void {
@@ -36,16 +28,16 @@ export class GameSetupPlayerComponent implements OnInit {
         this.currentNameInput.nativeElement.focus();
     }
 
-    getPlayers(): Player[] {
-        return this.gameSetupService.getPlayers();
+    getLegs(): LegItem[] {
+        return this.gameSetupService.getLegs();
     }
 
-    getTotalPlayers(): number {
-        return this.gameSetupService.getTotalPlayers();
+    getTotalLegs(): number {
+        return this.gameSetupService.getTotalLegs();
     }
 
-    addPlayer(): void {
-        this.gameSetupService.addPlayer({
+    addLeg(): void {
+        this.gameSetupService.addLeg({
             name: this.getCurrentName(),
             lineColor: this.getCurrentColor()
         }).subscribe(() => {
@@ -55,8 +47,8 @@ export class GameSetupPlayerComponent implements OnInit {
         });
     }
 
-    removePlayer(player: Player): void {
-        this.gameSetupService.removePlayer(player.id)
+    removeLeg(player: LegItem): void {
+        this.gameSetupService.removeLeg(player.id)
         .subscribe();
     }
 

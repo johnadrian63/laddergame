@@ -13,7 +13,7 @@ export class GameSetupRungComponent {
 
     }
 
-    getTotalPlayers(): number {
-        return this.gameSetupService.getTotalPlayers();
+    getTotalLegs(): number {
+        return this.gameSetupService.getTotalLegs();
     }
 }

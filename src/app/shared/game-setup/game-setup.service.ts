@@ -1,52 +1,52 @@
 import * as _ from "lodash";
 import { Injectable } from "@angular/core";
 import { Observable, of, throwError } from "rxjs";
-import { Player } from "../../model/types/player";
+import { LegItem } from "../../model/types/leg-item";
 @Injectable()
 export class GameSetupService {
     static readonly ERROR_MISSING_REQUIRED_PARAMETERS: string = "MISSING_REQUIRED_PARAMETERS";
     private debug: boolean = false;
-    private players: Player[] = [];
+    private legs: LegItem[] = [];
     constructor() {
     }
 
-    addPlayer(player: Player): Observable<Player[]> {
-        if (!_.has(player, "name")) {
+    addLeg(leg: LegItem): Observable<LegItem[]> {
+        if (!_.has(leg, "name")) {
             return throwError(GameSetupService.ERROR_MISSING_REQUIRED_PARAMETERS);
         }
-        player.id = _.get(_.last(this.getPlayers()), "id", 0) + 1;
-        this.players.push(player);
+        leg.id = _.get(_.last(this.getLegs()), "id", 0) + 1;
+        this.legs.push(leg);
         console.log("New player added: "
-            + " Name: " + player.name
-            + " Rung color: ", player.lineColor
-            + " Player List: ", this.getPlayers());
-        return of(this.players);
+            + " Name: " + leg.name
+            + " Rung color: ", leg.lineColor
+            + " Player List: ", this.getLegs());
+        return of(this.legs);
     }
 
-    removePlayer(id: number): Observable<Player[]> {
-        _.remove(this.players, {
+    removeLeg(id: number): Observable<LegItem[]> {
+        _.remove(this.legs, {
             id: id
         });
-        return of(this.players);
+        return of(this.legs);
     }
 
-    getTotalPlayers(): number {
-        return _.size(this.getPlayers());
+    getTotalLegs(): number {
+        return _.size(this.getLegs());
     }
 
-    getPlayers(): Player[] {
-        return this.players;
+    getLegs(): LegItem[] {
+        return this.legs;
     }
 
-    getPlayersObservable(): Observable<Player[]> {
-        return of(this.getPlayers());
+    getLegsObservable(): Observable<LegItem[]> {
+        return of(this.getLegs());
     }
 
     getDataToString(): string {
-        return JSON.stringify(this.getPlayers());
+        return JSON.stringify(this.getLegs());
     }
 
-    setDebugMode(debug: boolean = false): void {
+    setDebugMode(debug: boolean): void {
         this.debug = debug;
     }
 

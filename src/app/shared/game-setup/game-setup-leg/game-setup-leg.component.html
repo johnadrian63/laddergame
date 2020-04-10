@@ -1,24 +1,24 @@
-<div *ngFor="let player of getPlayers();let i = index"
+<div *ngFor="let leg of getLegs();let i = index"
      class="input-group input-group-sm mb-1">
     <div class="input-group-prepend">
         <span class="input-group-text bg-light">Player {{i + 1}}</span>
     </div>
     <input type="text"
-            [(ngModel)]="player.name"
+            [(ngModel)]="leg.name"
             class="form-control"
             placeholder="Enter player's name here">
     <input type="text"
-            [(ngModel)]="player.lineColor"
+            [(ngModel)]="leg.lineColor"
             class="form-control col-2 pick-color"
             [cpDisableInput]="true"
-            [(colorPicker)]="player.lineColor" [style.background]="player?.lineColor"
+            [(colorPicker)]="leg.lineColor" [style.background]="leg?.lineColor"
             readonly="readonly"
             placeholder="Line color">
     <div class="input-group-append">
         <button class="btn btn-danger"
                 type="button"
                 placement="top" ngbTooltip="Remove player"
-                (click)="removePlayer(player)">
+                (click)="removeLeg(leg)">
         <span class="fas fa-minus"></span>
         </button>
     </div>

@@ -1,4 +1,4 @@
-export class Player {
+export class LegItem {
   id?: number;
   name?: string;
   lineColor?: string;

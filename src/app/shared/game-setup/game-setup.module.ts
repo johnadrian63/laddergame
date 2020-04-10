@@ -8,7 +8,7 @@ import { GameSetupService } from "./game-setup.service";
 import { GameSetupStateService } from "./game-setup-state.service";
 import { GameSetupDebugComponent } from "./game-setup-debug/game-setup-debug.component";
 import { GameSetupComponent } from "./game-setup.component";
-import { GameSetupPlayerComponent } from "./game-setup-player/game-setup-player.component";
+import { GameSetupLegComponent } from "./game-setup-leg/game-setup-leg.component";
 import { GameSetupBetComponent } from "./game-setup-bet/game-setup-bet.component";
 import { GameSetupRungComponent } from "./game-setup-rung/game-setup-rung.component";
 import { RungGeneratorModule } from "../rung-generator/rung-generator.module";
@@ -26,14 +26,14 @@ import { IdentityModule } from "../../model/identity/identity.module";
     ],
     declarations: [
         GameSetupComponent,
-        GameSetupPlayerComponent,
+        GameSetupLegComponent,
         GameSetupBetComponent,
         GameSetupRungComponent,
         GameSetupDebugComponent
     ],
     exports: [
         GameSetupComponent,
-        GameSetupPlayerComponent,
+        GameSetupLegComponent,
         GameSetupBetComponent,
         GameSetupRungComponent,
         GameSetupDebugComponent

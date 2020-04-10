@@ -1,9 +1,11 @@
 import * as _ from "lodash";
 import { Component, Input, OnInit, OnDestroy, OnChanges, SimpleChanges } from "@angular/core";
 import {
-    RungCell, RungContainer, MODE_ON
+    RungCell, 
+    RungContainer, 
+    MODE_ON
 } from "./rung-util";
-import { Player } from "../../model/types/player";
+import { LegItem } from "../../model/types/leg-item";
 import { RungGeneratorService } from "./rung-generator.service";
 import { RungState } from "./rung-state";
 import { interval, of } from "rxjs";
@@ -16,15 +18,15 @@ import { takeUntil } from "rxjs/operators";
     ]
 })
 export class RungGeneratorComponent implements OnInit, OnChanges, OnDestroy {
-    @Input() players: Player[] = [];
-    @Input() totalPlayers: number = 2;
+    @Input() legs: LegItem[] = [];
+    @Input() totalLegs: number = 2;
     private currentList: RungContainer[];
     constructor(private rungGeneratorService: RungGeneratorService) {
     }
 
     private initialize(): void {
         const TOTAL_ROWS = 20;
-        this.rungGeneratorService.generateRungs(this.getTotalPlayers(), TOTAL_ROWS)
+        this.rungGeneratorService.generateRungs(this.getTotalLegs(), TOTAL_ROWS)
             .subscribe((list: RungContainer[]) => {
                 this.currentList = list;
                 console.log("currentList", this.currentList);
@@ -79,7 +81,7 @@ export class RungGeneratorComponent implements OnInit, OnChanges, OnDestroy {
         return this.rungGeneratorService.getRungs();
     }
 
-    getTotalPlayers(): number {
+    getTotalLegs(): number {
         return 16;
     }
 
@@ -88,8 +90,8 @@ export class RungGeneratorComponent implements OnInit, OnChanges, OnDestroy {
     }
 
     ngOnChanges(changes: SimpleChanges) {
-        if (_.has(changes, "totalPlayers")
-            && changes.totalPlayers.currentValue !== changes.totalPlayers.previousValue) {
+        if (_.has(changes, "totalLegs")
+            && changes.totalLegs.currentValue !== changes.totalLegs.previousValue) {
             this.initialize();
         }
     }

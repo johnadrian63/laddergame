@@ -1,6 +1,6 @@
 import { Component, ElementRef, ViewChild } from "@angular/core";
 import { GameSetupService } from "../game-setup.service";
-import { Player } from "../../../model/types/player";
+import { LegItem } from "../../../model/types/leg-item";
 
 @Component({
     selector: "app-game-setup-bet",
@@ -13,8 +13,8 @@ export class GameSetupBetComponent {
     constructor(private gameSetupService: GameSetupService) {
     }
 
-    getList(): Player[] {
-        return this.gameSetupService.getPlayers();
+    getList(): LegItem[] {
+        return this.gameSetupService.getLegs();
     }
 
     private reset(): void {
