@@ -5,7 +5,7 @@ import {
     RungContainer, 
     MODE_ON
 } from "./rung-util";
-import { LegItem } from "../../model/types/leg-item";
+import { Leg } from "./rung-util";
 import { RungGeneratorService } from "./rung-generator.service";
 import { RungState } from "./rung-state";
 import { interval, of } from "rxjs";
@@ -18,7 +18,7 @@ import { takeUntil } from "rxjs/operators";
     ]
 })
 export class RungGeneratorComponent implements OnInit, OnChanges, OnDestroy {
-    @Input() legs: LegItem[] = [];
+    @Input() legs: Leg[] = [];
     @Input() totalLegs: number = 2;
     private currentList: RungContainer[];
     constructor(private rungGeneratorService: RungGeneratorService) {
@@ -41,35 +41,35 @@ export class RungGeneratorComponent implements OnInit, OnChanges, OnDestroy {
                 const s9 = new RungState(this.currentList);
                 const s10 = new RungState(this.currentList);
 
-                s1.setColor("#1444cc");
-                s1.go(0);
+                // s1.setColor("#1444cc");
+                // s1.go(0);
 
-                s2.setColor("#2ce40d");
-                s2.go(1);
+                // s2.setColor("#2ce40d");
+                // s2.go(1);
 
-                s3.setColor("#f70825");
-                s3.go(3);
+                // s3.setColor("#f70825");
+                // s3.go(3);
 
-                s4.setColor("#e2d878");
-                s4.go(4);
+                // s4.setColor("#e2d878");
+                // s4.go(4);
 
-                s5.setColor("#ce26b4");
-                s5.go(8);
+                // s5.setColor("#ce26b4");
+                // s5.go(8);
 
-                s6.setColor("#fb0beb");
-                s6.go(10);
+                // s6.setColor("#fb0beb");
+                // s6.go(10);
 
-                s7.setColor("#fffe15");
-                s7.go(12);
+                // s7.setColor("#fffe15");
+                // s7.go(12);
 
-                s8.setColor("#fed8ff");
-                s8.go(13);
+                // s8.setColor("#fed8ff");
+                // s8.go(13);
 
-                s9.setColor("#d8ffd8");
-                s9.go(6);
+                // s9.setColor("#d8ffd8");
+                // s9.go(6);
 
-                s10.setColor("#0d33bc");
-                s10.go(7);
+                // s10.setColor("#0d33bc");
+                // s10.go(7);
         });
     }
 

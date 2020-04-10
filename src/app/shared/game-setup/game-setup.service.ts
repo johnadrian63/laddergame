@@ -1,16 +1,16 @@
 import * as _ from "lodash";
 import { Injectable } from "@angular/core";
 import { Observable, of, throwError } from "rxjs";
-import { LegItem } from "../../model/types/leg-item";
+import { Leg } from "../../shared/rung-generator/rung-util";
 @Injectable()
 export class GameSetupService {
     static readonly ERROR_MISSING_REQUIRED_PARAMETERS: string = "MISSING_REQUIRED_PARAMETERS";
     private debug: boolean = false;
-    private legs: LegItem[] = [];
+    private legs: Leg[] = [];
     constructor() {
     }
 
-    addLeg(leg: LegItem): Observable<LegItem[]> {
+    addLeg(leg: Leg): Observable<Leg[]> {
         if (!_.has(leg, "name")) {
             return throwError(GameSetupService.ERROR_MISSING_REQUIRED_PARAMETERS);
         }
@@ -18,12 +18,12 @@ export class GameSetupService {
         this.legs.push(leg);
         console.log("New player added: "
             + " Name: " + leg.name
-            + " Rung color: ", leg.lineColor
+            + " Rung color: ", leg.color
             + " Player List: ", this.getLegs());
         return of(this.legs);
     }
 
-    removeLeg(id: number): Observable<LegItem[]> {
+    removeLeg(id: number): Observable<Leg[]> {
         _.remove(this.legs, {
             id: id
         });
@@ -34,11 +34,11 @@ export class GameSetupService {
         return _.size(this.getLegs());
     }
 
-    getLegs(): LegItem[] {
+    getLegs(): Leg[] {
         return this.legs;
     }
 
-    getLegsObservable(): Observable<LegItem[]> {
+    getLegsObservable(): Observable<Leg[]> {
         return of(this.getLegs());
     }
 

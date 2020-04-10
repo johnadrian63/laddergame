@@ -1,7 +1,7 @@
 import * as _ from "lodash";
 import { Component, ElementRef, ViewChild, OnInit } from "@angular/core";
 import { GameSetupService } from "../game-setup.service";
-import { LegItem } from "../../../model/types/leg-item";
+import { Leg } from "../../../shared/rung-generator/rung-util";
 
 @Component({
   selector: "app-game-setup-leg",
@@ -28,7 +28,7 @@ export class GameSetupLegComponent implements OnInit {
         this.currentNameInput.nativeElement.focus();
     }
 
-    getLegs(): LegItem[] {
+    getList(): Leg[] {
         return this.gameSetupService.getLegs();
     }
 
@@ -39,7 +39,7 @@ export class GameSetupLegComponent implements OnInit {
     addLeg(): void {
         this.gameSetupService.addLeg({
             name: this.getCurrentName(),
-            lineColor: this.getCurrentColor()
+            color: this.getCurrentColor()
         }).subscribe(() => {
             this.reset();
         }, error => {
@@ -47,8 +47,8 @@ export class GameSetupLegComponent implements OnInit {
         });
     }
 
-    removeLeg(player: LegItem): void {
-        this.gameSetupService.removeLeg(player.id)
+    removeLeg(leg: Leg): void {
+        this.gameSetupService.removeLeg(leg.id)
         .subscribe();
     }
 

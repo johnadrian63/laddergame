@@ -106,14 +106,16 @@ export class RungCell {
     borderColorLeftBottom?: string = undefined;
 }
 
-
-
-
-
-
-
-
-
+export class Leg {
+    id?: number;
+    name?: string;
+    bet?: string;
+    color?: string;
+    emoji?: string;
+  }
+  
+  
+  
 
 
 

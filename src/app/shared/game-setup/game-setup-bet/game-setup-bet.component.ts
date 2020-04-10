@@ -1,6 +1,6 @@
 import { Component, ElementRef, ViewChild } from "@angular/core";
 import { GameSetupService } from "../game-setup.service";
-import { LegItem } from "../../../model/types/leg-item";
+import { Leg } from "../../../shared/rung-generator/rung-util";
 
 @Component({
     selector: "app-game-setup-bet",
@@ -13,7 +13,7 @@ export class GameSetupBetComponent {
     constructor(private gameSetupService: GameSetupService) {
     }
 
-    getList(): LegItem[] {
+    getList(): Leg[] {
         return this.gameSetupService.getLegs();
     }
 

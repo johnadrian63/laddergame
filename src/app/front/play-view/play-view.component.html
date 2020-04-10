@@ -1,3 +1,11 @@
 <div class="play-container h-100 px-4 px-lg-5">
-    <app-rung-generator [totalPlayers]="10"></app-rung-generator>
+    <ng-template [ngIf]="!isPlayed()">
+        <div class="loading-overlay">
+            <div class="loading-overlay-bg"></div>
+            <div class="d-flex play-now w-100 h-100 justify-content-center align-items-center">
+                <span (click)="play()" class="btn btn-lg btn-secondary border-info font-weight-bold">Play now</span>
+            </div>
+        </div>    
+    </ng-template>
+    <app-rung-generator [totalLegs]="10"></app-rung-generator>
 </div>

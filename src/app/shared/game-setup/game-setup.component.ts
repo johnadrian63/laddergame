@@ -1,6 +1,5 @@
 import { Component, ElementRef, ViewChild, OnInit } from "@angular/core";
 import { GameSetupService } from "./game-setup.service";
-import { LegItem } from "../../model/types/leg-item";
 import { GameSetupStateService } from "./game-setup-state.service";
 import { RungGeneratorService } from "../rung-generator/rung-generator.service";
 import { IdentityRungModelService } from "../../model/identity/identity-rung-model.service";

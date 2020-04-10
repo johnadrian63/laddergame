@@ -8,9 +8,18 @@ import { ContentRungModelService } from "../../model/content/content-rung-model.
   ]
 })
 export class PlayViewComponent {
+    private played: boolean = false;
     constructor(private contentRungModelService: ContentRungModelService) {
         this.contentRungModelService
           .get(15)
           .subscribe(); 
+    }
+
+    play(): void {
+        this.played = true;
+    }
+
+    isPlayed(): boolean {
+        return this.played;
     }
 }
