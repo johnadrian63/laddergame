@@ -33,6 +33,14 @@ export class IdentityService {
         return this.identityAccount;
     }
 
+    getFirstName(): string {
+        return _.get(this.getIdentity(), "firstName");
+    }
+
+    getLastName(): string {
+        return _.get(this.getIdentity(), "lastName");
+    }
+
     hasIdentity(): boolean {
         return !_.isUndefined(this.identityAccount);
     }

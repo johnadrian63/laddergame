@@ -1,7 +1,7 @@
 <div *ngFor="let currentItem of getList();let i = index"
-     class="input-group input-group-sm mb-1">
+     class="input-group mb-1">
     <div class="input-group-prepend">
-        <span class="input-group-text bg-light">Player {{i + 1}}</span>
+        <span class="input-group-text bg-light">Leg {{i + 1}}</span>
     </div>
     <input type="text"
             [(ngModel)]="currentItem.name"
@@ -11,7 +11,10 @@
             [(ngModel)]="currentItem.color"
             class="form-control col-2 pick-color"
             [cpDisableInput]="true"
-            [(colorPicker)]="currentItem.color" [style.background]="currentItem?.color"
+            [cpPosition]="left"
+            [cpPositionRelativeToArrow]="true"
+            [(colorPicker)]="currentItem.color" 
+            [style.background]="currentItem?.color"
             readonly="readonly"
             placeholder="Line color">
     <div class="input-group-append">
@@ -24,7 +27,7 @@
     </div>
 </div>
 <form>
-    <div class="input-group input-group-sm mb-2">
+    <div class="input-group mb-2">
       <input type="text" [(ngModel)]="currentName"
              class="form-control"
              name="current-name"

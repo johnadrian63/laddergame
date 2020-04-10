@@ -8,6 +8,11 @@ import { catchError } from "rxjs/operators";
 
 @Injectable()
 export class ConnectionFactoryService {
+    static CACHE_LIFETIME = {
+        content: 86400000,
+        identity: 86400000,
+    };
+
     constructor(private http: HttpClient, private cookieService: CookieService) {
     }
 

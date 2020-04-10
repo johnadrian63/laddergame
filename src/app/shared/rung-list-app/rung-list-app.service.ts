@@ -12,7 +12,7 @@ export class RungListAppService {
     }
 
     getList(accountId: number): Observable<Rung[]> {
-        return this.contentRungModelService.getList(1)
+        return this.contentRungModelService.getList(23)
             .pipe(map((currentList: Rung[]) => {
                 this.currentList = currentList;
                 return currentList;

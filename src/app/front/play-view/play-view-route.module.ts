@@ -13,7 +13,7 @@ const routes: Routes = [
         component: PlayViewListComponent
     },
     {
-        path: "view",
+        path: "view/:hashKey",
         component: PlayViewComponent
     }
 ];

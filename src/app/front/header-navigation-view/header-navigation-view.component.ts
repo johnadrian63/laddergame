@@ -32,6 +32,10 @@ export class HeaderNavigationViewComponent implements OnInit {
         return this.identityService.isInitialized();
     }
 
+    getFirstName(): string {
+        return this.identityService.getFirstName();
+    }
+
     toggle(): void {
         this.navCanvasOpen = !this.navCanvasOpen;
     }

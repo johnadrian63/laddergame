@@ -1,5 +1,8 @@
 <nav class="navbar navbar-expand-lg bg-light py-0 px-2 fixed-top shadow-sm">
-    <span class="navbar-brand mr-2" routerLink="/">LadderGame</span>
+    <span class="navbar-brand mr-2" routerLink="/">
+        <i class="fas fa-border-none"></i>
+        LadderGame
+    </span>
     <span (click)="toggle()" class="navbar-toggler p-0 border-0">
         <span class="fas fa-bars"></span>
     </span>
@@ -40,7 +43,7 @@
             <span
                 routerLink="/account" 
                 class="text-dark auth-link cursor-pointer my-2 my-sm-0 mr-2">
-                <i class="fas fa-user mr-2"></i><span>Account</span>
+                <i class="fas fa-user mr-2"></i><span>{{getFirstName()}}</span>
             </span>
             <span
                 routerLink="" (click)="logout()" 

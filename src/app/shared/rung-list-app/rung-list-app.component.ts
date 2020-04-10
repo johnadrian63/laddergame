@@ -1,4 +1,11 @@
-import { Component, ElementRef, ViewChild, OnInit } from "@angular/core";
+import { 
+  Component, 
+  ElementRef, 
+  ViewChild, 
+  OnInit, 
+  Output,
+  EventEmitter
+} from "@angular/core";
 import { RungListAppService } from "./rung-list-app.service";
 import { Rung } from "../../model/types/rung";
 
@@ -10,11 +17,16 @@ import { Rung } from "../../model/types/rung";
     ]
 })
 export class RungListAppComponent {
+    @Output() onNavigatePlay: EventEmitter<Rung> = new EventEmitter<Rung>();
     constructor(private rungListAppService: RungListAppService) {
     }
 
     ngOnInit() {
         this.initialize();
+    }
+
+    navigatePlay(rung: Rung): void {
+        this.onNavigatePlay.emit(rung);
     }
 
     private initialize(): void {

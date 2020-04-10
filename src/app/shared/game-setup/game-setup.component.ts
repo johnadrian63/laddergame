@@ -77,7 +77,7 @@ export class GameSetupComponent implements OnInit {
 
     save(): void{
         const rungParams = {
-            accountId: 1,
+            accountId: 23,
             description: this.gameSetupService.getDescription(),
             rungNodes: this.rungGeneratorService.getRungs()
         };

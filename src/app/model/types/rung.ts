@@ -2,6 +2,7 @@ import { RungContainer } from "../../shared/rung-generator/rung-util";
 export class Rung {
     rungId: number;
     accountId: number;
+    hashKey: string;
     rungNodes: RungContainer[];
     modified: boolean;
     started: boolean;
