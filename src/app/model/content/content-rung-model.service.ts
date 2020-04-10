@@ -36,6 +36,10 @@ export class ContentRungModelService {
             .setPath(`rung/account/${accountId}`)
             .get({});
     }
+
+    deleteCache(): void {
+        this.cache.destroy();
+    }
 }
 
 export class PostRungParams {

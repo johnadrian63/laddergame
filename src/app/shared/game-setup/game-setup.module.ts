@@ -14,6 +14,7 @@ import { GameSetupRungComponent } from "./game-setup-rung/game-setup-rung.compon
 import { GameSetupPreviewDetailsComponent } from "./game-setup-preview-details/game-setup-preview-details.component";
 import { RungGeneratorModule } from "../rung-generator/rung-generator.module";
 import { IdentityModule } from "../../model/identity/identity.module";
+import { ContentModule } from "../../model/content/content.module";
 
 @NgModule({
     imports: [
@@ -24,6 +25,7 @@ import { IdentityModule } from "../../model/identity/identity.module";
         EmojiPickerModule,
         RungGeneratorModule,
         IdentityModule,
+        ContentModule,
     ],
     declarations: [
         GameSetupComponent,

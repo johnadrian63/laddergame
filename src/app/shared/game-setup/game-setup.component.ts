@@ -1,5 +1,12 @@
 import * as _ from "lodash";
-import { Component, ElementRef, ViewChild, OnInit } from "@angular/core";
+import { 
+    Component, 
+    ElementRef, 
+    ViewChild, 
+    OnInit,
+    Output,
+    EventEmitter
+} from "@angular/core";
 import { throwError } from "rxjs";
 import { flatMap, finalize, catchError } from "rxjs/operators";
 import { GameSetupService } from "./game-setup.service";
@@ -7,6 +14,7 @@ import { GameSetupStateService } from "./game-setup-state.service";
 import { RungGeneratorService } from "../rung-generator/rung-generator.service";
 import { Leg } from "../rung-generator/rung-util";
 import { IdentityRungModelService } from "../../model/identity/identity-rung-model.service";
+import { ContentRungModelService } from "../../model/content/content-rung-model.service";
 import { Rung, LegRungMatch } from "../../model/types/rung";
 
 @Component({
@@ -17,10 +25,12 @@ import { Rung, LegRungMatch } from "../../model/types/rung";
     ]
 })
 export class GameSetupComponent implements OnInit {
+    @Output() onSaved: EventEmitter<Rung> = new EventEmitter<Rung>();
     constructor(private gameSetupStateService: GameSetupStateService,
                 private gameSetupService: GameSetupService,
                 private rungGeneratorService: RungGeneratorService,
-                private identityRungModelService: IdentityRungModelService) {
+                private identityRungModelService: IdentityRungModelService,
+                private contentRungModelService: ContentRungModelService) {
     }
 
     ngOnInit() {
@@ -91,12 +101,13 @@ export class GameSetupComponent implements OnInit {
                 };
                 return this.identityRungModelService.postLeg(rungId, legParams)
             }), finalize(() => {
+                this.contentRungModelService.deleteCache();
                 this.gameSetupStateService.setLoading(false);
             }), catchError((error) => {
                 return throwError(error);
             }))
-            .subscribe(() => {
-
+            .subscribe((rung) => {
+                this.onSaved.emit(undefined);
             });
     }
     
