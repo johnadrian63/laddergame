@@ -1,11 +1,21 @@
 import { NgModule } from "@angular/core";
 import { RouterModule, Routes } from "@angular/router";
 import { PlayViewComponent } from "./play-view.component";
+import { PlayViewListComponent } from "./play-view-list/play-view-list.component";
 const routes: Routes = [
-  {
-    path: "",
-    component: PlayViewComponent
-  }
+    {
+        path: "",
+        redirectTo: "list",
+        pathMatch: "full"
+    },
+    {
+        path: "list",
+        component: PlayViewListComponent
+    },
+    {
+        path: "view",
+        component: PlayViewComponent
+    }
 ];
 @NgModule({
   imports: [

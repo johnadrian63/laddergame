@@ -1,4 +1,5 @@
 import { Component, ElementRef, ViewChild } from "@angular/core";
+import { GameSetupStateService } from "../../shared/game-setup/game-setup-state.service";
 
 @Component({
   selector: "app-setup-view",
@@ -8,9 +9,12 @@ import { Component, ElementRef, ViewChild } from "@angular/core";
   ]
 })
 export class SetupViewComponent {
+    color: string;
+    constructor(private gameSetupStateService: GameSetupStateService) {
+    }
 
-  color: string;
-  constructor() {
-  }
+    isStepGenerateRungs(): boolean {
+        return this.gameSetupStateService.isStepGenerateRungs();
+    }
 
 }

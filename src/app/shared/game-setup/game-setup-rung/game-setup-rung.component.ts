@@ -1,5 +1,6 @@
 import { Component, ElementRef, ViewChild } from "@angular/core";
 import { GameSetupService } from "../game-setup.service";
+import { Leg } from "../../../shared/rung-generator/rung-util";
 
 @Component({
   selector: "app-game-setup-rung",
@@ -13,7 +14,7 @@ export class GameSetupRungComponent {
 
     }
 
-    getTotalLegs(): number {
-        return this.gameSetupService.getTotalLegs();
+    getList(): Leg[] {
+        return this.gameSetupService.getLegs();
     }
 }

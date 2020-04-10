@@ -15,6 +15,13 @@ export class ContentRungModelService {
             .setPath(`rung/${rungId}`)
             .get({});
     }
+
+    getList(accountId: number): Observable<Rung[]> {
+        return this.connectionFactoryService
+            .service("content")
+            .setPath(`rung/account/${accountId}`)
+            .get({});
+    }
 }
 
 export class PostRungParams {

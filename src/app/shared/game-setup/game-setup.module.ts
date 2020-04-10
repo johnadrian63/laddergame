@@ -11,6 +11,7 @@ import { GameSetupComponent } from "./game-setup.component";
 import { GameSetupLegComponent } from "./game-setup-leg/game-setup-leg.component";
 import { GameSetupBetComponent } from "./game-setup-bet/game-setup-bet.component";
 import { GameSetupRungComponent } from "./game-setup-rung/game-setup-rung.component";
+import { GameSetupPreviewDetailsComponent } from "./game-setup-preview-details/game-setup-preview-details.component";
 import { RungGeneratorModule } from "../rung-generator/rung-generator.module";
 import { IdentityModule } from "../../model/identity/identity.module";
 
@@ -29,14 +30,16 @@ import { IdentityModule } from "../../model/identity/identity.module";
         GameSetupLegComponent,
         GameSetupBetComponent,
         GameSetupRungComponent,
-        GameSetupDebugComponent
+        GameSetupDebugComponent,
+        GameSetupPreviewDetailsComponent,
     ],
     exports: [
         GameSetupComponent,
         GameSetupLegComponent,
         GameSetupBetComponent,
         GameSetupRungComponent,
-        GameSetupDebugComponent
+        GameSetupDebugComponent,
+        GameSetupPreviewDetailsComponent,
     ],
     providers: [
         GameSetupService,

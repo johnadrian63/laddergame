@@ -1,8 +1,13 @@
+import * as _ from "lodash";
 import { Component, ElementRef, ViewChild, OnInit } from "@angular/core";
+import { throwError } from "rxjs";
+import { flatMap, finalize, catchError } from "rxjs/operators";
 import { GameSetupService } from "./game-setup.service";
 import { GameSetupStateService } from "./game-setup-state.service";
 import { RungGeneratorService } from "../rung-generator/rung-generator.service";
+import { Leg } from "../rung-generator/rung-util";
 import { IdentityRungModelService } from "../../model/identity/identity-rung-model.service";
+import { Rung, LegRungMatch } from "../../model/types/rung";
 
 @Component({
     selector: "app-game-setup",
@@ -19,7 +24,7 @@ export class GameSetupComponent implements OnInit {
     }
 
     ngOnInit() {
-        this.gameSetupService.setDebugMode(true);
+        this.gameSetupService.setDebugMode(false);
     }
 
     getTotalLegs(): number {
@@ -38,13 +43,23 @@ export class GameSetupComponent implements OnInit {
         return this.gameSetupStateService.isStepGenerateRungs();
     }
 
+    isStepPreviewDetails(): boolean {
+        return this.gameSetupStateService.isStepPreviewDetails();
+    }
+
     goNext(): void {
         const currentStep = this.gameSetupStateService.getCurrentStep();
+        if (currentStep >= GameSetupStateService.STEP_PREVIEW_DETAILS) {
+            return;
+        }
         this.gameSetupStateService.goNextStep(currentStep + 1);
     }
 
     goBack(): void {
         const currentStep = this.gameSetupStateService.getCurrentStep();
+        if (currentStep <= GameSetupStateService.STEP_LEG) {
+            return;
+        }
         this.gameSetupStateService.goNextStep(currentStep - 1);
     }
 
@@ -61,15 +76,39 @@ export class GameSetupComponent implements OnInit {
     }
 
     save(): void{
-        const params = {
+        const rungParams = {
             accountId: 1,
-            description: "Team Play",
+            description: this.gameSetupService.getDescription(),
             rungNodes: this.rungGeneratorService.getRungs()
         };
 
-        this.identityRungModelService.post(params)
+        this.gameSetupStateService.setLoading(true);
+        this.identityRungModelService.post(rungParams)
+            .pipe(flatMap((rung: Rung) => {
+                const rungId = _.get(rung, "rungId");
+                const legParams = {
+                    legs: this.getParsedLegs()
+                };
+                return this.identityRungModelService.postLeg(rungId, legParams)
+            }), finalize(() => {
+                this.gameSetupStateService.setLoading(false);
+            }), catchError((error) => {
+                return throwError(error);
+            }))
             .subscribe(() => {
 
             });
+    }
+    
+    isLoading(): boolean {
+        return this.gameSetupStateService.isLoading();
+    }
+
+    private getParsedLegs(): LegRungMatch[] {
+        return _.map(this.gameSetupService.getLegs(), (leg: Leg) => {
+            let legRungMatch = new LegRungMatch();
+            legRungMatch = _.pick(leg, ["name", "bet", "emoji", "color"]);
+            return legRungMatch;
+        });
     }
 }

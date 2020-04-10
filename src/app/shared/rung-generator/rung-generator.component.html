@@ -1,4 +1,7 @@
 <div class="d-flex flex-row h-100">
+    <!-- <ng-container *ngFor="let leg of getLegs()">
+        <span>{{leg?.name}}</span>
+    </ng-container> -->
     <ng-container *ngFor="let columns of getList();let colIndex = index">
         <div [ngClass]="{'d-none': columns.disabled}"
             class="col-cell col-cell-{{colIndex}} w-100 h-100">

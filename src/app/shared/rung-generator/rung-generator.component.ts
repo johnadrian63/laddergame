@@ -19,7 +19,6 @@ import { takeUntil } from "rxjs/operators";
 })
 export class RungGeneratorComponent implements OnInit, OnChanges, OnDestroy {
     @Input() legs: Leg[] = [];
-    @Input() totalLegs: number = 2;
     private currentList: RungContainer[];
     constructor(private rungGeneratorService: RungGeneratorService) {
     }
@@ -81,8 +80,12 @@ export class RungGeneratorComponent implements OnInit, OnChanges, OnDestroy {
         return this.rungGeneratorService.getRungs();
     }
 
+    getLegs(): Leg[] {
+        return this.legs;
+    }
+
     getTotalLegs(): number {
-        return 16;
+        return _.size(this.getLegs());
     }
 
     ngOnInit() {
@@ -90,8 +93,9 @@ export class RungGeneratorComponent implements OnInit, OnChanges, OnDestroy {
     }
 
     ngOnChanges(changes: SimpleChanges) {
-        if (_.has(changes, "totalLegs")
-            && changes.totalLegs.currentValue !== changes.totalLegs.previousValue) {
+        if (_.has(changes, "legs")
+            && changes.legs.currentValue !== changes.legs.previousValue) {
+            console.log("REGENARTE", changes.legs.currentValue);
             this.initialize();
         }
     }

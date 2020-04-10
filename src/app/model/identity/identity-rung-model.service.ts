@@ -9,18 +9,25 @@ export class IdentityRungModelService {
     constructor(private connectionFactoryService: ConnectionFactoryService) {
     }
 
-    post(params: PostRungParams): Observable<IdentityAccount> {
+    post(params: PostRungParams): Observable<Rung> {
         return this.connectionFactoryService
             .service("identity")
             .setPath("rung")
             .post({}, params);
     }
 
-    postLeg(params: PostRungLegParams): Observable<void> {
+    postLeg(rungId: number, params: PostRungLegParams): Observable<Rung> {
         return this.connectionFactoryService
             .service("identity")
-            .setPath(`rung/leg`)
+            .setPath(`rung/${rungId}/leg`)
             .post({}, params);
+    }
+
+    getList(accountId: number, params: object = {}): Observable<any> {
+        return this.connectionFactoryService
+            .service("identity")
+            .setPath(`rung/${accountId}/leg`)
+            .get({}, params);
     }
 
 }
@@ -32,7 +39,6 @@ export class PostRungParams {
 }
 
 export class PostRungLegParams {
-    rungId: number;
     legs: LegRungMatch[];
 }
 

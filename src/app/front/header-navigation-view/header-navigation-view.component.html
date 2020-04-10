@@ -6,16 +6,28 @@
     <div class="navbar-collapse offcanvas-collapse" [class.open]="isNavCanvasOpen()">
         <ul class="navbar-nav mr-auto">
             <li class="nav-item">
-                <span class="nav-link" routerLink="/play" routerLinkActive="active">Play</span>
+                <span class="nav-link" routerLink="/play" routerLinkActive="active">
+                    <i class="far fa-play-circle mr-1"></i>
+                    <span>Play</span>
+                </span>
             </li>
             <li class="nav-item">
-                <span class="nav-link" routerLink="/setup" routerLinkActive="active">New Game</span>
+                <span class="nav-link" routerLink="/setup" routerLinkActive="active">
+                    <i class="fas fa-plus mr-2"></i>
+                    <span>New Game</span>
+                </span>
             </li>
             <li class="nav-item">
-                <span class="nav-link" routerLink="/about" routerLinkActive="active">How to play</span>
+                <span class="nav-link" routerLink="/about" routerLinkActive="active">
+                    <i class="far fa-question-circle mr-2"></i>
+                    <span>How to play</span>
+                </span>
             </li>
             <li class="nav-item">
-                <span class="nav-link" routerLink="/purchase" routerLinkActive="active">Buy Token</span>
+                <span class="nav-link" routerLink="/purchase" routerLinkActive="active">
+                    <i class="fas fa-shopping-cart mr-2"></i>
+                    <span>Buy Token</span>
+                </span>
             </li>
         </ul>
         <ng-template [ngIf]="isInitialized() && !hasIdentity()">
@@ -27,10 +39,15 @@
         <ng-template [ngIf]="isInitialized() && hasIdentity()">
             <span
                 routerLink="/account" 
-                class="text-dark auth-link cursor-pointer my-2 my-sm-0 mr-2">Account</span>
+                class="text-dark auth-link cursor-pointer my-2 my-sm-0 mr-2">
+                <i class="fas fa-user mr-2"></i><span>Account</span>
+            </span>
             <span
                 routerLink="" (click)="logout()" 
-                class="text-dark auth-link my-2 my-sm-0 mr-2">Logout</span>
+                class="text-dark auth-link my-2 my-sm-0 mr-2">
+                <i class="fas fa-power-off mr-2"></i>
+                <span>Logout</span>
+            </span>
         </ng-template>
     </div>
     <!--
