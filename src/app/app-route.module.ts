@@ -12,6 +12,10 @@ const routes: Routes = [
         loadChildren: "./front/about-view/about-view.module#AboutViewModule"
     },
     {
+        path: "welcome",
+        loadChildren: "./front/about-view/about-view.module#AboutViewModule"
+    },
+    {
         path: "setup",
         loadChildren: "./front/setup-view/setup-view.module#SetupViewModule"
     },

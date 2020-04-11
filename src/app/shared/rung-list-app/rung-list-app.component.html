@@ -1,20 +1,32 @@
 <div class="d-flex flex-column w-100">
-    <ng-container *ngFor="let item of getCurrentList(); let i = index">
-        <div class="row-item border-bottom-0 border-left-0 border-right-0 py-2 d-flex justify-content-between align-items-center" 
-            [class.border-top-0]="i == 0">
-            <div>
-                <span class="row-num mr-2">{{ i + 1}}</span>
-                <span class="item-description font-weight-bold">{{item?.description}}</span>
-            </div>
-            <div class="ml-auto mx-3">
-                <span class="item-status font-italic rounded-pill border border-secondary px-2 pb-1">Completed</span>
-            </div>
-            <span class="cursor-pointer px-2">
-                <i class="fas fa-pen-square fa-2x"></i>
-            </span>
-            <span (click)="navigatePlay(item)"class="cursor-pointer px-2">
-                <i class="far fa-play-circle fa-2x"></i>
-            </span>
+    <div *ngIf="!isInitialized()">
+        <div class="d-flex justify-content-center align-items-center w-100">
+            <span class="fas fa-circle-notch fa-spin fa-2x"></span>
         </div>
-    </ng-container>
+    </div>
+    <ng-template [ngIf]="isInitialized() && getCurrentList()">
+        <ng-container *ngFor="let item of getCurrentList(); let i = index">
+            <div class="row-item border-bottom-0 border-left-0 border-right-0 py-2 d-flex justify-content-between align-items-center" 
+                [class.border-top-0]="i == 0">
+                <div>
+                    <span class="row-num mr-2">{{ i + 1}}</span>
+                    <span class="item-description font-weight-bold">{{item?.description}}</span>
+                </div>
+                <div class="ml-auto mx-3">
+                    <span class="item-status font-italic rounded-pill border border-secondary px-2 pb-1">Completed</span>
+                </div>
+                <span class="cursor-pointer px-2">
+                    <i class="fas fa-pen-square fa-2x"></i>
+                </span>
+                <span (click)="navigatePlay(item)"class="cursor-pointer px-2">
+                    <i class="far fa-play-circle fa-2x"></i>
+                </span>
+            </div>
+        </ng-container>    
+    </ng-template>
+    <ng-template [ngIf]="isInitialized() && !getCurrentList()">
+        <div class="d-flex justify-content-center align-items-center w-100">
+            <span>No records.</span>
+        </div>
+    </ng-template> 
 </div>

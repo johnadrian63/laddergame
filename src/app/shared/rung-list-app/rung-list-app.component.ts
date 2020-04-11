@@ -3,6 +3,7 @@ import {
   ElementRef, 
   ViewChild, 
   OnInit, 
+  Input,
   Output,
   EventEmitter
 } from "@angular/core";
@@ -17,6 +18,7 @@ import { Rung } from "../../model/types/rung";
     ]
 })
 export class RungListAppComponent {
+    @Input() accountId: number;
     @Output() onNavigatePlay: EventEmitter<Rung> = new EventEmitter<Rung>();
     constructor(private rungListAppService: RungListAppService) {
     }
@@ -29,9 +31,17 @@ export class RungListAppComponent {
         this.onNavigatePlay.emit(rung);
     }
 
+    getAccountId(): number {
+        return this.accountId;
+    }
+
     private initialize(): void {
-        this.rungListAppService.getList(1)
+        this.rungListAppService.getList(this.getAccountId())
           .subscribe();
+    }
+
+    isInitialized(): boolean {
+        return this.rungListAppService.isInitialized();
     }
 
     getCurrentList(): Rung[] {

@@ -2,7 +2,7 @@
     <!-- <ng-container *ngFor="let leg of getLegs()">
         <span>{{leg?.name}}</span>
     </ng-container> -->
-    <ng-container *ngFor="let columns of getList();let colIndex = index">
+    <ng-container *ngFor="let columns of getRungs();let colIndex = index">
         <div [ngClass]="{'d-none': columns.disabled}"
             class="col-cell col-cell-{{colIndex}} w-100 h-100">
             <div *ngFor="let row of columns.list; let rowIndex = index"

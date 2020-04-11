@@ -78,7 +78,7 @@ export class GameSetupComponent implements OnInit {
     }
 
     draw(): void {
-        this.rungGeneratorService.draw();
+        this.gameSetupService.draw();
     }
 
     isDebugMode(): boolean {
@@ -87,9 +87,9 @@ export class GameSetupComponent implements OnInit {
 
     save(): void{
         const rungParams = {
-            accountId: 23,
+            accountId: 1,
             description: this.gameSetupService.getDescription(),
-            rungNodes: this.rungGeneratorService.getRungs()
+            rungNodes: this.gameSetupService.getGeneratedRungs()
         };
 
         this.gameSetupStateService.setLoading(true);

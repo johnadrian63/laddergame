@@ -14,8 +14,6 @@ declare var window: any;
 
 export class StorageCache<T> extends CacheAbstract<T> {
     private memoryCache = new MemoryCache<T>();
-    // uncomment me when everything has been ported
-    // private observableCache = new MemoryCache<Observable<T | undefined>>();
     private observableCache: MemoryCache<Observable<T | undefined>>;
     private cache: LocalForageGeneric<StorageData<T>>;
     private useMemoryCache: boolean = false;
@@ -25,7 +23,6 @@ export class StorageCache<T> extends CacheAbstract<T> {
         this.cache = new LocalForageGeneric<StorageData<T>>(nameSpace);
         this.useMemoryCache = !this.cache.isSupported();
 
-        // delete this when everything has been ported
         this.observableCache = this.getObservableCache(nameSpace);
     }
 

@@ -1,14 +1,18 @@
 import * as _ from "lodash";
 import { Injectable } from "@angular/core";
 import { Observable, of, throwError } from "rxjs";
-import { Leg } from "../../shared/rung-generator/rung-util";
+import { RungGeneratorService } from "../rung-generator/rung-generator.service";
+import { Leg, RungContainer } from "../../shared/rung-generator/rung-util";
+
 @Injectable()
 export class GameSetupService {
     static readonly ERROR_MISSING_REQUIRED_PARAMETERS: string = "MISSING_REQUIRED_PARAMETERS";
     private debug: boolean = false;
     private legs: Leg[] = [];
+    private rungs: RungContainer[] = [];
     private description: string = "";
-    constructor() {
+
+    constructor(private rungGeneratorService: RungGeneratorService) {
     }
 
     addLeg(leg: Leg): Observable<Leg[]> {
@@ -62,6 +66,17 @@ export class GameSetupService {
 
     setDebugMode(debug: boolean): void {
         this.debug = debug;
+    }
+
+    getGeneratedRungs(): RungContainer[] {
+        return this.rungs;
+    }
+
+    draw(): void {
+        this.rungGeneratorService.draw(this.getLegs())
+            .subscribe((rungs) => {
+                this.rungs = rungs;
+            });
     }
 
     isDebugMode(): boolean {

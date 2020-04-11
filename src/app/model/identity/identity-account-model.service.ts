@@ -4,7 +4,9 @@ import { IdentityAccount } from "../types/identity-account";
 import { StorageCache } from "../../core/cache/storage-cache";
 import { ConnectionFactoryService } from "../../core/connection/connection-factory.service";
 
-@Injectable()
+@Injectable({
+    providedIn: "root"
+})
 export class IdentityAccountModelService {
     private cache = new StorageCache<IdentityAccount[]>("IdentityAccountModelService");
     constructor(private ConnectionFactoryService: ConnectionFactoryService) {

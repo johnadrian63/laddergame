@@ -1,14 +1,19 @@
 import * as _ from "lodash";
 import { Injectable } from "@angular/core";
-import { Observable, of } from "rxjs";
-import { finalize, map } from "rxjs/operators";
+import { Observable, of, throwError } from "rxjs";
+import { finalize, map, flatMap, catchError } from "rxjs/operators";
 import { CookieService } from "ngx-cookie-service";
 import { IdentityAccount } from "../types/identity-account";
 import { ConnectionFactoryService } from "../../core/connection/connection-factory.service";
 import { IdentityAccountModelService } from "../identity/identity-account-model.service";
+import { MemoryCache } from "../../core/cache/memory-cache";
+// import { CacheCollection } from "../../core/cache/cache-collection";
 
-@Injectable()
+@Injectable({
+    providedIn: "root"
+})
 export class IdentityService {
+    private cache = new MemoryCache<IdentityAccount>();
     private identityAccount: IdentityAccount;
     private initialized: boolean = false;
     constructor(private ConnectionFactoryService: ConnectionFactoryService,
@@ -17,20 +22,46 @@ export class IdentityService {
     }
 
     initialize(): void {
-        this.setInitialize(false);
-        this.identityAccountModelService
-            .getAccount()
-            .pipe(finalize(() => {
-                this.setInitialize(true);                
-            }))
-            .subscribe((identityAccount: IdentityAccount) => {
-                this.identityAccount = identityAccount;
+        this.getAccount()
+            .subscribe(() => {
                 console.log("Identity: ", this.getIdentity());
             });
     }
 
+    getAccount(): Observable<IdentityAccount> {
+        return this.cache.getCache({tet: 123}, () => {
+            return this.getRawAccount();
+        });
+    }
+    getRawAccount(): Observable<IdentityAccount> {
+        this.setInitialize(false);
+        return this.identityAccountModelService
+            .getAccount()
+            .pipe(
+                finalize(() => {
+                    console.log("Identity checked done.");
+                    this.setInitialize(true);                
+                }),
+                catchError((error) => {
+                    this.cookieService.delete(ConnectionFactoryService.ACCESS_TOKEN_KEY);
+                    return of(this.hasIdentity());
+                }),
+                map((identityAccount: IdentityAccount) => {
+                    if (!identityAccount) {
+                        return undefined;
+                    }
+                    this.identityAccount = identityAccount;
+                    return identityAccount;
+                })
+            );
+    }
+
     getIdentity(): IdentityAccount {
         return this.identityAccount;
+    }
+
+    getAccountId(): number {
+        return _.get(this.getIdentity(), "accountId");
     }
 
     getFirstName(): string {

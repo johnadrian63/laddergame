@@ -4,11 +4,14 @@ import { IdentityAccount } from "../types/identity-account";
 import { Rung, LegRungMatch } from "../types/rung";
 import { ConnectionFactoryService } from "../../core/connection/connection-factory.service";
 import { StorageCache } from "../../core/cache/storage-cache";
+// import { CacheCollection } from "../../core/cache/cache-collection";
 
 @Injectable()
 export class ContentRungModelService {
-    private cache = new StorageCache<Rung[]>("ContentRungModelService");
+    private rungCache = new StorageCache<Rung[]>("ContentRungModelService");
+    private rungByHashKeyCache = new StorageCache<Rung>("ContentRungModelService");
     constructor(private connectionFactoryService: ConnectionFactoryService) {
+        // CacheCollection.set("DDDD", this.rungCache);
     }
 
     get(rungId: number): Observable<Rung> {
@@ -18,19 +21,38 @@ export class ContentRungModelService {
             .get({});
     }
 
-    getList(accountId: number, 
+    getByHashKey(hashKey: string, 
+        refresh: boolean = false, 
+        expiration: number = ConnectionFactoryService.CACHE_LIFETIME.content): Observable<Rung> {
+        let cacheKey = {
+            hashKey: hashKey
+        };
+        return this.rungByHashKeyCache.getCache(cacheKey, () => {
+            return this.getRawByHashKey(hashKey);
+        }, expiration, refresh);
+
+    }
+
+    getRawByHashKey(hashKey: string): Observable<Rung> {
+        return this.connectionFactoryService
+            .service("content")
+            .setPath(`rung/hash/${hashKey}`)
+            .get({});
+    }
+
+    getRungAccountList(accountId: number, 
             refresh: boolean = false, 
             expiration: number = ConnectionFactoryService.CACHE_LIFETIME.content): Observable<Rung[]> {
 
         let cacheKey = {
             account: accountId
         };
-        return this.cache.getCache(cacheKey, () => {
-            return this.getRawList(accountId);
+        return this.rungCache.getCache(cacheKey, () => {
+            return this.getRawRungAccountList(accountId);
         }, expiration, refresh);
     }
 
-    getRawList(accountId: number): Observable<Rung[]> {
+    getRawRungAccountList(accountId: number): Observable<Rung[]> {
         return this.connectionFactoryService
             .service("content")
             .setPath(`rung/account/${accountId}`)
@@ -38,7 +60,8 @@ export class ContentRungModelService {
     }
 
     deleteCache(): void {
-        this.cache.destroy();
+        this.rungCache.destroy();
+        this.rungByHashKeyCache.destroy();
     }
 }
 

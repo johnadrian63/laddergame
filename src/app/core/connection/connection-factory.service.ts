@@ -8,6 +8,7 @@ import { catchError } from "rxjs/operators";
 
 @Injectable()
 export class ConnectionFactoryService {
+    static readonly ACCESS_TOKEN_KEY = "accessToken";
     static CACHE_LIFETIME = {
         content: 86400000,
         identity: 86400000,
@@ -22,7 +23,7 @@ export class ConnectionFactoryService {
     }
 
     getAuthorizationAccessToken(): string {
-        return this.cookieService.get("accessToken");
+        return this.cookieService.get(ConnectionFactoryService.ACCESS_TOKEN_KEY);
     }
 
 }

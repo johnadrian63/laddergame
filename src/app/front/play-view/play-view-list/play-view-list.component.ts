@@ -1,6 +1,7 @@
 import { Component, ElementRef, ViewChild } from "@angular/core";
 import { Router } from "@angular/router";
 import { Rung } from "../../../model/types/rung";
+import { IdentityService } from "../../../model/site/identity.service";
 @Component({
   selector: "app-play-view-list",
   templateUrl: "./play-view-list.component.html",
@@ -9,7 +10,13 @@ import { Rung } from "../../../model/types/rung";
   ]
 })
 export class PlayViewListComponent {
-    constructor(private router: Router) {
+
+    constructor(private identityService: IdentityService,
+                private router: Router) {
+    }
+
+    getAccountId(): number {
+        return this.identityService.getAccountId();
     }
 
     onNavigatePlay(rung: Rung): void {

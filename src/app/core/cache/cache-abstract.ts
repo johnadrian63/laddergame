@@ -28,6 +28,6 @@ export class CacheAbstract<T> {
             }
 
             return acc + "_" + key + "_" + value.toString();
-        }, "EC_");
+        }, "APP_");
     }
 }
