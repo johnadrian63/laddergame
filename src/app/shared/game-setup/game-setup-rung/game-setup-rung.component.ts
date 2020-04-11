@@ -21,4 +21,8 @@ export class GameSetupRungComponent {
     getRungs(): RungContainer[] {
         return this.gameSetupService.getGeneratedRungs();
     }
+
+    hasRungs(): boolean {
+        return this.gameSetupService.hasRungs();
+    }
 }

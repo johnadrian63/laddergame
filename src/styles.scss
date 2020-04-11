@@ -8,10 +8,11 @@ app-root {
 
 html,
 body {
-  overflow-x: hidden; /* Prevent scroll on narrow devices */
+  margin: 0;
 }
 
 body {
+    min-height:100vh;
     padding-top: 2.5em;
     color: #505763;
 }

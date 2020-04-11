@@ -1,4 +1,9 @@
 <div class="h-100 px-4 px-lg-5">
+    <ng-template [ngIf]="!hasRungs()">
+        <div class="text-center w-100 py-3">
+            <span class="draw-text">(Please click the "Draw" button to generate lines and rungs.)</span>
+        </div>
+    </ng-template>
     <app-rung-generator 
         [legs]="getLegs()"
         [rungs]="getRungs()"></app-rung-generator>

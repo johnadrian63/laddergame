@@ -1,3 +1,4 @@
+import { MINI_CSS_LOADER } from "./common";
 const path = require("path");
 const AssetsPlugin = require("assets-webpack-plugin");
 const MiniCssExtractPlugin = require("mini-css-extract-plugin");
@@ -9,6 +10,7 @@ const assetsPluginInstance = new AssetsPlugin({
   filename: "assets.bundle.json",
   path: path.resolve(__dirname, "../src/dist")
 });
+
 
 module.exports = {
     entry: {
@@ -57,14 +59,31 @@ module.exports = {
     module: {
     rules: [
         {
-            test: /\.(css|scss)$/,
+            test: /\.css$/,
+            include: [/app(\\|\/)/],
+            use: ["to-string-loader", "css-loader"]
+        },
+        {
+            test: /\.css$/,
+            exclude: [/app(\\|\/)/],
             use: [
-                "to-string-loader",
-                "style-loader",
-                MiniCssExtractPlugin.loader,
+                MINI_CSS_LOADER,
+                "css-loader"
+            ]
+        },
+        {
+            test: /\.scss$/,
+            exclude: [/app(\\|\/)/],
+            use: [
+                MINI_CSS_LOADER,
                 "css-loader",
-                "sass-loader",
-            ],
+                "sass-loader"
+            ]
+        },
+        {
+            test: /\.scss$/,
+            include: [/app(\\|\/)/],
+            use: ["to-string-loader", "css-loader", "sass-loader"]
         },
         {
             test: /\.ts$/,

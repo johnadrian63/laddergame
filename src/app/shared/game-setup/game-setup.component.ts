@@ -57,6 +57,18 @@ export class GameSetupComponent implements OnInit {
         return this.gameSetupStateService.isStepPreviewDetails();
     }
 
+    isValidLegs(): boolean {
+        return this.gameSetupService.isValidLegs();
+    }
+
+    isValidBets(): boolean {
+        return this.gameSetupService.isValidBets();
+    }
+
+    hasError(): boolean {
+        return !this.isValidLegs() || !this.isValidBets();
+    }
+
     goNext(): void {
         const currentStep = this.gameSetupStateService.getCurrentStep();
         if (currentStep >= GameSetupStateService.STEP_PREVIEW_DETAILS) {
@@ -86,6 +98,10 @@ export class GameSetupComponent implements OnInit {
     }
 
     save(): void{
+        if (!this.gameSetupService.hasDescription()) {
+            return;
+        }
+        
         const rungParams = {
             accountId: 1,
             description: this.gameSetupService.getDescription(),

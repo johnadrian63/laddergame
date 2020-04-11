@@ -1,12 +1,9 @@
-<div class="container">
-    <div class="row">
-        <div class="col-lg-6 offset-lg-3 py-3 col-sm-12">
-            <h4 class="sticky-top bg-white"><i class="fas fa-table"></i> Game List</h4>
-            <div>
-                <app-rung-list-app
-                    [accountId]="getAccountId()" 
-                    (onNavigatePlay)="onNavigatePlay($event)"></app-rung-list-app>
-            </div>
+<div class="container d-flex flex-column h-100">
+    <div class="row h-100">
+        <div class="col-lg-8 offset-lg-2 col-sm-12 py-3">
+            <app-rung-list-app
+            [accountId]="getAccountId()" 
+            (onNavigatePlay)="onNavigatePlay($event)"></app-rung-list-app>
         </div>
     </div>
 </div>

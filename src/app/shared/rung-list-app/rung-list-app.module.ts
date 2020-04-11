@@ -1,5 +1,6 @@
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
+import { RouterModule } from "@angular/router";
 import { CommonModule } from "@angular/common";
 import { NgbModule } from "@ng-bootstrap/ng-bootstrap";
 import { IdentityModule } from "../../model/identity/identity.module";
@@ -11,6 +12,7 @@ import { RungListAppService } from "./rung-list-app.service";
     imports: [
         NgbModule,
         FormsModule,
+        RouterModule,
         IdentityModule,
         ContentModule,
         CommonModule,

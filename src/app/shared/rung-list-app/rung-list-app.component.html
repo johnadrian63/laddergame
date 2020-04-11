@@ -1,32 +1,67 @@
-<div class="d-flex flex-column w-100">
+<div class="d-flex flex-column h-100">
+    <h4 class="sticky-top bg-white"><i class="fas fa-table"></i> Game List</h4>
     <div *ngIf="!isInitialized()">
         <div class="d-flex justify-content-center align-items-center w-100">
             <span class="fas fa-circle-notch fa-spin fa-2x"></span>
         </div>
     </div>
     <ng-template [ngIf]="isInitialized() && getCurrentList()">
-        <ng-container *ngFor="let item of getCurrentList(); let i = index">
-            <div class="row-item border-bottom-0 border-left-0 border-right-0 py-2 d-flex justify-content-between align-items-center" 
-                [class.border-top-0]="i == 0">
-                <div>
-                    <span class="row-num mr-2">{{ i + 1}}</span>
-                    <span class="item-description font-weight-bold">{{item?.description}}</span>
+    <div class="d-flex flex-column w-100 h-100">
+            <ng-container *ngFor="let item of getCurrentList(); let i = index">
+                <div class="row-item border-bottom-0 border-left-0 border-right-0 py-2 d-flex justify-content-between align-items-center" 
+                    [class.border-top-0]="i == 0">
+                    <div>
+                        <span class="row-num mr-2">{{ i + 1}}</span>
+                        <span class="item-description font-weight-bold">{{item?.description}}</span>
+                    </div>
+                    <div class="ml-auto mx-3">
+                        <span class="item-status font-italic rounded-pill border border-secondary px-2 pb-1">Completed</span>
+                    </div>
+                    <span (click)="openDelete(item)" class="cursor-pointer px-2 cta-link">
+                        <i class="fas fa-trash-alt"></i>
+                    </span>
+                    <span class="cursor-pointer px-2 cta-link">
+                        <i class="fas fa-pen-square"></i>
+                    </span>
+                    <span (click)="navigatePlay(item)" class="cursor-pointer px-2  cta-link">
+                        <i class="far fa-play-circle"></i>
+                    </span>
                 </div>
-                <div class="ml-auto mx-3">
-                    <span class="item-status font-italic rounded-pill border border-secondary px-2 pb-1">Completed</span>
-                </div>
-                <span class="cursor-pointer px-2">
-                    <i class="fas fa-pen-square fa-2x"></i>
-                </span>
-                <span (click)="navigatePlay(item)"class="cursor-pointer px-2">
-                    <i class="far fa-play-circle fa-2x"></i>
-                </span>
-            </div>
-        </ng-container>    
+            </ng-container>    
+    </div>
     </ng-template>
-    <ng-template [ngIf]="isInitialized() && !getCurrentList()">
-        <div class="d-flex justify-content-center align-items-center w-100">
-            <span>No records.</span>
+    
+    <ng-template [ngIf]="isInitialized() && isErrorEmpty()">
+        <div class="d-flex flex-column justify-content-center align-items-center w-100 py-2 h-100">
+            <span class="d-block">You haven't played the game yet.</span>
+            <span>Click <a routerLink="/setup">here</a> or click the "New Game" link on the header to play.</span>
+        </div>
+    </ng-template> 
+    <ng-template [ngIf]="isInitialized() && isErrorUnvailable()">
+        <div class="d-flex flex-column justify-content-center align-items-center w-100 py-2 h-100">
+            <span class="d-block">Service unvailable at the moment. Please try again later</span>
         </div>
     </ng-template> 
 </div>
+
+    
+<ng-template #deleteConfirmModal let-modal>
+    <div class="modal-body py-4 position-relative">
+        <ng-template [ngIf]="isLoadingDelete()">
+            <div class="loading-overlay">
+                <div class="loading-overlay-bg"></div>
+                <div class="d-flex justify-content-center align-items-center w-100 h-100">
+                    <span class="fas fa-circle-notch fa-spin fa-2x"></span>
+                </div>
+            </div>    
+        </ng-template>    
+        <div class="text-center mb-2">
+            Are you want to delete this?
+        </div>
+        <div class="text-center w-100">
+            <span (click)="confirmDelete()" class="btn btn-sm btn-info mx-1 px-3">Yes</span>
+            <span (click)="modal.dismiss('Cross click')"
+                 class="btn btn-sm btn-danger mx-1 px-3">No</span>
+        </div>
+    </div>
+</ng-template>

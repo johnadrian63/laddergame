@@ -47,6 +47,10 @@ export class GameSetupService {
         return this.legs;
     }
 
+    hasLegs(): boolean {
+        return this.getLegs().length > 0;
+    }
+
     getLegsObservable(): Observable<Leg[]> {
         return of(this.getLegs());
     }
@@ -56,12 +60,15 @@ export class GameSetupService {
     }
 
     setDescription(description: string): void {
-        console.log("DESCRIPTION: ", description);
-        this.description = description;
+        this.description = _.trim(description);
     }
 
     getDescription(): string {
         return this.description;
+    }
+
+    hasDescription(): boolean {
+        return !(!this.getDescription() || 0 === this.getDescription().length);
     }
 
     setDebugMode(debug: boolean): void {
@@ -70,6 +77,24 @@ export class GameSetupService {
 
     getGeneratedRungs(): RungContainer[] {
         return this.rungs;
+    }
+
+    hasRungs(): boolean {
+        return this.getGeneratedRungs().length > 0;
+    }
+
+    isValidLegs(): boolean {
+        const values = _.filter(this.getLegs(), (leg: Leg) => {
+            return _.trim(leg.name) == "";
+        });
+        return values.length == 0;
+    }
+
+    isValidBets(): boolean {
+        const values = _.filter(this.getLegs(), (leg: Leg) => {
+            return _.trim(leg.bet) == "";
+        });
+        return values.length == 0;
     }
 
     draw(): void {

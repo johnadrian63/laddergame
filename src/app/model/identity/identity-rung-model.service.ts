@@ -29,6 +29,13 @@ export class IdentityRungModelService {
             .setPath(`rung/${accountId}/leg`)
             .get({}, params);
     }
+    
+    remove(rungId: number, params: DeleteRungParams = {}): Observable<Rung> {
+        return this.connectionFactoryService
+            .service("identity")
+            .setPath(`rung/${rungId}`)
+            .delete(params, undefined);
+    }
 
 }
 
@@ -39,7 +46,10 @@ export class PostRungParams {
 }
 
 export class PostRungLegParams {
-    legs: LegRungMatch[];
+    legs?: LegRungMatch[];
 }
 
+export class DeleteRungParams {
+    accountId?: number;
+}
 
