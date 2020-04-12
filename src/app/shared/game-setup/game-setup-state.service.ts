@@ -35,6 +35,10 @@ export class GameSetupStateService {
         return this.currentStep;
     }
 
+    gotoFirstStep(): void {
+        this.goNextStep(GameSetupStateService.STEP_LEG);
+    }
+
     isLoading(): boolean {
         return this.loading;
     }

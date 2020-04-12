@@ -9,7 +9,7 @@
     <div class="navbar-collapse offcanvas-collapse" [class.open]="isNavCanvasOpen()">
         <ul class="navbar-nav mr-auto">
             <li class="nav-item">
-                <span class="nav-link" routerLink="/play" routerLinkActive="active">
+                <span (click)="navigateToPlayList()" class="nav-link" routerLinkActive="active">
                     <i class="far fa-play-circle mr-1"></i>
                     <span>Play</span>
                 </span>
@@ -27,7 +27,7 @@
                 </span>
             </li>
             <li class="nav-item">
-                <span class="nav-link" routerLink="/purchase" routerLinkActive="active">
+                <span (click)="navigateToPurchase()" class="nav-link" routerLinkActive="active">
                     <i class="fas fa-shopping-cart mr-2"></i>
                     <span>Buy Token</span>
                 </span>
@@ -35,7 +35,7 @@
         </ul>
         <ng-template [ngIf]="isInitialized() && !hasIdentity()">
             <span
-                routerLink="" (click)="openAuthenticationApp()" 
+                routerLink="" (click)="openLogin()" 
                 class="text-dark auth-link cursor-pointer my-2 my-sm-0 mr-2">Login</span>
         </ng-template>
 
@@ -85,6 +85,6 @@
         </span>
     </div>
     <div class="modal-body pt-0 pb-3 px-4">
-        <app-authentication-app (onAuthenticate)="onAuthenticate($event)"></app-authentication-app>
+        <app-authentication-app [authType]="getAuthType()" (onAuthenticate)="onAuthenticate($event)"></app-authentication-app>
     </div>
 </ng-template>

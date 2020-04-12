@@ -22,11 +22,8 @@
                     <div class="border border-left-0 border-right-0 border-bottom-0 d-flex w-100 justify-content-between"
                         [class.border-top-0]="i == 0">
                         <div>
-                            <i class="fas fa-shield-alt mr-2"></i>
+                            <i class="fas fa-grip-lines-vertical mr-2 font-weight-bold" [style.color]="leg?.color"></i>
                             <span>{{leg?.name ? leg.name : "-"}}</span>
-                        </div>
-                        <div class="px-2">
-                            <i class="fas fa-grip-lines-vertical font-weight-bold" [style.color]="leg?.color"></i>
                         </div>
                     </div>
                 </ng-container>

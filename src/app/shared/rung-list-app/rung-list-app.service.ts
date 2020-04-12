@@ -21,6 +21,7 @@ export class RungListAppService {
     }
 
     getList(accountId: number): Observable<Rung[]> {
+        this.error = undefined;
         return this.contentRungModelService.getRungAccountList(accountId)
             .pipe(
                 catchError((error: HttpErrorResponse) => {

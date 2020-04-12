@@ -3,6 +3,7 @@ import { Injectable } from "@angular/core";
 import { Observable, of, throwError } from "rxjs";
 import { RungGeneratorService } from "../rung-generator/rung-generator.service";
 import { Leg, RungContainer } from "../../shared/rung-generator/rung-util";
+import { Rung, LegRungMatch } from "../../model/types/rung";
 
 @Injectable()
 export class GameSetupService {
@@ -13,6 +14,12 @@ export class GameSetupService {
     private description: string = "";
 
     constructor(private rungGeneratorService: RungGeneratorService) {
+    }
+
+    reset(): void{
+        this.legs = [];
+        this.rungs = [];
+        this.description = "";
     }
 
     addLeg(leg: Leg): Observable<Leg[]> {
@@ -68,7 +75,7 @@ export class GameSetupService {
     }
 
     hasDescription(): boolean {
-        return !(!this.getDescription() || 0 === this.getDescription().length);
+        return !_.isUndefined(this.getDescription()) && this.getDescription().length > 0;
     }
 
     setDebugMode(debug: boolean): void {
@@ -110,6 +117,21 @@ export class GameSetupService {
             .subscribe((rungs) => {
                 this.rungs = rungs;
             });
+    }
+
+    
+    getParsedLegs(): LegRungMatch[] {
+        return _.map(this.getLegs(), (leg: Leg) => {
+            let legRungMatch = new LegRungMatch();
+            legRungMatch = _.pick(leg, ["name", "bet", "emoji", "color"]);
+            // legRungMatch = _.map(legRungMatch, (leg: Leg, key) => {
+            //     if (_.isUndefined(leg[key])) {
+            //         leg[key] = "";
+            //     }
+            //     return leg;
+            // });
+            return legRungMatch;
+        });
     }
 
     isDebugMode(): boolean {

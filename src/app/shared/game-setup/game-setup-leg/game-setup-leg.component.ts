@@ -12,19 +12,31 @@ import { Leg } from "../../../shared/rung-generator/rung-util";
 })
 export class GameSetupLegComponent implements OnInit {
     @ViewChild("currentNameInput", {static: false}) currentNameInput: ElementRef;
-    private currentColor: string;
-    private currentName: string;
+    private currentColor: string = "";
+    private currentName: string = "";
     constructor(private gameSetupService: GameSetupService) {
         this.gameSetupService.setDebugMode(false);
         this.initialize();
     }
 
     private initialize(): void {
+        
+    }
+
+    private initializeDefaultLegs(): void {
+        if (this.gameSetupService.hasLegs()) {
+            return;
+        }
+        this.addLeg();
+        this.addLeg();
     }
 
     private reset(): void {
         this.currentName = "";
         this.currentColor = "";
+        if (!this.currentNameInput) {
+            return;
+        }
         this.currentNameInput.nativeElement.focus();
     }
 
@@ -73,6 +85,6 @@ export class GameSetupLegComponent implements OnInit {
     }
 
     ngOnInit() {
-
+        this.initializeDefaultLegs();
     }
 }

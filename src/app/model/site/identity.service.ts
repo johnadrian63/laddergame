@@ -79,6 +79,10 @@ export class IdentityService {
         return !_.isUndefined(this.identityAccount);
     }
 
+    isAnonymous(): boolean {
+        return !this.hasIdentity();
+    }
+
     setInitialize(initialized: boolean): void {
         this.initialized = initialized;
     }

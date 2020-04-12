@@ -4,6 +4,7 @@ import {
     ElementRef, 
     ViewChild, 
     OnInit,
+    OnDestroy,
     Input,
     Output,
     EventEmitter
@@ -26,8 +27,9 @@ import { NgbPopover, ModalDismissReasons } from "@ng-bootstrap/ng-bootstrap";
         "./game-setup.component.scss"
     ]
 })
-export class GameSetupComponent implements OnInit {
+export class GameSetupComponent implements OnInit, OnDestroy {
     @ViewChild("proceedConfirmPopover", {static: false}) proceedConfirmPopover: NgbPopover;
+    @ViewChild("saveConfirmPopover", {static: false}) saveConfirmPopover: NgbPopover;
     @Input() accountId: number;
     @Output() onSaved: EventEmitter<Rung> = new EventEmitter<Rung>();
     constructor(private gameSetupStateService: GameSetupStateService,
@@ -39,6 +41,11 @@ export class GameSetupComponent implements OnInit {
 
     ngOnInit() {
         this.gameSetupService.setDebugMode(false);
+    }
+
+    ngOnDestroy() {
+        this.gameSetupStateService.gotoFirstStep();
+        this.gameSetupService.setDescription(undefined);        
     }
 
     getTotalLegs(): number {
@@ -81,11 +88,6 @@ export class GameSetupComponent implements OnInit {
             return;
         }
 
-        if (this.isStepPreviewDetails() && !this.gameSetupService.hasDescription()) {
-            this.proceedConfirmPopover.open();
-            return;
-        }
-
         if (currentStep >= GameSetupStateService.STEP_PREVIEW_DETAILS) {
             return;
         }
@@ -120,8 +122,26 @@ export class GameSetupComponent implements OnInit {
         return this.accountId;
     }
 
+    closeSavePopover(): void {
+        const popover = this.saveConfirmPopover;
+        if (!popover) {
+            return;
+        }
+        popover.close();
+    }
+
+    openSavePopover(): void {
+        const popover = this.saveConfirmPopover;
+        if (!popover) {
+            return;
+        }
+        popover.open();
+    }
+
     save(): void{
+        this.closeSavePopover();
         if (!this.gameSetupService.hasDescription()) {
+            this.openSavePopover();
             return;
         }
         
@@ -136,7 +156,7 @@ export class GameSetupComponent implements OnInit {
             .pipe(flatMap((rung: Rung) => {
                 const rungId = _.get(rung, "rungId");
                 const legParams = {
-                    legs: this.getParsedLegs()
+                    legs: this.gameSetupService.getParsedLegs()
                 };
                 return this.identityRungModelService.postLeg(rungId, legParams)
             }), finalize(() => {
@@ -147,18 +167,11 @@ export class GameSetupComponent implements OnInit {
             }))
             .subscribe((rung) => {
                 this.onSaved.emit(undefined);
+                this.gameSetupService.reset(); 
             });
     }
     
     isLoading(): boolean {
         return this.gameSetupStateService.isLoading();
-    }
-
-    private getParsedLegs(): LegRungMatch[] {
-        return _.map(this.gameSetupService.getLegs(), (leg: Leg) => {
-            let legRungMatch = new LegRungMatch();
-            legRungMatch = _.pick(leg, ["name", "bet", "emoji", "color"]);
-            return legRungMatch;
-        });
     }
 }

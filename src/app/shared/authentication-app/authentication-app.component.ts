@@ -2,9 +2,11 @@ import {
   Component, 
   ElementRef, 
   ViewChild, 
+  Input, 
   Output, 
   EventEmitter, 
-  OnDestroy 
+  OnInit,
+  OnDestroy,
 } from "@angular/core";
 import { AuthenticationAppService } from "./authentication-app.service";
 import { IdentityAccountModelService } from "../../model/identity/identity-account-model.service";
@@ -17,11 +19,32 @@ import { IdentityService } from "../../model/site/identity.service";
     "./authentication-app.component.scss"
   ]
 })
-export class AuthenticationAppComponent implements OnDestroy {
+export class AuthenticationAppComponent implements OnInit, OnDestroy {
+    @Input() authType: string;
     @Output() onAuthenticate: EventEmitter<boolean> = new EventEmitter<boolean>();
     constructor(private authenticationAppService: AuthenticationAppService,
                 private identityService: IdentityService) {
 
+    }
+
+    ngOnInit() {
+        this.setDefaultAuthType();
+    }
+
+    ngOnDestroy() {
+        this.authenticationAppService.setAuthTypeLogin();
+    }
+
+    private setDefaultAuthType(): void {
+        if (!this.getAuthType()) {
+            return;
+        }
+
+        this.authenticationAppService.setAuthType(this.getAuthType());
+    }
+
+    private getAuthType(): string {
+        return this.authType;
     }
 
     isAuthTypeLogin(): boolean {
@@ -37,9 +60,5 @@ export class AuthenticationAppComponent implements OnDestroy {
         if (authenticated) {
             this.identityService.initialize();
         }
-    }
-
-    ngOnDestroy() {
-        this.authenticationAppService.setAuthTypeLogin();
     }
 }

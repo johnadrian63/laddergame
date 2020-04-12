@@ -1,7 +1,7 @@
 import { BrowserModule } from "@angular/platform-browser";
 import { NgModule } from "@angular/core";
 import { RouterModule, Routes } from "@angular/router";
-
+import { AuthGuardService } from "./model/site/auth-guard.service";
 const routes: Routes = [
     {
         path: "",
@@ -29,7 +29,10 @@ const routes: Routes = [
     },
     {
         path: "purchase",
-        loadChildren: "./front/purchase-view/purchase-view.module#PurchaseViewModule"
+        loadChildren: "./front/purchase-view/purchase-view.module#PurchaseViewModule",
+        canActivate: [
+            AuthGuardService
+        ]
     },
     {
         path: "account",

@@ -4,6 +4,8 @@ import { NgbModal, ModalDismissReasons } from "@ng-bootstrap/ng-bootstrap";
 import { ContentRungModelService } from "../../model/content/content-rung-model.service";
 import { IdentityService } from "../../model/site/identity.service";
 import { IdentityAccount } from "../../model/types/identity-account";
+import { AuthenticationAppService } from "../../shared/authentication-app/authentication-app.service";
+
 @Component({
     selector: "app-header-navigation-view",
     templateUrl: "./header-navigation-view.component.html",
@@ -14,6 +16,7 @@ import { IdentityAccount } from "../../model/types/identity-account";
 export class HeaderNavigationViewComponent implements OnInit {
     @ViewChild("authenticationAppContent", {static: false}) authenticationAppContent: NgbModal;
     private navCanvasOpen: boolean = false;
+    private authType = AuthenticationAppService.AUTH_TYPE_LOGIN;
     constructor(private modalService: NgbModal,
                 private identityService: IdentityService,
                 private contentRungModelService: ContentRungModelService,
@@ -46,6 +49,41 @@ export class HeaderNavigationViewComponent implements OnInit {
 
     isNavCanvasOpen(): boolean {
         return this.navCanvasOpen;
+    }
+
+    navigateToPlayList(): void {
+        if (this.identityService.isAnonymous()) {
+            this.router.navigate(["/setup"]);
+            return;
+        }
+        this.router.navigate(["/play/list"]);        
+    }
+
+    navigateToPurchase(): void {
+        if (this.identityService.isAnonymous()) { 
+            this.openRegister();
+            return;
+        }
+
+        this.router.navigate(["/purchase"]);
+    }
+
+    setAuthType(authType: string): void {
+        this.authType = authType;
+    }
+
+    getAuthType(): string {
+        return this.authType;
+    }
+
+    openLogin(): void {
+        this.setAuthType(AuthenticationAppService.AUTH_TYPE_LOGIN);
+        this.openAuthenticationApp();
+    }
+
+    openRegister(): void {
+        this.setAuthType(AuthenticationAppService.AUTH_TYPE_REGISTER);
+        this.openAuthenticationApp();
     }
 
     openAuthenticationApp(): void {
