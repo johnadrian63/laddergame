@@ -13,7 +13,6 @@ export class ContentRungModelService {
     private rungCache = new StorageCache<Rung[]>("ContentRungModelService");
     private rungByHashKeyCache = new StorageCache<Rung>("ContentRungModelService");
     constructor(private connectionFactoryService: ConnectionFactoryService) {
-        // CacheCollection.set("DDDD", this.rungCache);
     }
 
     get(rungId: number): Observable<Rung> {

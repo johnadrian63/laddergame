@@ -5,7 +5,9 @@ import {
     Output, 
     EventEmitter 
 } from "@angular/core";
-import { Ideogram, IDEOGRAMS } from "./ideogram-constant";
+import { Ideogram } from "../../model/types/ideogram";
+import { IdeogramPickerService } from "./ideogram-picker.service";
+
 @Component({
     selector: "app-ideogram-picker",
     templateUrl: "./ideogram-picker.component.html",
@@ -17,12 +19,12 @@ export class IdeogramPickerComponent {
     @Input() ideogramId: number;
     @Output() ideogramIdChange = new EventEmitter<number>();
     private currentIdeogram: Ideogram;
-    constructor() {
+    constructor(private ideogramPickerService: IdeogramPickerService) {
 
     }
 
     getList(): Ideogram[] {
-        return IDEOGRAMS;
+        return this.ideogramPickerService.getCurrentList();
     }
 
     select(ideogram: Ideogram): void {
