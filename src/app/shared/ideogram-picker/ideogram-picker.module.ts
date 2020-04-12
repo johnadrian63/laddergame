@@ -2,24 +2,24 @@ import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
 import { NgbModule } from "@ng-bootstrap/ng-bootstrap";
-import { EmojiPickerComponent } from "./emoji-picker.component";
+import { IdeogramPickerComponent } from "./ideogram-picker.component";
 
 @NgModule({
   declarations: [
-    EmojiPickerComponent
+    IdeogramPickerComponent
   ],
   imports: [
-    NgbModule,
-    CommonModule,
-    FormsModule,
+      NgbModule,
+      CommonModule,
+      FormsModule,
   ],
   exports: [
-    EmojiPickerComponent
+    IdeogramPickerComponent
   ],
   providers: [
   ],
   bootstrap: [
-    EmojiPickerComponent
+    IdeogramPickerComponent
   ]
 })
-export class EmojiPickerModule {}
+export class IdeogramPickerModule {}

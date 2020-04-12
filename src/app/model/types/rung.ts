@@ -16,7 +16,7 @@ export class LegRungMatch {
     rungId: number;
     name: string;
     bet: string;
-    emoji: string;
+    ideogramId: number;
     color: string;
 }
 

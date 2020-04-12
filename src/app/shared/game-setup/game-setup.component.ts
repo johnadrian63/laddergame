@@ -40,7 +40,7 @@ export class GameSetupComponent implements OnInit, OnDestroy {
     }
 
     ngOnInit() {
-        this.gameSetupService.setDebugMode(false);
+        this.gameSetupService.setDebugMode(true);
     }
 
     ngOnDestroy() {

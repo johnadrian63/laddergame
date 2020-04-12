@@ -3,7 +3,7 @@ import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
 import { NgbModule } from "@ng-bootstrap/ng-bootstrap";
 import { ColorPickerModule } from "ngx-color-picker";
-import { EmojiPickerModule } from "../emoji-picker/emoji-picker.module";
+import { IdeogramPickerModule } from "../ideogram-picker/ideogram-picker.module";
 import { GameSetupService } from "./game-setup.service";
 import { GameSetupStateService } from "./game-setup-state.service";
 import { GameSetupDebugComponent } from "./game-setup-debug/game-setup-debug.component";
@@ -20,7 +20,7 @@ import { RungGeneratorModule } from "../rung-generator/rung-generator.module";
         CommonModule,
         FormsModule,
         ColorPickerModule,
-        EmojiPickerModule,
+        IdeogramPickerModule,
         RungGeneratorModule,
     ],
     declarations: [
