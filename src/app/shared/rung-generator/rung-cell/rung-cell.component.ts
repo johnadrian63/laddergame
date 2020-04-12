@@ -7,7 +7,8 @@ import { RungCell } from "../rung-util";
     selector: "app-rung-cell",
     templateUrl: "./rung-cell.component.html",
     styleUrls: [
-        "./rung-cell.component.scss"
+        "./rung-cell.component.scss",
+        "./rung-cell-animation.component.scss"
     ]
 })
 export class RungCellComponent implements OnInit {
