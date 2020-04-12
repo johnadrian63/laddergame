@@ -1,9 +1,14 @@
 import * as _ from "lodash";
 import { Injectable } from "@angular/core";
+import { HttpErrorResponse } from "@angular/common/http";
 import { Observable, of, throwError } from "rxjs";
+import { flatMap, finalize, catchError } from "rxjs/operators";
 import { RungGeneratorService } from "../rung-generator/rung-generator.service";
 import { Leg, RungContainer } from "../../shared/rung-generator/rung-util";
 import { Rung, LegRungMatch } from "../../model/types/rung";
+import { IdentityRungModelService, PostRungParams } from "../../model/identity/identity-rung-model.service";
+import { ContentRungModelService } from "../../model/content/content-rung-model.service";
+import { GameSetupStateService } from "./game-setup-state.service";
 
 @Injectable()
 export class GameSetupService {
@@ -12,8 +17,11 @@ export class GameSetupService {
     private legs: Leg[] = [];
     private rungs: RungContainer[] = [];
     private description: string = "";
-
-    constructor(private rungGeneratorService: RungGeneratorService) {
+    private error: HttpErrorResponse;
+    constructor(private rungGeneratorService: RungGeneratorService,
+                private contentRungModelService: ContentRungModelService,
+                private identityRungModelService: IdentityRungModelService,
+                private gameSetupStateService: GameSetupStateService) {
     }
 
     reset(): void{
@@ -123,15 +131,36 @@ export class GameSetupService {
     getParsedLegs(): LegRungMatch[] {
         return _.map(this.getLegs(), (leg: Leg) => {
             let legRungMatch = new LegRungMatch();
-            legRungMatch = _.pick(leg, ["name", "bet", "emoji", "color"]);
-            // legRungMatch = _.map(legRungMatch, (leg: Leg, key) => {
-            //     if (_.isUndefined(leg[key])) {
-            //         leg[key] = "";
-            //     }
-            //     return leg;
-            // });
+            legRungMatch = _.pick(leg, ["name", "bet", "ideogramId", "color"]);
             return legRungMatch;
         });
+    }
+
+    save(params: PostRungParams): Observable<Rung> {
+        this.gameSetupStateService.setLoading(true);
+        this.setError(undefined);
+        return this.identityRungModelService.post(params)
+            .pipe(flatMap((rung: Rung) => {
+                const rungId = _.get(rung, "rungId");
+                const legParams = {
+                    legs: this.getParsedLegs()
+                };
+                return this.identityRungModelService.postLeg(rungId, legParams)
+            }), finalize(() => {
+                this.contentRungModelService.deleteCache();
+                this.gameSetupStateService.setLoading(false);
+            }), catchError((error) => {
+                this.setError(error);
+                return throwError(error);
+            }));
+    }
+
+    setError(error: HttpErrorResponse): void {
+        this.error = error;
+    }
+
+    hasError(): boolean {
+        return !_.isUndefined(this.error);
     }
 
     isDebugMode(): boolean {

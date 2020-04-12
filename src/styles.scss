@@ -25,6 +25,17 @@ body {
   border-radius: 0;
 }
 
+.lg-spinner {
+  width: 3rem; height: 3rem;
+  font-size: 2.5em;
+}
+
+.md-spinner {
+  width: 2rem;
+  height: 2rem;
+  font-size: 2em;
+}
+
 @media (max-width: 991.98px) {
   .offcanvas-collapse {
     position: fixed;

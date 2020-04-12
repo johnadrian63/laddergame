@@ -15,8 +15,6 @@ import { GameSetupService } from "./game-setup.service";
 import { GameSetupStateService } from "./game-setup-state.service";
 import { RungGeneratorService } from "../rung-generator/rung-generator.service";
 import { Leg } from "../rung-generator/rung-util";
-import { IdentityRungModelService } from "../../model/identity/identity-rung-model.service";
-import { ContentRungModelService } from "../../model/content/content-rung-model.service";
 import { Rung, LegRungMatch } from "../../model/types/rung";
 import { NgbPopover, ModalDismissReasons } from "@ng-bootstrap/ng-bootstrap";
 
@@ -34,18 +32,17 @@ export class GameSetupComponent implements OnInit, OnDestroy {
     @Output() onSaved: EventEmitter<Rung> = new EventEmitter<Rung>();
     constructor(private gameSetupStateService: GameSetupStateService,
                 private gameSetupService: GameSetupService,
-                private rungGeneratorService: RungGeneratorService,
-                private identityRungModelService: IdentityRungModelService,
-                private contentRungModelService: ContentRungModelService) {
+                private rungGeneratorService: RungGeneratorService) {
     }
 
     ngOnInit() {
-        this.gameSetupService.setDebugMode(true);
+        this.gameSetupService.setDebugMode(false);
     }
 
     ngOnDestroy() {
         this.gameSetupStateService.gotoFirstStep();
         this.gameSetupService.setDescription(undefined);        
+        this.gameSetupService.setError(undefined);        
     }
 
     getTotalLegs(): number {
@@ -144,27 +141,13 @@ export class GameSetupComponent implements OnInit, OnDestroy {
             this.openSavePopover();
             return;
         }
-        
+
         const rungParams = {
             accountId: this.getAccountId(),
             description: this.gameSetupService.getDescription(),
             rungNodes: this.gameSetupService.getGeneratedRungs()
         };
-
-        this.gameSetupStateService.setLoading(true);
-        this.identityRungModelService.post(rungParams)
-            .pipe(flatMap((rung: Rung) => {
-                const rungId = _.get(rung, "rungId");
-                const legParams = {
-                    legs: this.gameSetupService.getParsedLegs()
-                };
-                return this.identityRungModelService.postLeg(rungId, legParams)
-            }), finalize(() => {
-                this.contentRungModelService.deleteCache();
-                this.gameSetupStateService.setLoading(false);
-            }), catchError((error) => {
-                return throwError(error);
-            }))
+        this.gameSetupService.save(rungParams)
             .subscribe((rung) => {
                 this.onSaved.emit(undefined);
                 this.gameSetupService.reset(); 

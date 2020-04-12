@@ -2,7 +2,7 @@
     <h4 class="sticky-top bg-white"><i class="fas fa-table"></i> Game List</h4>
     <div *ngIf="!isInitialized()">
         <div class="d-flex justify-content-center align-items-center w-100">
-            <span class="fas fa-circle-notch fa-spin fa-2x"></span>
+            <span class="spinner-border spinner-border-sm mr-2 md-spinner"></span>
         </div>
     </div>
     <ng-template [ngIf]="isInitialized() && getCurrentList()">
@@ -50,7 +50,7 @@
             <div class="loading-overlay">
                 <div class="loading-overlay-bg"></div>
                 <div class="d-flex justify-content-center align-items-center w-100 h-100">
-                    <span class="fas fa-circle-notch fa-spin fa-2x"></span>
+                    <span class="spinner-border spinner-border-sm mr-2 md-spinner"></span>
                 </div>
             </div>    
         </ng-template>    

@@ -1,21 +1,34 @@
 import { Injectable } from "@angular/core";
-import { Observable, of } from "rxjs";
+import { Observable, of, forkJoin } from "rxjs";
+import { flatMap, map } from "rxjs/operators";
 import { IdentityAccount } from "../types/identity-account";
-import { Rung, LegRungMatch } from "../types/rung";
+import { Rung, LegRungMatch, RungLegData } from "../types/rung";
 import { ConnectionFactoryService } from "../../core/connection/connection-factory.service";
 import { StorageCache } from "../../core/cache/storage-cache";
-// import { CacheCollection } from "../../core/cache/cache-collection";
 
 @Injectable({
     providedIn: "root"
 })
 export class ContentRungModelService {
-    private rungCache = new StorageCache<Rung[]>("ContentRungModelService");
+    private rungCache = new StorageCache<Rung>("ContentRungModelService");
+    private rungAccountCache = new StorageCache<Rung[]>("ContentRungModelService");
+    private rungLegRungMatchCache = new StorageCache<LegRungMatch[]>("ContentRungModelService");
     private rungByHashKeyCache = new StorageCache<Rung>("ContentRungModelService");
     constructor(private connectionFactoryService: ConnectionFactoryService) {
     }
 
-    get(rungId: number): Observable<Rung> {
+    getById(rungId: number, 
+        refresh: boolean = false, 
+        expiration: number = ConnectionFactoryService.CACHE_LIFETIME.content): Observable<Rung> {
+        let cacheKey = {
+            rungId: rungId
+        };
+        return this.rungByHashKeyCache.getCache(cacheKey, () => {
+            return this.getRawById(rungId);
+        }, expiration, refresh);
+    }
+
+    getRawById(rungId: number): Observable<Rung> {
         return this.connectionFactoryService
             .service("content")
             .setPath(`rung/${rungId}`)
@@ -31,7 +44,6 @@ export class ContentRungModelService {
         return this.rungByHashKeyCache.getCache(cacheKey, () => {
             return this.getRawByHashKey(hashKey);
         }, expiration, refresh);
-
     }
 
     getRawByHashKey(hashKey: string): Observable<Rung> {
@@ -41,14 +53,32 @@ export class ContentRungModelService {
             .get({});
     }
 
+    getLegRungMatch(rungId: number, 
+        refresh: boolean = false, 
+        expiration: number = ConnectionFactoryService.CACHE_LIFETIME.content): Observable<LegRungMatch[]> {
+        let cacheKey = {
+            rungId: rungId
+        };
+        return this.rungLegRungMatchCache.getCache(cacheKey, () => {
+            return this.getRawLegRungMatch(rungId);
+        }, expiration, refresh);
+    }
+
+    getRawLegRungMatch(rungId: number): Observable<LegRungMatch[]> {
+        return this.connectionFactoryService
+            .service("content")
+            .setPath(`rung/${rungId}/leg`)
+            .get({});
+    }
+
     getRungAccountList(accountId: number, 
             refresh: boolean = false, 
             expiration: number = ConnectionFactoryService.CACHE_LIFETIME.content): Observable<Rung[]> {
-
         let cacheKey = {
             account: accountId
         };
-        return this.rungCache.getCache(cacheKey, () => {
+
+        return this.rungAccountCache.getCache(cacheKey, () => {
             return this.getRawRungAccountList(accountId);
         }, expiration, refresh);
     }
@@ -60,8 +90,38 @@ export class ContentRungModelService {
             .get({});
     }
 
+    getRungLegsDataById(rungId): Observable<RungLegData> {
+        const rungObservable = this.getById(rungId);
+        const legRungMatchObservable = this.getLegRungMatch(rungId);
+        return forkJoin([rungObservable, legRungMatchObservable])
+            .pipe(map((data) => {
+                const rungLegData = new RungLegData();
+                const [rung, legs] = data;
+                rungLegData.rung = rung;
+                rungLegData.legs = legs;
+                return rungLegData;
+            }));
+    }
+
+    getRungLegsDataByHashKey(hashKey: string): Observable<RungLegData> {
+        const rungLegData = new RungLegData();
+        return this.getByHashKey(hashKey)
+            .pipe(
+                flatMap((rung: Rung) => {
+                    rungLegData.rung = rung;
+                    return this.getLegRungMatch(rung.rungId);
+                }),
+                map((legs: LegRungMatch[]) => {
+                    rungLegData.legs = legs;
+                    return rungLegData;
+                })
+            );
+    }
+
     deleteCache(): void {
         this.rungCache.destroy();
+        this.rungAccountCache.destroy();
+        this.rungLegRungMatchCache.destroy();
         this.rungByHashKeyCache.destroy();
     }
 }

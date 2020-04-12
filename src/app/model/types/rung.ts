@@ -20,4 +20,11 @@ export class LegRungMatch {
     color: string;
 }
 
+export class RungLegData {
+    rung?: Rung;
+    legs?: LegRungMatch[];
+}
+
+
+
 

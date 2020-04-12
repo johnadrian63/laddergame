@@ -1,19 +1,17 @@
 import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { NgbModule } from "@ng-bootstrap/ng-bootstrap";
-import { RungGeneratorModule } from "../../shared/rung-generator/rung-generator.module";
-import { GameSetupModule } from "../../shared/game-setup/game-setup.module";
-import { RungListAppModule } from "../../shared/rung-list-app/rung-list-app.module";
 import { PlayViewRouteModule } from "./play-view-route.module";
 import { PlayViewComponent } from "./play-view.component";
 import { PlayViewListComponent } from "./play-view-list/play-view-list.component";
+import { RungViewerAppModule } from "../../shared/rung-viewer-app/rung-viewer-app.module";
+import { RungListAppModule } from "../../shared/rung-list-app/rung-list-app.module";
 
 @NgModule({
     imports: [
         NgbModule,
         CommonModule,
-        GameSetupModule,
-        RungGeneratorModule,
+        RungViewerAppModule,
         PlayViewRouteModule,
         RungListAppModule,
     ],

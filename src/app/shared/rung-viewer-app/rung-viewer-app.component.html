@@ -1,0 +1,26 @@
+<div class="d-flex flex-column justify-content-center h-100 w-100">
+    <ng-template [ngIf]="isInitialized() && hasRungLegData()">
+        <app-rung-generator 
+            [rungs]="getRungNodes()"></app-rung-generator>
+    </ng-template>
+
+    <ng-template [ngIf]="isInitialized() && isEmpty()">
+        <div class="d-flex flex-column justify-content-center align-items-center w-100 h-100">
+            <span>This game is no longer available.</span>
+        </div>
+    </ng-template>
+
+    <ng-template [ngIf]="isInitialized() && isUnvailable()">
+        <div class="d-flex flex-column justify-content-center align-items-center w-100 h-100">
+            <span>Failed to generate data. Please try again later.</span>
+        </div>
+    </ng-template>
+
+    <ng-template [ngIf]="!isInitialized()">
+        <div class="d-flex flex-column justify-content-center align-items-center w-100 h-100">
+            <span class="spinner-border spinner-border-sm mr-2 lg-spinner mb-2"></span>
+            <span>Building ladder..</span>
+        </div>
+    </ng-template>
+
+</div>

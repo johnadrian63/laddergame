@@ -20,4 +20,8 @@ export class GameSetupPreviewDetailsComponent {
     getList(): Leg[] {
         return this.gameSetupService.getLegs();
     }
+
+    hasError(): boolean {
+        return this.gameSetupService.hasError();
+    }
 }
