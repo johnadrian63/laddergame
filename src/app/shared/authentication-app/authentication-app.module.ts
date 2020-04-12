@@ -4,7 +4,6 @@ import { RouterModule } from "@angular/router";
 import { FormsModule, ReactiveFormsModule } from "@angular/forms";
 import { NgbModule } from "@ng-bootstrap/ng-bootstrap";
 import { ConnectionModule } from "../../core/connection/connection.module";
-import { SiteModule } from "../../model/site/site.module";
 import { AuthenticationAdapterModule } from "./authentication-adapter/authentication-adapter.module";
 import { AuthenticationAppComponent } from "./authentication-app.component";
 import { AuthenticationLoginAppComponent } from "./authentication-login-app/authentication-login-app.component";
@@ -22,7 +21,6 @@ import { AuthenticationRegisterAppService } from "./authentication-register-app.
         ReactiveFormsModule,
         ConnectionModule,
         AuthenticationAdapterModule,
-        SiteModule,
     ],
     declarations: [
         AuthenticationAppComponent,

@@ -108,10 +108,10 @@ export class RungCell {
 
 export class Leg {
     id?: number;
-    name?: string;
-    bet?: string;
-    color?: string;
-    emoji?: string;
+    name?: string = "";
+    bet?: string = "";
+    color?: string = "";
+    emoji?: string = "";
   }
   
   

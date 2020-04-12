@@ -1,5 +1,7 @@
 import { Component, ElementRef, ViewChild, OnInit } from "@angular/core";
+import { Router } from "@angular/router";
 import { NgbModal, ModalDismissReasons } from "@ng-bootstrap/ng-bootstrap";
+import { ContentRungModelService } from "../../model/content/content-rung-model.service";
 import { IdentityService } from "../../model/site/identity.service";
 import { IdentityAccount } from "../../model/types/identity-account";
 @Component({
@@ -13,7 +15,9 @@ export class HeaderNavigationViewComponent implements OnInit {
     @ViewChild("authenticationAppContent", {static: false}) authenticationAppContent: NgbModal;
     private navCanvasOpen: boolean = false;
     constructor(private modalService: NgbModal,
-                private identityService: IdentityService) {
+                private identityService: IdentityService,
+                private contentRungModelService: ContentRungModelService,
+                private router: Router) {
     }
 
     ngOnInit() {
@@ -58,9 +62,13 @@ export class HeaderNavigationViewComponent implements OnInit {
 
     onAuthenticate(authenticated: boolean): void {
         console.log("AUTHENTICATED", authenticated);
+        this.identityService.deleteCache();
+        this.contentRungModelService.deleteCache();
         if (!authenticated) {
             return;
         }
+
+        this.router.navigate(["/play/list"]);
         this.modalService.dismissAll();
     }
 }

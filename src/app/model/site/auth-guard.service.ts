@@ -5,7 +5,9 @@ import { map, catchError } from "rxjs/operators";
 import { IdentityService } from "./identity.service";
 import { IdentityAccount } from "../../model/types/identity-account";
 
-@Injectable()
+@Injectable({
+    providedIn: "root"
+})
 export class AuthGuardService implements CanActivate {
     constructor(private identityService: IdentityService, 
                 private router: Router) {

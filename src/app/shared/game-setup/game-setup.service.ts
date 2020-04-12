@@ -48,7 +48,7 @@ export class GameSetupService {
     }
 
     hasLegs(): boolean {
-        return this.getLegs().length > 0;
+        return this.getTotalLegs() > 0;
     }
 
     getLegsObservable(): Observable<Leg[]> {
@@ -80,7 +80,15 @@ export class GameSetupService {
     }
 
     hasRungs(): boolean {
-        return this.getGeneratedRungs().length > 0;
+        return this.getTotalRungs() > 0;
+    }
+
+    getTotalRungs(): number {
+        return _.size(this.getGeneratedRungs());
+    }
+
+    isLegModified(): boolean {
+        return this.hasLegs() && this.getTotalLegs() != this.getTotalRungs();
     }
 
     isValidLegs(): boolean {

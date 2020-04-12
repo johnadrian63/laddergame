@@ -4,7 +4,9 @@ import { IdentityAccount } from "../types/identity-account";
 import { Rung, LegRungMatch } from "../types/rung";
 import { ConnectionFactoryService } from "../../core/connection/connection-factory.service";
 
-@Injectable()
+@Injectable({
+    providedIn: "root"
+})
 export class IdentityRungModelService {
     constructor(private connectionFactoryService: ConnectionFactoryService) {
     }

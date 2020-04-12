@@ -6,6 +6,7 @@ import { CookieService } from "ngx-cookie-service";
 import { IdentityAccount } from "../types/identity-account";
 import { ConnectionFactoryService } from "../../core/connection/connection-factory.service";
 import { IdentityAccountModelService } from "../identity/identity-account-model.service";
+import { ContentRungModelService } from "../content/content-rung-model.service";
 import { MemoryCache } from "../../core/cache/memory-cache";
 // import { CacheCollection } from "../../core/cache/cache-collection";
 
@@ -18,6 +19,7 @@ export class IdentityService {
     private initialized: boolean = false;
     constructor(private ConnectionFactoryService: ConnectionFactoryService,
                 private identityAccountModelService: IdentityAccountModelService,
+                private contentRungModelService: ContentRungModelService,
                 private cookieService: CookieService) {
     }
 
@@ -33,6 +35,7 @@ export class IdentityService {
             return this.getRawAccount();
         });
     }
+
     getRawAccount(): Observable<IdentityAccount> {
         this.setInitialize(false);
         return this.identityAccountModelService
@@ -89,8 +92,13 @@ export class IdentityService {
             .logout()
             .pipe(map((response) => {
                 this.identityAccount = undefined;
+                this.contentRungModelService.deleteCache();
                 this.cookieService.delete("accessToken");
                 return response;
             }));
+    }
+
+    deleteCache(): void {
+        this.cache.destroy();
     }
 }

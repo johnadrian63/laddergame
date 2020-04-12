@@ -4,6 +4,7 @@ import {
     ElementRef, 
     ViewChild, 
     OnInit,
+    Input,
     Output,
     EventEmitter
 } from "@angular/core";
@@ -16,6 +17,7 @@ import { Leg } from "../rung-generator/rung-util";
 import { IdentityRungModelService } from "../../model/identity/identity-rung-model.service";
 import { ContentRungModelService } from "../../model/content/content-rung-model.service";
 import { Rung, LegRungMatch } from "../../model/types/rung";
+import { NgbPopover, ModalDismissReasons } from "@ng-bootstrap/ng-bootstrap";
 
 @Component({
     selector: "app-game-setup",
@@ -25,6 +27,8 @@ import { Rung, LegRungMatch } from "../../model/types/rung";
     ]
 })
 export class GameSetupComponent implements OnInit {
+    @ViewChild("proceedConfirmPopover", {static: false}) proceedConfirmPopover: NgbPopover;
+    @Input() accountId: number;
     @Output() onSaved: EventEmitter<Rung> = new EventEmitter<Rung>();
     constructor(private gameSetupStateService: GameSetupStateService,
                 private gameSetupService: GameSetupService,
@@ -71,6 +75,17 @@ export class GameSetupComponent implements OnInit {
 
     goNext(): void {
         const currentStep = this.gameSetupStateService.getCurrentStep();
+        if (this.isStepGenerateRungs() 
+            && (!this.gameSetupService.hasRungs() || this.gameSetupService.isLegModified())) {
+            this.proceedConfirmPopover.open();
+            return;
+        }
+
+        if (this.isStepPreviewDetails() && !this.gameSetupService.hasDescription()) {
+            this.proceedConfirmPopover.open();
+            return;
+        }
+
         if (currentStep >= GameSetupStateService.STEP_PREVIEW_DETAILS) {
             return;
         }
@@ -89,6 +104,10 @@ export class GameSetupComponent implements OnInit {
         return this.gameSetupStateService.getCurrentStep();
     }
 
+    isLegModified(): boolean {
+        return this.gameSetupService.isLegModified();
+    }
+
     draw(): void {
         this.gameSetupService.draw();
     }
@@ -97,13 +116,17 @@ export class GameSetupComponent implements OnInit {
         return this.gameSetupService.isDebugMode();
     }
 
+    getAccountId(): number {
+        return this.accountId;
+    }
+
     save(): void{
         if (!this.gameSetupService.hasDescription()) {
             return;
         }
         
         const rungParams = {
-            accountId: 1,
+            accountId: this.getAccountId(),
             description: this.gameSetupService.getDescription(),
             rungNodes: this.gameSetupService.getGeneratedRungs()
         };

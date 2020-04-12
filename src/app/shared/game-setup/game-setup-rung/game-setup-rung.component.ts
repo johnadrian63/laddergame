@@ -25,4 +25,8 @@ export class GameSetupRungComponent {
     hasRungs(): boolean {
         return this.gameSetupService.hasRungs();
     }
+
+    isLegModified(): boolean {
+        return this.gameSetupService.isLegModified();
+    }
 }

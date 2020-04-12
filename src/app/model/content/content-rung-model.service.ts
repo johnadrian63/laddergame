@@ -6,7 +6,9 @@ import { ConnectionFactoryService } from "../../core/connection/connection-facto
 import { StorageCache } from "../../core/cache/storage-cache";
 // import { CacheCollection } from "../../core/cache/cache-collection";
 
-@Injectable()
+@Injectable({
+    providedIn: "root"
+})
 export class ContentRungModelService {
     private rungCache = new StorageCache<Rung[]>("ContentRungModelService");
     private rungByHashKeyCache = new StorageCache<Rung>("ContentRungModelService");
