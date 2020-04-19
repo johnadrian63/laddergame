@@ -1,6 +1,7 @@
 import * as _ from "lodash";
 import { Component, ElementRef, ViewChild } from "@angular/core";
 import { ActivatedRoute } from "@angular/router";
+import { IdentityService } from "../../model/site/identity.service";
 
 @Component({
   selector: "app-play-view",
@@ -11,7 +12,8 @@ import { ActivatedRoute } from "@angular/router";
 })
 export class PlayViewComponent {
     private hashKey: string;
-    constructor(private route: ActivatedRoute) {
+    constructor(private route: ActivatedRoute,
+                private identityService: IdentityService) {
         this.initialize();
     }
 
@@ -21,6 +23,10 @@ export class PlayViewComponent {
 
     getHashKey(): string {
         return this.hashKey;
+    }
+
+    getAccountId(): number {
+        return this.identityService.getAccountId();
     }
 
 }

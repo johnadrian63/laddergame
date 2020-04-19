@@ -1,12 +1,16 @@
 <div class="d-flex flex-column justify-content-center h-100 w-100">
     <ng-template [ngIf]="isInitialized() && hasRungLegData()">
         <app-rung-generator 
+            [showRung]="true"
             [rungs]="getRungNodes()"></app-rung-generator>
     </ng-template>
 
     <ng-template [ngIf]="isInitialized() && isEmpty()">
         <div class="d-flex flex-column justify-content-center align-items-center w-100 h-100">
-            <span>This game is no longer available.</span>
+            <span class="mr-2">This game is no longer available.</span>
+            <ng-template [ngIf]="hasAccountId()">
+                <a routerLink="/play/list">Go back</a>
+            </ng-template>
         </div>
     </ng-template>
 
@@ -22,5 +26,20 @@
             <span>Building ladder..</span>
         </div>
     </ng-template>
-
 </div>
+
+<ng-template #gameResultModal>
+    <div class="modal-body bg-info pt-0 p-2">
+        <h4 class="text-center text-white">Game Results!</h4>
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item">Cras justo odio</li>
+            <li class="list-group-item">Dapibus ac facilisis in</li>
+            <li class="list-group-item">Morbi leo risus</li>
+            <li class="list-group-item">Porta ac consectetur ac</li>
+            <li class="list-group-item">Vestibulum at eros</li>
+          </ul>
+    </div>
+    <div class="modal-footer">
+        <button class="btn btn-info btn-sm">Close</button>
+    </div>
+</ng-template>

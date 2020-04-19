@@ -6,6 +6,7 @@ import {
     Input,
     OnInit
 } from "@angular/core";
+import { NgbModal, ModalDismissReasons } from "@ng-bootstrap/ng-bootstrap";
 import { ContentRungModelService } from "../../model/content/content-rung-model.service.ts";
 import { Leg, RungContainer } from "../../shared/rung-generator/rung-util";
 import { Rung, RungLegData } from "../../model/types/rung";
@@ -19,10 +20,13 @@ import { RungViewerAppService } from "./rung-viewer-app.service";
     ]
 })
 export class RungViewerAppComponent implements OnInit {
+    @ViewChild("gameResultModal", {static: false}) gameResultModal: NgbModal;
     @Input() rungId: number;
     @Input() hashKey: string;
+    @Input() accountId: number;
     private rungLegData: RungLegData;
-    constructor(private rungViewerAppService: RungViewerAppService) {
+    constructor(private rungViewerAppService: RungViewerAppService,
+                private modalService: NgbModal) {
     }
 
     ngOnInit() {
@@ -32,7 +36,7 @@ export class RungViewerAppComponent implements OnInit {
     private initialize(): void {
         this.rungViewerAppService.getData(this.getHashKey())
             .subscribe(() => {
-
+                // this.modalService.open(this.gameResultModal);
             });
     }
 
@@ -62,5 +66,13 @@ export class RungViewerAppComponent implements OnInit {
 
     getHashKey(): string {
         return this.hashKey;
+    }
+
+    getAccountId(): number {
+        return this.accountId;
+    }
+
+    hasAccountId(): boolean {
+        return !_.isUndefined(this.accountId);
     }
 }

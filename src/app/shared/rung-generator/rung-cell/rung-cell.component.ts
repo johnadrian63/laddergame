@@ -14,6 +14,7 @@ import { RungCell } from "../rung-util";
 export class RungCellComponent implements OnInit {
     @Input() cell: RungCell;
     @Input() showLabel: boolean = false;
+    @Input() showRung: boolean = true;
     constructor() {
 
     }
@@ -27,7 +28,7 @@ export class RungCellComponent implements OnInit {
     }
 
     isOn(): boolean {
-        return _.get(this.getCell(), "mode");
+        return _.get(this.getCell(), "mode") && this.isShowRung();
     }
 
     getRow(): number {
@@ -72,6 +73,10 @@ export class RungCellComponent implements OnInit {
 
     isShowLabel(): boolean {
         return this.showLabel;
+    }
+    
+    isShowRung(): boolean {
+        return this.showRung;
     }
 
     ngOnInit() {

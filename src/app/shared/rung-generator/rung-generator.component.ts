@@ -20,6 +20,7 @@ import { takeUntil } from "rxjs/operators";
 export class RungGeneratorComponent implements OnInit, OnChanges, OnDestroy {
     @Input() legs: Leg[] = [];
     @Input() rungs: RungContainer[];
+    @Input() showRung: boolean = true;
     
     private currentList: RungContainer[];
     constructor(private rungGeneratorService: RungGeneratorService) {
@@ -99,6 +100,10 @@ export class RungGeneratorComponent implements OnInit, OnChanges, OnDestroy {
 
     getTotalLegs(): number {
         return _.size(this.getLegs());
+    }
+
+    isShowRung(): boolean {
+        return this.showRung;
     }
 
     ngOnInit() {

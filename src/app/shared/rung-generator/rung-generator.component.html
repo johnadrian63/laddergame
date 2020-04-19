@@ -1,14 +1,16 @@
-<div class="d-flex flex-row h-100">
-    <!-- <ng-container *ngFor="let leg of getLegs()">
-        <span>{{leg?.name}}</span>
-    </ng-container> -->
-    <ng-container *ngFor="let columns of getRungs();let colIndex = index">
-        <div [ngClass]="{'d-none': columns.disabled}"
-            class="col-cell col-cell-{{colIndex}} w-100 h-100">
-            <div *ngFor="let row of columns.list; let rowIndex = index"
-                class="row-cell row-cell-{{rowIndex}}">
-                <app-rung-cell [cell]="row"></app-rung-cell>
+<div class="rung-generator p-5 pb-5 pt-3">
+    <div class="rung-generator-wrap h-100">
+        <!-- <ng-container *ngFor="let leg of getLegs()">
+            <span>{{leg?.name}}</span>
+        </ng-container> -->
+        <ng-container *ngFor="let columns of getRungs();let colIndex = index">
+            <div [ngClass]="{'d-none': columns.disabled}"
+                class="col-cell col-cell-{{colIndex}} h-100">
+                <div *ngFor="let row of columns.list; let rowIndex = index"
+                    class="row-cell row-cell-{{rowIndex}}">
+                    <app-rung-cell [showRung]="isShowRung()" [cell]="row"></app-rung-cell>
+                </div>
             </div>
-        </div>
-    </ng-container>
+        </ng-container>
+    </div>    
 </div>
