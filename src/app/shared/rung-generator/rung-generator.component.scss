@@ -1,22 +1,58 @@
 @import "../../../assets/styles/common/breakpoints";
 
-.rung-generator {
-    overflow: auto;
-}
-
 .rung-generator-wrap {
     display: flex;
+    flex-direction: column;
+    overflow: auto;
+
+    &::before , 
+    &::after {
+      content: "";
+      flex: 1;
+    }
+}
+
+
+.rung-head, 
+.rung-foot {
+    display: flex;
     flex-direction: row;
-    border: solid 1px red;
-    justify-content: flex-start;
-    @include media-breakpoint-down(sm) {
-        // justify-content: flex-start;
+    &::before , 
+    &::after {
+      content: "";
+      flex: 1;
+    }
+}
+
+.rung-list {
+    display: flex;
+    flex-direction: row;
+    &::before , 
+    &::after {
+      content: "";
+      flex: 1;
+      padding-left: 1.5em;
+      padding-right: 1.5em;
+    }
+}
+
+.leg-label, 
+.bet-label {
+    position: relative;
+    min-width: 5.58em;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    &:first {
+        border: solid 1px green;
     }
 }
 
 .col-cell {
     margin-left: -7px;
-    // min-width: 5.5em;
+    min-width: 6em;
+    
     @include media-breakpoint-down(sm) {
         // min-width: 6em;
     }

@@ -2,6 +2,7 @@
     <ng-template [ngIf]="isInitialized() && hasRungLegData()">
         <app-rung-generator 
             [showRung]="true"
+            [legs]="getLegs()"
             [rungs]="getRungNodes()"></app-rung-generator>
     </ng-template>
 

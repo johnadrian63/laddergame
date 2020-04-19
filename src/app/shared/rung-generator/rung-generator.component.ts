@@ -21,12 +21,16 @@ export class RungGeneratorComponent implements OnInit, OnChanges, OnDestroy {
     @Input() legs: Leg[] = [];
     @Input() rungs: RungContainer[];
     @Input() showRung: boolean = true;
-    
+    private totalLegs: number;
+    private totalRungs: number;
     private currentList: RungContainer[];
     constructor(private rungGeneratorService: RungGeneratorService) {
+
     }
 
     private initialize(): void {
+        this.totalLegs = _.size(this.getLegs());
+        this.totalRungs = _.size(this.getTotalRungs());
         console.log("BUILD RUNG CONTAINERS: ", this.getRungs());
         // console.log("this.hasRungs()", this.rungs);
         // console.log("this.hasRungs()", this.hasRungs());
@@ -91,7 +95,7 @@ export class RungGeneratorComponent implements OnInit, OnChanges, OnDestroy {
     }
 
     getTotalRungs(): number {
-        return _.size(this.getRungs());
+        return this.totalRungs;
     }
 
     getLegs(): Leg[] {
@@ -99,7 +103,12 @@ export class RungGeneratorComponent implements OnInit, OnChanges, OnDestroy {
     }
 
     getTotalLegs(): number {
-        return _.size(this.getLegs());
+        return this.totalLegs;
+    }
+
+    getLegData(index: number): Leg {
+        const legs = this.getLegs();
+        return !_.isUndefined(legs[index]) ? legs[index] : undefined;
     }
 
     isShowRung(): boolean {

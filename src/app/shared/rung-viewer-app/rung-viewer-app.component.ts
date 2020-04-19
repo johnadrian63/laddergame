@@ -36,7 +36,6 @@ export class RungViewerAppComponent implements OnInit {
     private initialize(): void {
         this.rungViewerAppService.getData(this.getHashKey())
             .subscribe(() => {
-                // this.modalService.open(this.gameResultModal);
             });
     }
 
@@ -62,6 +61,10 @@ export class RungViewerAppComponent implements OnInit {
 
     getRungNodes(): RungContainer[] {
         return _.get(this.getRungLegData(), "rung.rungNodes");
+    }
+    
+    getLegs(): Leg[] {
+        return _.get(this.getRungLegData(), "legs", []);
     }
 
     getHashKey(): string {
