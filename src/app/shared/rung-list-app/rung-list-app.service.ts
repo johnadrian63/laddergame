@@ -4,25 +4,29 @@ import { HttpErrorResponse } from "@angular/common/http";
 import { Observable, of, from, throwError } from "rxjs";
 import { map, finalize, catchError } from "rxjs/operators";
 import { INTERNAL_SERVER_ERROR } from "http-status-codes";
-import { ContentRungModelService } from "../../model/content/content-rung-model.service";
+import { ContentRungModelService, GetRungAccountParams } from "../../model/content/content-rung-model.service";
 import { IdentityRungModelService, DeleteRungParams } from "../../model/identity/identity-rung-model.service";
 import { Rung } from "../../model/types/rung";
 
 @Injectable()
 export class RungListAppService {
     private currentList: Rung[];
+    private currentCount: number = 0;
     private initialized: boolean = false;
     private error: string;
     static readonly ERROR_EMPTY = "ERROR_EMPTY";
     static readonly ERROR_UNAVAILABLE = "ERROR_UNAVAILABLE";
     private loadingDelete: boolean = false;
+    private loadingGet: boolean = true;
     constructor(private contentRungModelService: ContentRungModelService,
                 private identityRungModelService: IdentityRungModelService) {
     }
 
-    getList(accountId: number): Observable<Rung[]> {
+    getList(accountId: number, param: GetRungAccountParams): Observable<Rung[]> {
         this.error = undefined;
-        return this.contentRungModelService.getRungAccountList(accountId)
+        this.loadingGet = true;
+
+        return this.contentRungModelService.getRungAccountList(accountId, param)
             .pipe(
                 catchError((error: HttpErrorResponse) => {
                     this.currentList = undefined;
@@ -34,9 +38,18 @@ export class RungListAppService {
                     return currentList;
                 }),
                 finalize(() => {
+                    this.loadingGet = false;
                     this.initialized = true;
                 })
             );
+    }
+
+    getListCount(accountId: number): Observable<number> {
+        return this.contentRungModelService.getRungAccountListCount(accountId)
+            .pipe(map((count) => {
+                this.currentCount = count;
+                return count;
+            }));
     }
 
     isInitialized(): boolean {
@@ -45,6 +58,10 @@ export class RungListAppService {
 
     getCurrentList(): Rung[] {
         return this.currentList;
+    }
+
+    getCurrentCount(): number {
+        return this.currentCount;
     }
     
     isErrorEmpty(): boolean {
@@ -66,6 +83,10 @@ export class RungListAppService {
 
     isLoadingDelete(): boolean {
         return this.loadingDelete;
+    }
+
+    isLoadingGet(): boolean {
+        return this.loadingGet;
     }
 
     setLoadingDelete(loading: boolean): void {

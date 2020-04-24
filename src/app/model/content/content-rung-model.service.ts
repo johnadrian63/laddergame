@@ -1,3 +1,4 @@
+import * as _ from "lodash";
 import { Injectable } from "@angular/core";
 import { Observable, of, forkJoin } from "rxjs";
 import { flatMap, map } from "rxjs/operators";
@@ -12,6 +13,7 @@ import { StorageCache } from "../../core/cache/storage-cache";
 export class ContentRungModelService {
     private rungCache = new StorageCache<Rung>("ContentRungModelService");
     private rungAccountCache = new StorageCache<Rung[]>("ContentRungModelService");
+    private rungAccountListCountCache = new StorageCache<number>("ContentRungModelService");
     private rungLegRungMatchCache = new StorageCache<LegRungMatch[]>("ContentRungModelService");
     private rungByHashKeyCache = new StorageCache<Rung>("ContentRungModelService");
     constructor(private connectionFactoryService: ConnectionFactoryService) {
@@ -72,24 +74,47 @@ export class ContentRungModelService {
     }
 
     getRungAccountList(accountId: number, 
+            params?: GetRungAccountParams,
             refresh: boolean = false, 
             expiration: number = ConnectionFactoryService.CACHE_LIFETIME.content): Observable<Rung[]> {
-        let cacheKey = {
+        let cacheKey = _.assign({}, {
             account: accountId
-        };
+        }, params);
+
 
         return this.rungAccountCache.getCache(cacheKey, () => {
-            return this.getRawRungAccountList(accountId);
+            return this.getRawRungAccountList(accountId, params);
         }, expiration, refresh);
     }
 
-    getRawRungAccountList(accountId: number): Observable<Rung[]> {
+    getRawRungAccountList(accountId: number, params?: GetRungAccountParams): Observable<Rung[]> {
         return this.connectionFactoryService
             .service("content")
             .setPath(`rung/account/${accountId}`)
-            .get({});
+            .get(params);
     }
 
+    getRungAccountListCount(accountId: number, 
+        params?: GetRungAccountParams,
+        refresh: boolean = false, 
+        expiration: number = ConnectionFactoryService.CACHE_LIFETIME.content): Observable<number> {
+        let cacheKey = _.assign({}, {
+            account: accountId
+        }, params);
+
+
+        return this.rungAccountListCountCache.getCache(cacheKey, () => {
+            return this.getRawRungAccountListCount(accountId, params);
+        }, expiration, refresh);
+    }
+
+    getRawRungAccountListCount(accountId: number, params?: GetRungAccountParams): Observable<number> {
+        return this.connectionFactoryService
+            .service("content")
+            .setPath(`rung/account/${accountId}/count`)
+            .get(params);
+    }
+    
     getRungLegsDataById(rungId): Observable<RungLegData> {
         const rungObservable = this.getById(rungId);
         const legRungMatchObservable = this.getLegRungMatch(rungId);
@@ -102,6 +127,7 @@ export class ContentRungModelService {
                 return rungLegData;
             }));
     }
+    
 
     getRungLegsDataByHashKey(hashKey: string): Observable<RungLegData> {
         const rungLegData = new RungLegData();
@@ -121,6 +147,7 @@ export class ContentRungModelService {
     deleteCache(): void {
         this.rungCache.destroy();
         this.rungAccountCache.destroy();
+        this.rungAccountListCountCache.destroy();
         this.rungLegRungMatchCache.destroy();
         this.rungByHashKeyCache.destroy();
     }
@@ -135,6 +162,13 @@ export class PostRungParams {
 export class PostRungLegParams {
     rungId: number;
     legs: LegRungMatch[];
+}
+
+
+export class GetRungAccountParams {
+    page?: number;
+    pageSize?: number;
+    search?: number;
 }
 
 

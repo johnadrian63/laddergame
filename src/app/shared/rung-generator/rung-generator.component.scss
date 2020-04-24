@@ -24,8 +24,11 @@
     }
 }
 
+.rung-foot {
+    padding-bottom: 1.5em;
+}
+
 .rung-list {
-    display: flex;
     flex-direction: row;
     &::before , 
     &::after {

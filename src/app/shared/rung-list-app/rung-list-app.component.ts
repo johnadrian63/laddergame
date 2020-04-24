@@ -1,3 +1,4 @@
+import * as _ from "lodash";
 import { 
   Component, 
   ElementRef, 
@@ -7,8 +8,10 @@ import {
   Output,
   EventEmitter,
 } from "@angular/core";
+import { ActivatedRoute, Router } from "@angular/router";
 import { RungListAppService } from "./rung-list-app.service";
 import { Rung } from "../../model/types/rung";
+import { parseNumberFromObject } from "../../core/utilities/parser/parser";
 import { NgbModal, ModalDismissReasons } from "@ng-bootstrap/ng-bootstrap";
 @Component({
     selector: "app-rung-list-app",
@@ -21,13 +24,19 @@ export class RungListAppComponent {
     @ViewChild("deleteConfirmModal", {static: false}) deleteConfirmModal: NgbModal;
     @Input() accountId: number;
     @Output() onNavigatePlay: EventEmitter<Rung> = new EventEmitter<Rung>();
+    currentPage: number = 1;
+    private pageSize: number = 15;
     private currentRung: Rung;
-    constructor(private rungListAppService: RungListAppService,
+    constructor(private route: ActivatedRoute,
+                private router: Router,
+                private rungListAppService: RungListAppService,
                 private modalService: NgbModal) {
+        this.currentPage = parseNumberFromObject(this.route.snapshot.queryParams, "page", this.currentPage);
     }
 
     ngOnInit() {
         this.initialize();
+        this.initializeSubscribers();
     }
 
     navigatePlay(rung: Rung): void {
@@ -39,9 +48,45 @@ export class RungListAppComponent {
     }
 
     private initialize(): void {
-        this.rungListAppService.getList(this.getAccountId())
+        let params = {
+            page: this.currentPage,
+            pageSize: this.pageSize
+        };
+        this.rungListAppService.getList(this.getAccountId(), params)
           .subscribe(() => {
           });
+    }
+
+    private initializeSubscribers(): void {
+        this.route
+            .queryParams
+            .subscribe((params) => {
+                this.currentPage = parseNumberFromObject(params, "page", 0);
+                this.initialize();
+            });
+
+        this.rungListAppService
+            .getListCount(this.getAccountId())
+            .subscribe((count) => {
+                console.log("count: ", count);
+            });
+    }
+
+    pageChange(page: number): void {
+        this.currentPage = page;
+        this.router.navigate(["/play/list"], {
+            queryParams: {
+                page: this.currentPage
+            }
+        });
+    }
+
+    getPageSize(): number {
+        return this.pageSize;
+    }
+
+    getCurrentPage(): number {
+        return this.currentPage;
     }
 
     isInitialized(): boolean {
@@ -58,6 +103,10 @@ export class RungListAppComponent {
 
     getCurrentList(): Rung[] {
         return this.rungListAppService.getCurrentList();
+    }
+
+    getCurrentCount(): number {
+        return this.rungListAppService.getCurrentCount();
     }
 
     openDelete(rung: Rung): void {
@@ -83,5 +132,9 @@ export class RungListAppComponent {
 
     isLoadingDelete(): boolean {
         return this.rungListAppService.isLoadingDelete();
+    }
+
+    isLoadingGet(): boolean {
+        return this.rungListAppService.isLoadingGet();
     }
 }

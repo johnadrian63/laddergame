@@ -22,8 +22,8 @@
             <div class="bet-label font-weight-bold"
                 [class.leg-label-first]="colIndex == 0"
                 [class.leg-label-last]="colIndex == getTotalLegs() - 1">
-                {{getLegData(colIndex)?.bet}}
-                <!-- <app-ideogram-display [ideogramId]="getLegData(colIndex)?.ideogramId"></app-ideogram-display> -->
+                <app-ideogram-display [ideogramId]="getLegData(colIndex)?.ideogramId"></app-ideogram-display>
+                <span class="d-block">{{getLegData(colIndex)?.bet}}</span>
             </div>
         </ng-container>    
     </div>
