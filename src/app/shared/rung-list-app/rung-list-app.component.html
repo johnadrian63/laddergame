@@ -46,14 +46,16 @@
                 </div>
             </ng-container>    
         </div>
-        <div class="d-flex justify-content-center">
-            <ngb-pagination 
-                (pageChange)="pageChange($event)" 
-                [collectionSize]="getCurrentCount()" 
-                [(page)]="currentPage" 
-                [pageSize]="getPageSize()"
-                [size]="'sm'"></ngb-pagination>
-        </div>
+        <ng-template [ngIf]="isPaginationVisible()">
+            <div class="d-flex justify-content-center">
+                <ngb-pagination 
+                    (pageChange)="pageChange($event)" 
+                    [collectionSize]="getCurrentCount()" 
+                    [(page)]="currentPage" 
+                    [pageSize]="getPageSize()"
+                    [size]="'sm'"></ngb-pagination>
+            </div>    
+        </ng-template>
     </ng-template>
     
     <ng-template [ngIf]="isInitialized() && isErrorEmpty()">

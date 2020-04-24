@@ -72,6 +72,10 @@ export class RungListAppComponent {
             });
     }
 
+    isPaginationVisible(): boolean {
+        return this.getCurrentCount() > this.getPageSize();
+    }
+
     pageChange(page: number): void {
         this.currentPage = page;
         this.router.navigate(["/play/list"], {

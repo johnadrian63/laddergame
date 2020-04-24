@@ -4,6 +4,7 @@ import { RouterModule } from "@angular/router";
 import { CommonModule } from "@angular/common";
 import { NgbModule } from "@ng-bootstrap/ng-bootstrap";
 import { RungListAppComponent } from "./rung-list-app.component";
+import { RungListViewComponent } from "./rung-list-view/rung-list-view.component";
 import { RungListAppService } from "./rung-list-app.service";
 
 @NgModule({
@@ -14,16 +15,19 @@ import { RungListAppService } from "./rung-list-app.service";
         CommonModule,
     ],
     declarations: [
-        RungListAppComponent
+        RungListAppComponent,
+        RungListViewComponent,
     ],
     providers: [
         RungListAppService
     ],
     exports: [
-        RungListAppComponent
+        RungListAppComponent,
+        RungListViewComponent,
     ],
     bootstrap: [
-        RungListAppComponent
+        RungListAppComponent,
+        RungListViewComponent,
     ]
 })
 export class RungListAppModule {}
