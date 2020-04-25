@@ -7,18 +7,19 @@
     </div>
     <ng-template [ngIf]="isInitialized() && getCurrentList()">
         <div class="search-form">
-            <div class="input-group mb-3 rounded-0">
-                <input type="text" class="form-control rounded-0">
+            <div class="input-group input-group-sm mb-3 rounded-0">
+                <input type="text" [(ngModel)]="search" class="form-control rounded-0">
                 <div class="input-group-append" ngbDropdown placement="bottom-right">
-                  <button type="button" class="btn btn-outline-secondary">Search</button>
+                  <button (click)="doSearch()" type="button" class="btn btn-outline-secondary">Search</button>
                   <button type="button" 
                       class="btn btn-outline-secondary dropdown-toggle dropdown-toggle-split rounded-0" ngbDropdownToggle></button>
-                  <div class="dropdown-menu rounded-0" ngbDropdownMenu>
-                    <h6 class="dropdown-header">Items per page</h6>
+                  <button (click)="doReset()" type="button" class="btn btn-outline-secondary"><i class="fas fa-times"></i></button>
+                  <div class="dropdown-menu rounded-0 py-0" ngbDropdownMenu>
+                    <h6 class="dropdown-header pt-2 pb-0">Items per page</h6>
                     <div role="separator" class="dropdown-divider"></div>
-                    <span class="dropdown-item cursor-pointer">20</span>
-                    <span class="dropdown-item cursor-pointer">50</span>
-                    <span class="dropdown-item cursor-pointer">100</span>
+                    <ng-container *ngFor="let pageSizeCount of getPageSizes()">
+                        <span [class.active]="pageSizeCount == getPageSize()" (click)="selectPageSize(pageSizeCount)" class="dropdown-item cursor-pointer">{{ pageSizeCount }}</span>
+                    </ng-container>
                   </div>
                 </div>
             </div>
@@ -28,7 +29,7 @@
                 <div class="row-item border-bottom-0 border-left-0 border-right-0 py-2 d-flex justify-content-between align-items-center" 
                     [class.border-top-0]="i == 0">
                     <div>
-                        <span class="row-num mr-2">{{ i + 1}}</span>
+                        <span class="row-num mr-2">{{ getItemNumber(i + 1) }}</span>
                         <span class="item-description font-weight-bold">{{item?.description}}</span>
                     </div>
                     <div class="ml-auto mx-3">
@@ -60,8 +61,8 @@
     
     <ng-template [ngIf]="isInitialized() && isErrorEmpty()">
         <div class="d-flex flex-column justify-content-center align-items-center w-100 py-2 h-100">
-            <span class="d-block">You haven't played the game yet.</span>
-            <span>Click <a routerLink="/setup">here</a> or click the "New Game" link on the header to play.</span>
+            <span class="d-block">No records found.</span>
+            <a routerLink="/play/list">Go back</a>
         </div>
     </ng-template> 
     <ng-template [ngIf]="isInitialized() && isErrorUnvailable()">

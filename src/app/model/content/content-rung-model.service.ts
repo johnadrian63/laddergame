@@ -78,7 +78,8 @@ export class ContentRungModelService {
             refresh: boolean = false, 
             expiration: number = ConnectionFactoryService.CACHE_LIFETIME.content): Observable<Rung[]> {
         let cacheKey = _.assign({}, {
-            account: accountId
+            account: accountId,
+            key: "rungAccountListCache"
         }, params);
 
 
@@ -95,11 +96,12 @@ export class ContentRungModelService {
     }
 
     getRungAccountListCount(accountId: number, 
-        params?: GetRungAccountParams,
+        params?: GetRungAccountCountParams,
         refresh: boolean = false, 
         expiration: number = ConnectionFactoryService.CACHE_LIFETIME.content): Observable<number> {
         let cacheKey = _.assign({}, {
-            account: accountId
+            account: accountId,
+            key: "rungAccountListCountCache"
         }, params);
 
 
@@ -108,7 +110,7 @@ export class ContentRungModelService {
         }, expiration, refresh);
     }
 
-    getRawRungAccountListCount(accountId: number, params?: GetRungAccountParams): Observable<number> {
+    getRawRungAccountListCount(accountId: number, params?: GetRungAccountCountParams): Observable<number> {
         return this.connectionFactoryService
             .service("content")
             .setPath(`rung/account/${accountId}/count`)
@@ -164,11 +166,15 @@ export class PostRungLegParams {
     legs: LegRungMatch[];
 }
 
-
 export class GetRungAccountParams {
     page?: number;
     pageSize?: number;
-    search?: number;
+    search?: string;
 }
+
+export class GetRungAccountCountParams {
+    search?: string;
+}
+
 
 
