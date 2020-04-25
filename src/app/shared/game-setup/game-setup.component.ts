@@ -16,6 +16,7 @@ import { GameSetupStateService } from "./game-setup-state.service";
 import { RungGeneratorService } from "../rung-generator/rung-generator.service";
 import { Leg } from "../rung-generator/rung-util";
 import { Rung, LegRungMatch } from "../../model/types/rung";
+import { ContentRungModelService } from "../../model/content/content-rung-model.service";
 import { NgbPopover, ModalDismissReasons } from "@ng-bootstrap/ng-bootstrap";
 
 @Component({
@@ -29,20 +30,30 @@ export class GameSetupComponent implements OnInit, OnDestroy {
     @ViewChild("proceedConfirmPopover", {static: false}) proceedConfirmPopover: NgbPopover;
     @ViewChild("saveConfirmPopover", {static: false}) saveConfirmPopover: NgbPopover;
     @Input() accountId: number;
+    @Input() hashKey: string;
     @Output() onSaved: EventEmitter<Rung> = new EventEmitter<Rung>();
-    constructor(private gameSetupStateService: GameSetupStateService,
+    constructor(private contentRungModelService: ContentRungModelService,
+                private gameSetupStateService: GameSetupStateService,
                 private gameSetupService: GameSetupService,
                 private rungGeneratorService: RungGeneratorService) {
     }
 
     ngOnInit() {
         this.gameSetupService.setDebugMode(false);
+        this.initializeByHashKey();
     }
 
     ngOnDestroy() {
         this.gameSetupStateService.gotoFirstStep();
         this.gameSetupService.setDescription(undefined);        
         this.gameSetupService.setError(undefined);        
+    }
+
+    private initializeByHashKey(): void {
+        if (!this.hasHashKey()) {
+            return;
+        }
+        this.gameSetupService.initializeByHashKey(this.getHashKey());
     }
 
     getTotalLegs(): number {
@@ -117,6 +128,14 @@ export class GameSetupComponent implements OnInit, OnDestroy {
 
     getAccountId(): number {
         return this.accountId;
+    }
+
+    getHashKey(): string {
+        return this.hashKey;
+    }
+
+    hasHashKey(): boolean {
+        return !_.isUndefined(this.hashKey);
     }
 
     closeSavePopover(): void {

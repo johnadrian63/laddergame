@@ -11,6 +11,7 @@ import { Leg } from "../../rung-generator/rung-util";
 export class GameSetupPreviewDetailsComponent {
     description: string = "";
     constructor(private gameSetupService: GameSetupService) {
+
     }
 
     onKeyUp(): void {
@@ -24,4 +25,10 @@ export class GameSetupPreviewDetailsComponent {
     hasError(): boolean {
         return this.gameSetupService.hasError();
     }
+
+    getDescription(): string {
+        return this.gameSetupService.getDescription();
+    }
+
+
 }

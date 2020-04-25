@@ -1,11 +1,11 @@
 <div ngbDropdown class="d-inline-block">
   <button class="btn btn-light border rounded-0"
           ngbDropdownToggle>
-      <ng-template [ngIf]="!currentIdeogram">
+      <ng-template [ngIf]="!getCurrentIdeogram()">
           <span>Select Emoji</span>
       </ng-template>
-      <ng-template [ngIf]="currentIdeogram">
-        <span>{{currentIdeogram?.character}}</span>
+      <ng-template [ngIf]="getCurrentIdeogram()">
+        <span>{{getCurrentIdeogram()?.character}}</span>
       </ng-template>
   </button>
   <div class="p-0" ngbDropdownMenu>
@@ -14,7 +14,7 @@
         class="px-1 text-center" 
         ngbDropdownItem>No Emoji</button>
       <ng-container *ngFor="let ideogram of getList()">
-          <ng-template [ngIf]="currentIdeogram != ideogram">
+          <ng-template [ngIf]="ideogramId != ideogram.ideogramId">
               <button
                   (click)="select(ideogram)"
                   class="px-1 text-center" 

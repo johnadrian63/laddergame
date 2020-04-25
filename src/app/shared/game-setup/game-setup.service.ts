@@ -16,12 +16,24 @@ export class GameSetupService {
     private debug: boolean = false;
     private legs: Leg[] = [];
     private rungs: RungContainer[] = [];
-    private description: string = "";
     private error: HttpErrorResponse;
+    private description: string = "";
     constructor(private rungGeneratorService: RungGeneratorService,
                 private contentRungModelService: ContentRungModelService,
                 private identityRungModelService: IdentityRungModelService,
                 private gameSetupStateService: GameSetupStateService) {
+    }
+
+
+    initializeByHashKey(hashKey: string): void {
+        this.contentRungModelService.getRungLegsDataByHashKey(hashKey)
+            .subscribe((rungLegData) => {
+                const rung = _.get(rungLegData, "rung");
+                const legs = _.get(rungLegData, "legs");
+                this.setLegs(legs);
+                this.setRungs(_.get(rung, "rungNodes"));
+                this.setDescription(_.get(rung, "description"));
+            });
     }
 
     reset(): void{
@@ -62,6 +74,10 @@ export class GameSetupService {
         return this.legs;
     }
 
+    setLegs(legs: Leg[]): void {
+        this.legs = legs;
+    }
+
     hasLegs(): boolean {
         return this.getTotalLegs() > 0;
     }
@@ -92,6 +108,10 @@ export class GameSetupService {
 
     getGeneratedRungs(): RungContainer[] {
         return this.rungs;
+    }
+
+    setRungs(rungs: RungContainer[]): void {
+        this.rungs = rungs;
     }
 
     hasRungs(): boolean {

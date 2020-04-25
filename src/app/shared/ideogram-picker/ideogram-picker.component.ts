@@ -18,7 +18,7 @@ import { IdeogramPickerService } from "./ideogram-picker.service";
 export class IdeogramPickerComponent {
     @Input() ideogramId: number;
     @Output() ideogramIdChange = new EventEmitter<number>();
-    private currentIdeogram: Ideogram;
+    currentIdeogram: Ideogram;
     constructor(private ideogramPickerService: IdeogramPickerService) {
 
     }
@@ -32,6 +32,13 @@ export class IdeogramPickerComponent {
         this.ideogramIdChange.emit(ideogram.ideogramId);
         console.log("IDEOGRAM", ideogram);
     } 
+
+    getCurrentIdeogram(): Ideogram {
+        return _.find(this.getList(), (ideogramItem: Ideogram) => {
+            return ideogramItem.ideogramId == this.ideogramId;
+        });
+    }
+
 }
 
 

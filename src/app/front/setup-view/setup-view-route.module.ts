@@ -2,10 +2,19 @@ import { NgModule } from "@angular/core";
 import { RouterModule, Routes } from "@angular/router";
 import { SetupViewComponent } from "./setup-view.component";
 const routes: Routes = [
-  {
-    path: "",
-    component: SetupViewComponent
-  }
+    { 
+        path: "", 
+        redirectTo: "new", 
+        pathMatch: "full"
+    },
+    {
+        path: "new",
+        component: SetupViewComponent
+    },
+    {
+      path: "edit/:hashKey",
+      component: SetupViewComponent
+    }
 ];
 @NgModule({
   imports: [
