@@ -22,11 +22,7 @@
       content: "";
       flex: 1;
     }
-}
-
-.rung-foot {
-    padding-bottom: 1.5em;
-}
+} 
 
 .rung-list {
     flex-direction: row;
@@ -43,6 +39,7 @@
 .bet-label {
     position: relative;
     min-width: 5.58em;
+    width: 5.58em;
     text-align: center;
     white-space: nowrap;
     overflow: hidden;
@@ -50,6 +47,14 @@
     &:first {
         border: solid 1px green;
     }
+}
+
+.bet-label-text {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 5.58em;
+    width: 5.58em;
 }
 
 .col-cell {

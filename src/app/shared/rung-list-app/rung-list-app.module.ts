@@ -4,8 +4,10 @@ import { RouterModule } from "@angular/router";
 import { CommonModule } from "@angular/common";
 import { NgbModule } from "@ng-bootstrap/ng-bootstrap";
 import { RungListAppComponent } from "./rung-list-app.component";
-import { RungListViewComponent } from "./rung-list-view/rung-list-view.component";
+import { RungDetailAppComponent } from "./rung-detail-app/rung-detail-app.component";
 import { RungListAppService } from "./rung-list-app.service";
+import { GameStatusBadgeModule } from "../../shared/game-status-badge/game-status-badge.module";
+import { IdeogramPickerModule } from "../../shared/ideogram-picker/ideogram-picker.module";
 
 @NgModule({
     imports: [
@@ -13,21 +15,23 @@ import { RungListAppService } from "./rung-list-app.service";
         FormsModule,
         RouterModule,
         CommonModule,
+        GameStatusBadgeModule,
+        IdeogramPickerModule,
     ],
     declarations: [
         RungListAppComponent,
-        RungListViewComponent,
+        RungDetailAppComponent,
     ],
     providers: [
         RungListAppService
     ],
     exports: [
         RungListAppComponent,
-        RungListViewComponent,
+        RungDetailAppComponent,
     ],
     bootstrap: [
         RungListAppComponent,
-        RungListViewComponent,
+        RungDetailAppComponent,
     ]
 })
 export class RungListAppModule {}

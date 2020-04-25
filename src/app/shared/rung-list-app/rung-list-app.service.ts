@@ -17,19 +17,19 @@ import { Rung } from "../../model/types/rung";
 
 @Injectable()
 export class RungListAppService {
-    private currentList: Rung[] = [];
-    private currentCount: number = 0;
-    private initialized: boolean = false;
-    private error: string;
     static readonly ERROR_EMPTY = "ERROR_EMPTY";
     static readonly ERROR_UNAVAILABLE = "ERROR_UNAVAILABLE";
     static readonly DEFAULT_PAGE: number = 1;
     static readonly DEFAULT_PAGE_SIZE: number = 20;
     static readonly PAGE_SIZES: number[] = [20, 50, 100];
+
+    private currentList: Rung[] = [];
+    private currentCount: number = 0;
+    private initialized: boolean = false;
+    private error: string;
     private loadingDelete: boolean = false;
     private loadingGet: boolean = true;
-    private currentParams: GetRungAccountParams = {
-    };
+    private currentParams: GetRungAccountParams = {};
 
     constructor(private contentRungModelService: ContentRungModelService,
                 private identityRungModelService: IdentityRungModelService) {

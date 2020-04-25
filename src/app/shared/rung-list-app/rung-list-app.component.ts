@@ -26,6 +26,7 @@ export class RungListAppComponent implements OnInit, OnDestroy {
     @ViewChild("deleteConfirmModal", {static: false}) deleteConfirmModal: NgbModal;
     @Input() accountId: number;
     @Output() onNavigatePlay: EventEmitter<Rung> = new EventEmitter<Rung>();
+    @Output() onNavigateDetail: EventEmitter<Rung> = new EventEmitter<Rung>();
     currentPage: number = RungListAppService.DEFAULT_PAGE;
     search: string = "";
     private pageSize: number = RungListAppService.DEFAULT_PAGE_SIZE;
@@ -49,6 +50,10 @@ export class RungListAppComponent implements OnInit, OnDestroy {
 
     navigatePlay(rung: Rung): void {
         this.onNavigatePlay.emit(rung);
+    }
+
+    navigateDetail(rung: Rung): void {
+        this.onNavigateDetail.emit(rung);
     }
 
     getAccountId(): number {
@@ -117,6 +122,7 @@ export class RungListAppComponent implements OnInit, OnDestroy {
         this.router.navigate(["/play/list"], {
             queryParams: this.rungListAppService.updateParams(this.getCurrentParams())
         });
+        this.initializeCount();
     }
 
     private resetParams(): void {

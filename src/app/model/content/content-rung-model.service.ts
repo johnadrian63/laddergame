@@ -129,7 +129,6 @@ export class ContentRungModelService {
                 return rungLegData;
             }));
     }
-    
 
     getRungLegsDataByHashKey(hashKey: string): Observable<RungLegData> {
         const rungLegData = new RungLegData();

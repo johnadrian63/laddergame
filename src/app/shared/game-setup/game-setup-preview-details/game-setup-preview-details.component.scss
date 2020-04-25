@@ -1,4 +1,11 @@
+@import "../../../../assets//styles/common/mixin.scss";
+
 .pick-color[readonly] {
   background: #fff;
   cursor: pointer;
+}
+
+
+.card {
+  @include elem-box-shadow();
 }

@@ -1,26 +1,27 @@
 import { Component, ElementRef, ViewChild } from "@angular/core";
-import { Router } from "@angular/router";
+import { ActivatedRoute, Router } from "@angular/router";
 import { Rung } from "../../../model/types/rung";
 import { IdentityService } from "../../../model/site/identity.service";
 @Component({
-  selector: "app-play-view-list",
-  templateUrl: "./play-view-list.component.html",
+  selector: "app-play-detail-view",
+  templateUrl: "./play-detail-view.component.html",
   styleUrls: [
-    "./play-view-list.component.scss"
+    "./play-detail-view.component.scss"
   ]
 })
-export class PlayViewListComponent {
-
+export class PlayDetailViewComponent {
+    private hashKey: string;
     constructor(private identityService: IdentityService,
+                private route: ActivatedRoute,
                 private router: Router) {
+      this.hashKey = this.route.snapshot.paramMap.get("hashKey");
     }
 
     getAccountId(): number {
         return this.identityService.getAccountId();
     }
 
-    onNavigatePlay(rung: Rung): void {
-        console.log("RUNG", rung);
-        this.router.navigate([`/play/view/${rung.hashKey}`]);
+    getHashKey(): string {
+        return this.hashKey;
     }
 }

@@ -17,13 +17,15 @@
             </div>
         </ng-container>    
     </div>
-    <div class="rung-foot d-flex">
+    <div class="rung-foot d-flex my-2">
         <ng-container *ngFor="let columns of getRungs();let colIndex = index">
             <div class="bet-label font-weight-bold"
                 [class.leg-label-first]="colIndex == 0"
                 [class.leg-label-last]="colIndex == getTotalLegs() - 1">
-                <app-ideogram-display [ideogramId]="getLegData(colIndex)?.ideogramId"></app-ideogram-display>
-                <span class="d-block">{{getLegData(colIndex)?.bet}}</span>
+                <div class="d-block">
+                    <app-ideogram-display [ideogramId]="getLegData(colIndex)?.ideogramId"></app-ideogram-display>
+                </div>
+                <span class="bet-label-text">{{getLegData(colIndex)?.bet}}</span>
             </div>
         </ng-container>    
     </div>

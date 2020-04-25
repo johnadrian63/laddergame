@@ -3,8 +3,10 @@ import {
     Component, 
     Input, 
     OnInit, 
+    OnChanges,
+    SimpleChanges,
     Output, 
-    EventEmitter 
+    EventEmitter
 } from "@angular/core";
 import { Ideogram } from "../../../model/types/ideogram";
 import { IdeogramPickerService } from "../ideogram-picker.service";
@@ -16,7 +18,7 @@ import { IdeogramPickerService } from "../ideogram-picker.service";
         "./ideogram-display.component.scss"
     ]
 })
-export class IdeogramDisplayComponent implements OnInit {
+export class IdeogramDisplayComponent implements OnInit, OnChanges {
     @Input() ideogramId: number;
     private ideogram: Ideogram;
     constructor(private ideogramPickerService: IdeogramPickerService) {
@@ -24,25 +26,20 @@ export class IdeogramDisplayComponent implements OnInit {
     }
 
     ngOnInit() {
-        this.initialize();
     }
 
-    private initialize(): void {
-        this.ideogram = _.find(this.getList(), (ideogramItem: Ideogram) => {
-            return ideogramItem.ideogramId == this.ideogramId;
-        });
+    ngOnChanges(changes: SimpleChanges) {
     }
 
     getIdeogram(): Ideogram {
-        return this.ideogram;
+        return _.find(this.getList(), (ideogramItem: Ideogram) => {
+            return ideogramItem.ideogramId == this.ideogramId;
+        });;
     }
-
-
 
     getList(): Ideogram[] {
         return this.ideogramPickerService.getCurrentList();
     }
-
 }
 
 

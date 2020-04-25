@@ -3,7 +3,8 @@ import { CommonModule } from "@angular/common";
 import { NgbModule } from "@ng-bootstrap/ng-bootstrap";
 import { PlayViewRouteModule } from "./play-view-route.module";
 import { PlayViewComponent } from "./play-view.component";
-import { PlayViewListComponent } from "./play-view-list/play-view-list.component";
+import { PlayListViewComponent } from "./play-list-view/play-list-view.component";
+import { PlayDetailViewComponent } from "./play-detail-view/play-detail-view.component";
 import { RungViewerAppModule } from "../../shared/rung-viewer-app/rung-viewer-app.module";
 import { RungListAppModule } from "../../shared/rung-list-app/rung-list-app.module";
 
@@ -17,7 +18,13 @@ import { RungListAppModule } from "../../shared/rung-list-app/rung-list-app.modu
     ],
     declarations: [
         PlayViewComponent,
-        PlayViewListComponent,
+        PlayListViewComponent,
+        PlayDetailViewComponent,
+    ],
+    exports: [
+        PlayViewComponent,
+        PlayListViewComponent,
+        PlayDetailViewComponent,
     ]
 })
 export class PlayViewModule {}

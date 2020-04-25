@@ -1,7 +1,8 @@
 import { NgModule } from "@angular/core";
 import { RouterModule, Routes } from "@angular/router";
 import { PlayViewComponent } from "./play-view.component";
-import { PlayViewListComponent } from "./play-view-list/play-view-list.component";
+import { PlayListViewComponent } from "./play-list-view/play-list-view.component";
+import { PlayDetailViewComponent } from "./play-detail-view/play-detail-view.component";
 import { AuthGuardService } from "../../model/site/auth-guard.service";
 const routes: Routes = [
     {
@@ -11,7 +12,14 @@ const routes: Routes = [
     },
     {
         path: "list",
-        component: PlayViewListComponent,
+        component: PlayListViewComponent,
+        canActivate: [
+            AuthGuardService
+        ]
+    },
+    {
+        path: "detail/:hashKey",
+        component: PlayDetailViewComponent,
         canActivate: [
             AuthGuardService
         ]
