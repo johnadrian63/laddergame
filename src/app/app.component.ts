@@ -1,4 +1,5 @@
-import { Component } from "@angular/core";
+import { Component, OnInit, AfterViewInit } from "@angular/core";
+import { Location } from "@angular/common";
 import {
     ActivatedRoute,
     Router,
@@ -7,6 +8,7 @@ import {
     RouterEvent
 } from "@angular/router";
 import { AppService } from "./app.service";
+import { PLAY_VIEW_ROUTE, isRoute } from "./route";
 @Component({
     selector: "app-root",
     templateUrl: "./app.component.html",
@@ -14,9 +16,11 @@ import { AppService } from "./app.service";
         "./app.component.scss"
     ]
 })
-export class AppComponent {
+export class AppComponent implements OnInit, AfterViewInit {
     private loading: boolean = false;
-    constructor(private route: ActivatedRoute,
+    private  currentRoute: string;
+    constructor(private location: Location,
+        private route: ActivatedRoute,
         private router: Router,
         private appService: AppService) {
         this.router
@@ -28,10 +32,18 @@ export class AppComponent {
                 }
 
                 if (event instanceof NavigationEnd) {
+                    this.currentRoute = event.url;
                     this.appService.setLoading(false);
                     console.log("END NAVIGATION");
                 }
             });
+    }
+
+    ngOnInit() {
+    }
+
+    ngAfterViewInit() { 
+        console.log("ASDASDSDADS ASD ASD 1", this.router.url);
     }
 
     open(): void {
@@ -51,6 +63,14 @@ export class AppComponent {
 
     onDeactivate(): void {
         console.log("ON DEACTIVATE");
+    }
+
+    back(): void {
+        this.location.back();
+    }
+
+    isPlayViewRoute(): boolean {
+        return isRoute(this.router.url, PLAY_VIEW_ROUTE);
     }
 
 }

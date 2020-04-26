@@ -14,7 +14,6 @@ body {
 
 body {
     min-height:100vh;
-    padding-top: 2.5em;
 }
 
 .cursor-pointer {
@@ -25,15 +24,8 @@ body {
   border-radius: 0;
 }
 
-.lg-spinner {
-  width: 3rem; height: 3rem;
-  font-size: 2.5em;
-}
-
-.md-spinner {
-  width: 2rem;
-  height: 2rem;
-  font-size: 2em;
+main {
+  padding-top: 2.5em;
 }
 
 @media (max-width: 991.98px) {

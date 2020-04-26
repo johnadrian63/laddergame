@@ -17,7 +17,10 @@ const routes: Routes = [
     },
     {
         path: "setup",
-        loadChildren: "./front/setup-view/setup-view.module#SetupViewModule"
+        loadChildren: "./front/setup-view/setup-view.module#SetupViewModule",
+        canActivate: [
+            AuthGuardService
+        ]
     },
     {
         path: "play",

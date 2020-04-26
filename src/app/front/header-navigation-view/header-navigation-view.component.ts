@@ -1,9 +1,11 @@
+import * as _ from "lodash";
 import { Component, ElementRef, ViewChild, OnInit } from "@angular/core";
-import { Router } from "@angular/router";
+import { Router, ActivatedRoute, NavigationEnd, RouterEvent } from "@angular/router";
 import { NgbModal, ModalDismissReasons } from "@ng-bootstrap/ng-bootstrap";
 import { ContentRungModelService } from "../../model/content/content-rung-model.service";
 import { IdentityService } from "../../model/site/identity.service";
 import { IdentityAccount } from "../../model/types/identity-account";
+import { isRoute, PLAY_VIEW_ROUTE } from "../../route";
 import { AuthenticationAppService } from "../../shared/authentication-app/authentication-app.service";
 
 @Component({
@@ -20,15 +22,27 @@ export class HeaderNavigationViewComponent implements OnInit {
     constructor(private modalService: NgbModal,
                 private identityService: IdentityService,
                 private contentRungModelService: ContentRungModelService,
+                private route: ActivatedRoute,
                 private router: Router) {
     }
 
     ngOnInit() {
         this.initialize();
+        this.initializeSubscribers();
     }
 
     private initialize(): void {
         this.identityService.initialize();
+    }
+
+    private initializeSubscribers(): void {
+        // this.router
+        //     .events
+        //     .subscribe((event: RouterEvent) => {
+        //         if (event instanceof NavigationEnd) {
+        //             this.currentRoute = event.url;
+        //         }
+        //     });
     }
 
     hasIdentity(): boolean {
@@ -53,7 +67,7 @@ export class HeaderNavigationViewComponent implements OnInit {
 
     navigateToPlayList(): void {
         if (this.identityService.isAnonymous()) {
-            this.router.navigate(["/setup"]);
+            this.openRegister();
             return;
         }
         this.router.navigate(["/play/list"]);        

@@ -1,7 +1,7 @@
 import * as _ from "lodash";
 import { Injectable } from "@angular/core";
 import { HttpErrorResponse } from "@angular/common/http";
-import { Observable, of, throwError } from "rxjs";
+import { Observable, forkJoin, of, throwError } from "rxjs";
 import { flatMap, finalize, catchError } from "rxjs/operators";
 import { RungGeneratorService } from "../rung-generator/rung-generator.service";
 import { Leg, RungContainer } from "../../shared/rung-generator/rung-util";
@@ -15,7 +15,9 @@ export class GameSetupService {
     static readonly ERROR_MISSING_REQUIRED_PARAMETERS: string = "MISSING_REQUIRED_PARAMETERS";
     private debug: boolean = false;
     private legs: Leg[] = [];
-    private rungs: RungContainer[] = [];
+    private originalLegs: Leg[] = [];
+    private rung: Rung;
+    private rungNodes: RungContainer[] = [];
     private error: HttpErrorResponse;
     private description: string = "";
     constructor(private rungGeneratorService: RungGeneratorService,
@@ -31,14 +33,17 @@ export class GameSetupService {
                 const rung = _.get(rungLegData, "rung");
                 const legs = _.get(rungLegData, "legs");
                 this.setLegs(legs);
-                this.setRungs(_.get(rung, "rungNodes"));
+                this.setOriginalLegs(legs);
+                this.setRung(rung);
+                this.setRungNodes(_.get(rung, "rungNodes"));
                 this.setDescription(_.get(rung, "description"));
             });
     }
 
     reset(): void{
         this.legs = [];
-        this.rungs = [];
+        this.rung = undefined;
+        this.rungNodes = [];
         this.description = "";
     }
 
@@ -57,9 +62,12 @@ export class GameSetupService {
         return of(this.legs);
     }
 
-    removeLeg(id: number): Observable<Leg[]> {
-        _.remove(this.legs, {
-            id: id
+    removeLeg(leg: Leg): Observable<Leg[]> {
+        _.remove(this.getLegs(), (item: Leg) => {
+            if (this.hasRungId()) {
+                return item.legRungMatchId == leg.legRungMatchId;
+            }
+            return leg.id == item.id;
         });
 
         this.legs = [].concat(this.legs);
@@ -75,11 +83,20 @@ export class GameSetupService {
     }
 
     setLegs(legs: Leg[]): void {
+        console.log("update legs: ", legs);
         this.legs = legs;
     }
 
     hasLegs(): boolean {
         return this.getTotalLegs() > 0;
+    }
+
+    setOriginalLegs(legs: Leg[]): void {
+        this.originalLegs = _.cloneDeep(legs);
+    }
+
+    getOriginalLegs(): Leg[] {
+        return this.originalLegs;
     }
 
     getLegsObservable(): Observable<Leg[]> {
@@ -107,15 +124,31 @@ export class GameSetupService {
     }
 
     getGeneratedRungs(): RungContainer[] {
-        return this.rungs;
+        return this.rungNodes;
     }
 
-    setRungs(rungs: RungContainer[]): void {
-        this.rungs = rungs;
+    setRungNodes(rungNodes: RungContainer[]): void {
+        this.rungNodes = rungNodes;
+    }
+
+    setRung(rung: Rung): void {
+        this.rung = rung;
+    }
+
+    getRung(): Rung {
+        return this.rung;
     }
 
     hasRungs(): boolean {
         return this.getTotalRungs() > 0;
+    }
+
+    hasRungId(): boolean {
+        return _.has(this.getRung(), "rungId");
+    }
+
+    getRungId(): number {
+        return _.get(this.getRung(), "rungId");
     }
 
     getTotalRungs(): number {
@@ -142,16 +175,21 @@ export class GameSetupService {
 
     draw(): void {
         this.rungGeneratorService.draw(this.getLegs())
-            .subscribe((rungs) => {
-                this.rungs = rungs;
+            .subscribe((rungNodes) => {
+                this.rungNodes = rungNodes;
             });
     }
-
     
     getParsedLegs(): LegRungMatch[] {
         return _.map(this.getLegs(), (leg: Leg) => {
             let legRungMatch = new LegRungMatch();
-            legRungMatch = _.pick(leg, ["name", "bet", "ideogramId", "color"]);
+            legRungMatch = _.pick(leg, [
+                "name", 
+                "bet", 
+                "ideogramId", 
+                "color", 
+                "legRungMatchId"
+            ]);
             return legRungMatch;
         });
     }
@@ -159,13 +197,22 @@ export class GameSetupService {
     save(params: PostRungParams): Observable<Rung> {
         this.gameSetupStateService.setLoading(true);
         this.setError(undefined);
-        return this.identityRungModelService.post(params)
+
+        let rungObservable = this.identityRungModelService.post(params);
+        if (this.hasRungId()) {
+            rungObservable = this.identityRungModelService.put(this.getRungId(), params);
+        }
+
+        return rungObservable
             .pipe(flatMap((rung: Rung) => {
                 const rungId = _.get(rung, "rungId");
                 const legParams = {
                     legs: this.getParsedLegs()
                 };
-                return this.identityRungModelService.postLeg(rungId, legParams)
+                if (this.hasRungId()) {
+                    return this.updateLegs(rungId, params);
+                }
+                return this.identityRungModelService.postLeg(rungId, legParams);
             }), finalize(() => {
                 this.contentRungModelService.deleteCache();
                 this.gameSetupStateService.setLoading(false);
@@ -173,6 +220,76 @@ export class GameSetupService {
                 this.setError(error);
                 return throwError(error);
             }));
+    }
+
+    private getLegChangesList(): LegChangesList {
+        const legChanges = new LegChangesList();
+        const matchedFields = [
+            "name",
+            "bet",
+            "ideogramId",
+            "color",
+        ];
+        const currentLegRungMatchIds = _.map(this.getLegs(), "legRungMatchId");
+        legChanges.deleted = _.filter(this.getOriginalLegs(), (leg: Leg) => {
+            return !_.includes(currentLegRungMatchIds, leg.legRungMatchId);
+        });
+
+        legChanges.modified = _.reduce(this.getLegs(), (acc, leg, key) => {
+            let previousLeg = _.find(this.getOriginalLegs(), (originalLeg: Leg) => {
+                return _.has(originalLeg, "legRungMatchId")
+                    && leg.legRungMatchId == originalLeg.legRungMatchId;
+            });
+
+            if (!_.isEmpty(previousLeg)) {
+                const previousValue = _.pick(previousLeg, matchedFields);
+                const currentValue = _.pick(leg, matchedFields);
+                if (!_.isEqual(previousValue, currentValue)) {
+                    acc.push(leg);
+                    return acc;
+                }
+            }
+            return acc;
+        }, []);
+
+        legChanges.added = _.filter(this.getLegs(), (leg: Leg) => {
+            return !_.has(leg, "legRungMatchId");
+        });
+        return legChanges;
+    }
+
+    private updateLegs(rungId: number, params: object): Observable<any> {
+        const accountId = _.get(params, "accountId");
+        const legChangesList = this.getLegChangesList();
+        let observables = [];
+
+        if (!_.isEmpty(legChangesList.modified)) {
+            observables.push(this.identityRungModelService.putLeg(rungId, {
+                accountId: accountId,
+                legs: legChangesList.modified
+            }));
+        }
+
+        if (!_.isEmpty(legChangesList.deleted)) {
+            const deletedLegRungMatchIds = _.map(legChangesList.deleted, "legRungMatchId");
+            observables.push(this.identityRungModelService.removeLegs(rungId, {
+                accountId: accountId,
+                legRungMatchIds: deletedLegRungMatchIds.join(",")
+            }));
+        }
+
+        if (!_.isEmpty(legChangesList.added)) {
+            observables.push(this.identityRungModelService.postLeg(rungId, {
+                accountId: accountId,
+                legs: legChangesList.added
+            }));
+        }
+
+        if (observables.length > 0 ) {
+            return forkJoin(observables);
+        }
+        
+        return of(undefined);
     }
 
     setError(error: HttpErrorResponse): void {
@@ -186,6 +303,13 @@ export class GameSetupService {
     isDebugMode(): boolean {
         return this.debug;
     }
+}
+
+
+export class LegChangesList {
+    deleted?: LegRungMatch[];
+    modified?: LegRungMatch[];
+    added?: LegRungMatch[];
 }
 
 

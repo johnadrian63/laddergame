@@ -21,6 +21,7 @@ export class RungGeneratorComponent implements OnInit, OnChanges, OnDestroy {
     @Input() legs: Leg[] = [];
     @Input() rungs: RungContainer[];
     @Input() showRung: boolean = true;
+    @Input() showLegColor: boolean = true;
     private totalLegs: number;
     private totalRungs: number;
     private currentList: RungContainer[];
@@ -111,8 +112,20 @@ export class RungGeneratorComponent implements OnInit, OnChanges, OnDestroy {
         return !_.isUndefined(legs[index]) ? legs[index] : undefined;
     }
 
-    isShowRung(): boolean {
+    shouldShowRung(): boolean {
         return this.showRung;
+    }
+
+    shouldShowLegColor(): boolean {
+        return this.showLegColor;
+    }
+
+    getStyle(leg: Leg): object {
+        let styleObject: { [klass: string]: any; } = {};
+        if (this.shouldShowLegColor()) {
+            styleObject.color = _.get(leg, "color");
+        }
+        return styleObject;
     }
 
     ngOnInit() {

@@ -1,0 +1,17 @@
+@import "../../../assets/scss/common/mixin.scss";
+.play-menu {
+    position: absolute;
+    left: 0.5em;
+    top: 0.5em;
+    width: 2em;
+    padding: 0em;
+    z-index: 2;
+    .icon-wrapper {
+      @include elem-box-shadow();
+      padding: 0.4em 0.5em;
+      @include cursor-pointer();
+      i {
+        font-size: 1.2em;
+      }
+    }
+}

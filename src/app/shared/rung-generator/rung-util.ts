@@ -107,6 +107,7 @@ export class RungCell {
 }
 
 export class Leg {
+    legRungMatchId?: number;
     id?: number;
     name?: string = "";
     bet?: string = "";

@@ -1,7 +1,17 @@
+<div class="play-menu text-center">
+    <span class="icon-wrapper rounded-circle d-flex justify-content-center"
+        [ngbPopover]="playMenuContent"
+        [popoverClass]="'play-menu-tooltip'"
+        placement="right"
+        container="body">
+        <i class="fas fa-bars"></i>
+    </span>
+</div>
+
 <div class="d-flex flex-column justify-content-center h-100 w-100">
     <ng-template [ngIf]="isInitialized() && hasRungLegData()">
         <app-rung-generator 
-            [showRung]="true"
+            [showRung]="isCompleted() || isStarted()"
             [legs]="getLegs()"
             [rungs]="getRungNodes()"></app-rung-generator>
     </ng-template>
@@ -22,12 +32,21 @@
     </ng-template>
 
     <ng-template [ngIf]="!isInitialized()">
-        <div class="d-flex flex-column justify-content-center align-items-center w-100 h-100">
-            <span class="spinner-border spinner-border-sm mr-2 lg-spinner mb-2"></span>
-            <span>Building ladder..</span>
-        </div>
+        <app-loading 
+            [text]="'Building ladder..'"
+            [type]="'overlay'" 
+            [size]="'lg'"></app-loading>
     </ng-template>
 </div>
+
+
+
+
+
+
+<ng-template #playOptionModal>
+
+</ng-template>
 
 <ng-template #gameResultModal>
     <div class="modal-body bg-info pt-0 p-2">
@@ -41,6 +60,21 @@
           </ul>
     </div>
     <div class="modal-footer">
-        <button class="btn btn-info btn-sm">Close</button>
+        <button class="btn btn-info btn-sm" (click)="gameResultModal.close()">Close</button>
+    </div>
+</ng-template>
+
+
+<ng-template #playMenuContent>
+    <div class="play-menu-content">
+        <span (click)="goBack()" class="play-button rounded-circle p-2 mx-1">
+            <i class="fas fa-arrow-alt-circle-left"></i>
+        </span>
+        <span class="play-button rounded-circle p-2 mx-1">
+            <i class="fas fa-play"></i>
+        </span>
+        <span (click)="openResult()" class="play-button rounded-circle p-2 mx-1">
+            <i class="fas fa-table"></i>
+        </span>
     </div>
 </ng-template>

@@ -4,9 +4,9 @@ export class Rung {
     accountId: number;
     hashKey: string;
     rungNodes: RungContainer[];
-    modified: boolean;
-    started: boolean;
-    completed: boolean;
+    modified: number;
+    started: number;
+    completed: number;
     dateCreated: string;
     dateUpdated: string;
 }

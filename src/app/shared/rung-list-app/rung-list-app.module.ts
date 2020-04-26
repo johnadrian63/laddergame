@@ -8,6 +8,7 @@ import { RungDetailAppComponent } from "./rung-detail-app/rung-detail-app.compon
 import { RungListAppService } from "./rung-list-app.service";
 import { GameStatusBadgeModule } from "../../shared/game-status-badge/game-status-badge.module";
 import { IdeogramPickerModule } from "../../shared/ideogram-picker/ideogram-picker.module";
+import { LoadingModule } from "../../shared/loading/loading.module";
 
 @NgModule({
     imports: [
@@ -17,6 +18,7 @@ import { IdeogramPickerModule } from "../../shared/ideogram-picker/ideogram-pick
         CommonModule,
         GameStatusBadgeModule,
         IdeogramPickerModule,
+        LoadingModule,
     ],
     declarations: [
         RungListAppComponent,

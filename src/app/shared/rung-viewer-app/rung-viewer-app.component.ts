@@ -1,3 +1,4 @@
+import "../../../assets/scss/global/rung-viewer-app.scss";
 import * as _ from "lodash";
 import { 
     Component, 
@@ -6,10 +7,12 @@ import {
     Input,
     OnInit
 } from "@angular/core";
+import { Router } from "@angular/router";
 import { NgbModal, ModalDismissReasons } from "@ng-bootstrap/ng-bootstrap";
 import { ContentRungModelService } from "../../model/content/content-rung-model.service.ts";
 import { Leg, RungContainer } from "../../shared/rung-generator/rung-util";
 import { Rung, RungLegData } from "../../model/types/rung";
+import { STATUS_TRUE } from "../../model/types/flag";
 import { RungViewerAppService } from "./rung-viewer-app.service";
 
 @Component({
@@ -26,6 +29,7 @@ export class RungViewerAppComponent implements OnInit {
     @Input() accountId: number;
     private rungLegData: RungLegData;
     constructor(private rungViewerAppService: RungViewerAppService,
+                private router: Router,
                 private modalService: NgbModal) {
     }
 
@@ -36,6 +40,7 @@ export class RungViewerAppComponent implements OnInit {
     private initialize(): void {
         this.rungViewerAppService.getData(this.getHashKey())
             .subscribe(() => {
+                // this.modalService.open(this.gameResultModal);
             });
     }
 
@@ -59,8 +64,12 @@ export class RungViewerAppComponent implements OnInit {
         return this.rungViewerAppService.getRungLegData();
     }
 
+    getRung(): Rung {
+        return _.get(this.getRungLegData(), "rung");
+    }
+
     getRungNodes(): RungContainer[] {
-        return _.get(this.getRungLegData(), "rung.rungNodes");
+        return _.get(this.getRung(), "rungNodes");
     }
     
     getLegs(): Leg[] {
@@ -75,7 +84,23 @@ export class RungViewerAppComponent implements OnInit {
         return this.accountId;
     }
 
+    isStarted(): boolean {
+        return this.getRung().completed != STATUS_TRUE && this.getRung().started == STATUS_TRUE;
+    }
+
+    isCompleted(): boolean {
+        return this.getRung().completed == STATUS_TRUE;
+    }
+
     hasAccountId(): boolean {
         return !_.isUndefined(this.accountId);
+    }
+
+    goBack(): void {
+        this.router.navigate(["/play/list"]);
+    }
+
+    openResult(): void {
+        this.modalService.open(this.gameResultModal);
     }
 }

@@ -1,10 +1,7 @@
-<app-header-navigation-view></app-header-navigation-view>
-<main role="main">
-    <div class="loading-overlay-main" [class.d-none]="!isLoading()">
-        <div class="loading-bg"></div>
-        <div class="loading-content d-flex justify-content-center align-items-center">
-            <span class="spinner-border spinner-border-sm mr-2 lg-spinner"></span>
-        </div>
-    </div>
+<app-header-navigation-view [class.d-none]="isPlayViewRoute()"></app-header-navigation-view>
+<main role="main" [class.p-0]="isPlayViewRoute()">
+    <app-loading [class.d-none]="!isLoading()" 
+        [type]="'overlay'" 
+        [size]="'lg'"></app-loading>
     <router-outlet></router-outlet>
 </main>

@@ -1,7 +1,8 @@
 import * as _ from "lodash";
-import { Component, ElementRef, ViewChild } from "@angular/core";
+import { Component, ElementRef, ViewChild, OnInit } from "@angular/core";
 import { ActivatedRoute, Router } from "@angular/router";
 import { GameSetupStateService } from "../../shared/game-setup/game-setup-state.service";
+import { GameSetupService } from "../../shared/game-setup/game-setup.service";
 import { IdentityService } from "../../model/site/identity.service";
 
 @Component({
@@ -11,14 +12,34 @@ import { IdentityService } from "../../model/site/identity.service";
         "./setup-view.component.scss"
     ]
 })
-export class SetupViewComponent {
+export class SetupViewComponent implements OnInit {
     color: string;
     private hashKey: string;
     constructor(private gameSetupStateService: GameSetupStateService,
+                private gameSetupService: GameSetupService,
                 private identityService: IdentityService,
                 private route: ActivatedRoute,
                 private router: Router) {
         this.hashKey = _.get(this.route.snapshot.params, "hashKey");
+    }
+
+    ngOnInit() {
+        this.initializeSubscribers();
+    }
+
+    private initializeSubscribers(): void {
+        this.route.params
+            .subscribe((params) => {
+                this.hashKey = _.get(this.route.snapshot.params, "hashKey");
+                this.reset();
+            });
+    }
+
+    private reset(): void {
+        if (this.hashKey) {
+            return;
+        }
+        this.gameSetupService.reset();
     }
     
     getHashKey(): string {

@@ -3,6 +3,7 @@
         <ng-container *ngFor="let columns of getRungs();let colIndex = index">
             <div class="leg-label font-weight-bold"
                 [class.leg-label-first]="colIndex == 0"
+                [ngStyle]="getStyle(getLegData(colIndex))"
                 [class.leg-label-last]="colIndex == getTotalLegs() - 1">{{getLegData(colIndex)?.name}}</div>
         </ng-container>    
     </div>
@@ -12,7 +13,7 @@
                 class="col-cell col-cell-{{colIndex}} h-100">
                 <div *ngFor="let row of columns.list; let rowIndex = index"
                     class="row-cell row-cell-{{rowIndex}}">
-                    <app-rung-cell [showRung]="isShowRung()" [cell]="row"></app-rung-cell>
+                    <app-rung-cell [showRung]="shouldShowRung()" [cell]="row"></app-rung-cell>
                 </div>
             </div>
         </ng-container>    

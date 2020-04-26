@@ -1,15 +1,16 @@
 <ng-template [ngIf]="!hasRungs() || isLegModified()">
     <div class="d-flex justify-content-center align-items-center h-100 px-4 px-lg-5 ">
         <div class="text-center w-100 py-3">
-            <span *ngIf="!hasRungs()" class="draw-text">Please click the "Draw" button to generate lines and rungs.</span>
-            <span *ngIf="hasRungs() && isLegModified()" class="draw-text">Legs are updated. Please click the "Draw" button to generate legs and rungs.</span>
+            <span *ngIf="!hasRungs()" class="draw-text">Please click the "Randomize" button to randomize legs and bets.</span>
+            <span *ngIf="hasRungs() && isLegModified()" class="draw-text">Legs are updated. Please click the "Randomize" button to randomize legs and bets.</span>
         </div>
     </div>
 </ng-template>
 
 <ng-template [ngIf]="hasRungs() && !isLegModified()"> 
     <div class="h-100 px-4 px-lg-5">
-        <app-rung-generator 
+        <app-rung-generator
+            [showRung]="false"
             [legs]="getLegs()"
             [rungs]="getRungs()"></app-rung-generator>
     </div>

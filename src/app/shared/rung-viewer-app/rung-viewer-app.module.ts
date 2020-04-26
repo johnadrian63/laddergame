@@ -4,6 +4,7 @@ import { RouterModule } from "@angular/router";
 import { NgbModule } from "@ng-bootstrap/ng-bootstrap";
 import { CommonModule } from "@angular/common";
 import { RungGeneratorModule } from "../rung-generator/rung-generator.module";
+import { LoadingModule } from "../loading/loading.module";
 import { RungViewerAppComponent } from "./rung-viewer-app.component";
 import { RungViewerAppService } from "./rung-viewer-app.service";
 
@@ -14,6 +15,7 @@ import { RungViewerAppService } from "./rung-viewer-app.service";
       CommonModule,
       RouterModule,
       RungGeneratorModule,
+      LoadingModule,
   ],
   declarations: [
       RungViewerAppComponent

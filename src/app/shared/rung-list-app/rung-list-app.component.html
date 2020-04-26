@@ -2,7 +2,7 @@
     <h4 class="sticky-top bg-white mb-3"><i class="fas fa-table"></i> Game List</h4>
     <div *ngIf="!isInitialized() || isLoadingGet()">
         <div class="d-flex justify-content-center align-items-center w-100">
-            <span class="spinner-border spinner-border-sm mr-2 md-spinner"></span>
+            <app-loading [type]="'simple'" [size]="'sm'"></app-loading>
         </div>
     </div>
     <ng-template [ngIf]="isInitialized() && getCurrentList()">
@@ -86,9 +86,10 @@
             Are you want to delete this?
         </div>
         <div class="text-center w-100">
-            <span (click)="confirmDelete()" class="btn btn-sm btn-info rounded-0 mx-1 px-3">Yes</span>
+            <span (click)="confirmDelete()" 
+                class="btn btn-sm btn-app rounded-0 mx-1 px-3">Yes</span>
             <span (click)="modal.dismiss('Cross click')"
-                 class="btn btn-sm btn-danger rounded-0 mx-1 px-3">No</span>
+                 class="btn btn-sm btn-app rounded-0 mx-1 px-3">No</span>
         </div>
     </div>
 </ng-template>

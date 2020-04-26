@@ -166,6 +166,7 @@ export class GameSetupComponent implements OnInit, OnDestroy {
             description: this.gameSetupService.getDescription(),
             rungNodes: this.gameSetupService.getGeneratedRungs()
         };
+
         this.gameSetupService.save(rungParams)
             .subscribe((rung) => {
                 this.onSaved.emit(undefined);

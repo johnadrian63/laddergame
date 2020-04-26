@@ -60,7 +60,7 @@ export class GameSetupLegComponent implements OnInit {
     }
 
     removeLeg(leg: Leg): void {
-        this.gameSetupService.removeLeg(leg.id)
+        this.gameSetupService.removeLeg(leg)
         .subscribe();
     }
 
