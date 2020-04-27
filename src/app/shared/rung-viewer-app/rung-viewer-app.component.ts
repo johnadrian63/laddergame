@@ -10,6 +10,7 @@ import {
 import { Router } from "@angular/router";
 import { NgbModal, ModalDismissReasons } from "@ng-bootstrap/ng-bootstrap";
 import { ContentRungModelService } from "../../model/content/content-rung-model.service.ts";
+import { ProgressRungModelService } from "../../model/progress/progress-rung-model.service.ts";
 import { Leg, RungContainer } from "../../shared/rung-generator/rung-util";
 import { Rung, RungLegData } from "../../model/types/rung";
 import { STATUS_TRUE } from "../../model/types/flag";
@@ -30,6 +31,8 @@ export class RungViewerAppComponent implements OnInit {
     private rungLegData: RungLegData;
     private showRung: boolean = true;
     constructor(private rungViewerAppService: RungViewerAppService,
+                private progressRungModelService: ProgressRungModelService,
+                private contentRungModelService: ContentRungModelService,
                 private router: Router,
                 private modalService: NgbModal) {
     }
@@ -67,6 +70,10 @@ export class RungViewerAppComponent implements OnInit {
 
     getRung(): Rung {
         return _.get(this.getRungLegData(), "rung");
+    }
+
+    getRungId(): number {
+        return _.get(this.getRung(), "rungId");
     }
 
     getRungNodes(): RungContainer[] {
@@ -110,6 +117,13 @@ export class RungViewerAppComponent implements OnInit {
     }
 
     play(): void {
-        this.showRung = true;
+        const params = {
+            accountId: this.getAccountId()
+        };
+        this.progressRungModelService.postStarted(this.getRungId(), params)
+        .subscribe(() => {
+            this.contentRungModelService.deleteCache();
+            this.showRung = true;
+        });
     }
 }
