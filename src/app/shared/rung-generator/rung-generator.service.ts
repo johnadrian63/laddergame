@@ -5,7 +5,7 @@ import { map } from "rxjs/operators";
 import { Leg, RungContainer, generateRungs } from "./rung-util";
 @Injectable()
 export class RungGeneratorService {
-    static readonly TOTAL_ROWS = 20;
+    static readonly TOTAL_ROWS = 30;
     private currentList: RungContainer[];
     constructor() {
     }

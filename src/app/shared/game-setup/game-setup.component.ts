@@ -118,8 +118,9 @@ export class GameSetupComponent implements OnInit, OnDestroy {
         return this.gameSetupService.isLegModified();
     }
 
-    draw(): void {
+    randomize(): void {
         this.gameSetupService.draw();
+        this.gameSetupService.randomizeLegs();
     }
 
     isDebugMode(): boolean {

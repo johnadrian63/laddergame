@@ -1,4 +1,7 @@
-<div class="play-menu text-center">
+<div class="play-menu text-center d-flex justify-content-center flex-column">
+    <span (click)="goBack()" class="go-back-button rounded-circle mb-2">
+        <i class="fas fa-arrow-alt-circle-left"></i>
+    </span>
     <span class="icon-wrapper rounded-circle d-flex justify-content-center"
         [ngbPopover]="playMenuContent"
         [popoverClass]="'play-menu-tooltip'"
@@ -8,10 +11,10 @@
     </span>
 </div>
 
-<div class="d-flex flex-column justify-content-center h-100 w-100">
+<div class="d-flex flex-column justify-contdent-center h-100 w-100 pt-3">
     <ng-template [ngIf]="isInitialized() && hasRungLegData()">
         <app-rung-generator 
-            [showRung]="isCompleted() || isStarted()"
+            [showRung]="shouldShowRung()"
             [legs]="getLegs()"
             [rungs]="getRungNodes()"></app-rung-generator>
     </ng-template>
@@ -39,15 +42,6 @@
     </ng-template>
 </div>
 
-
-
-
-
-
-<ng-template #playOptionModal>
-
-</ng-template>
-
 <ng-template #gameResultModal>
     <div class="modal-body bg-info pt-0 p-2">
         <h4 class="text-center text-white">Game Results!</h4>
@@ -67,13 +61,13 @@
 
 <ng-template #playMenuContent>
     <div class="play-menu-content">
-        <span (click)="goBack()" class="play-button rounded-circle p-2 mx-1">
-            <i class="fas fa-arrow-alt-circle-left"></i>
-        </span>
-        <span class="play-button rounded-circle p-2 mx-1">
+        <span (click)="play()" class="play-button rounded-circle p-2 mx-1">
             <i class="fas fa-play"></i>
         </span>
-        <span (click)="openResult()" class="play-button rounded-circle p-2 mx-1">
+        <span routerLink="/setup/edit/{{getHashKey()}}" class="result-button rounded-circle p-2 mx-1">
+            <i class="fas fa-pen-square"></i>
+        </span>
+        <span (click)="openResult()" class="result-button rounded-circle p-2 mx-1">
             <i class="fas fa-table"></i>
         </span>
     </div>

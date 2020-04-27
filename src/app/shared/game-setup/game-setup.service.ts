@@ -292,6 +292,29 @@ export class GameSetupService {
         return of(undefined);
     }
 
+    randomizeLegs(): void {
+        let participantList = _.chain(this.getLegs())
+            .map((leg: Leg) => {
+                return _.pick(leg, ["name", "color"]);
+            })
+            .shuffle()
+            .value();
+
+        let betList = _.chain(this.getLegs())
+            .map((leg: Leg) => {
+                return _.pick(leg, ["bet", "ideogramId"]);
+            })
+            .shuffle()
+            .value();
+
+        let buildList = _.map(this.getLegs(), (leg: Leg, index: number) => {
+            const currentItem = _.pick(leg, ["id", "legRungMatchId"]);
+            return _.assign({}, currentItem, participantList[index], betList[index]);
+        });
+
+        this.legs = buildList;
+    }
+
     setError(error: HttpErrorResponse): void {
         this.error = error;
     }

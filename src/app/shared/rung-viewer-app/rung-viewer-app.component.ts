@@ -28,6 +28,7 @@ export class RungViewerAppComponent implements OnInit {
     @Input() hashKey: string;
     @Input() accountId: number;
     private rungLegData: RungLegData;
+    private showRung: boolean = true;
     constructor(private rungViewerAppService: RungViewerAppService,
                 private router: Router,
                 private modalService: NgbModal) {
@@ -40,7 +41,7 @@ export class RungViewerAppComponent implements OnInit {
     private initialize(): void {
         this.rungViewerAppService.getData(this.getHashKey())
             .subscribe(() => {
-                // this.modalService.open(this.gameResultModal);
+                this.showRung = this.isCompleted() || this.isStarted();
             });
     }
 
@@ -92,6 +93,10 @@ export class RungViewerAppComponent implements OnInit {
         return this.getRung().completed == STATUS_TRUE;
     }
 
+    shouldShowRung(): boolean {
+        return this.showRung;
+    }
+
     hasAccountId(): boolean {
         return !_.isUndefined(this.accountId);
     }
@@ -102,5 +107,9 @@ export class RungViewerAppComponent implements OnInit {
 
     openResult(): void {
         this.modalService.open(this.gameResultModal);
+    }
+
+    play(): void {
+        this.showRung = true;
     }
 }

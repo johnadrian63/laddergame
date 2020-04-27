@@ -112,7 +112,7 @@ export class Leg {
     name?: string = "";
     bet?: string = "";
     color?: string = "";
-    emoji?: string = "";
+    ideogramId?: number;
   }
   
   
