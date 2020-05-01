@@ -1,7 +1,7 @@
 import * as _ from "lodash";
 import { Component, ElementRef, ViewChild, OnInit } from "@angular/core";
 import { Router, ActivatedRoute, NavigationEnd, RouterEvent } from "@angular/router";
-import { NgbModal, ModalDismissReasons } from "@ng-bootstrap/ng-bootstrap";
+import { NgbModal, NgbModalOptions, ModalDismissReasons } from "@ng-bootstrap/ng-bootstrap";
 import { ContentRungModelService } from "../../model/content/content-rung-model.service";
 import { IdentityService } from "../../model/site/identity.service";
 import { IdentityAccount } from "../../model/types/identity-account";
@@ -17,6 +17,7 @@ import { AuthenticationAppService } from "../../shared/authentication-app/authen
 })
 export class HeaderNavigationViewComponent implements OnInit {
     @ViewChild("authenticationAppContent", {static: false}) authenticationAppContent: NgbModal;
+    @ViewChild("claimTokenContent", {static: false}) claimTokenContent: NgbModal;
     private navCanvasOpen: boolean = false;
     private authType = AuthenticationAppService.AUTH_TYPE_LOGIN;
     constructor(private modalService: NgbModal,
@@ -32,17 +33,9 @@ export class HeaderNavigationViewComponent implements OnInit {
     }
 
     private initialize(): void {
-        this.identityService.initialize();
     }
 
     private initializeSubscribers(): void {
-        // this.router
-        //     .events
-        //     .subscribe((event: RouterEvent) => {
-        //         if (event instanceof NavigationEnd) {
-        //             this.currentRoute = event.url;
-        //         }
-        //     });
     }
 
     hasIdentity(): boolean {
@@ -98,10 +91,17 @@ export class HeaderNavigationViewComponent implements OnInit {
     openRegister(): void {
         this.setAuthType(AuthenticationAppService.AUTH_TYPE_REGISTER);
         this.openAuthenticationApp();
+        this
     }
 
     openAuthenticationApp(): void {
         this.modalService.open(this.authenticationAppContent);
+    }
+
+    claimToken(): void {
+        this.modalService.open(this.claimTokenContent, {
+            centered: true
+        });
     }
 
     logout(): void {

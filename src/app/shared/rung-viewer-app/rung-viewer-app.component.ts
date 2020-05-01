@@ -5,7 +5,8 @@ import {
     ElementRef, 
     ViewChild, 
     Input,
-    OnInit
+    OnInit,
+    TemplateRef
 } from "@angular/core";
 import { Router } from "@angular/router";
 import { NgbModal, ModalDismissReasons } from "@ng-bootstrap/ng-bootstrap";
@@ -50,6 +51,10 @@ export class RungViewerAppComponent implements OnInit {
 
     isInitialized(): boolean {
         return this.rungViewerAppService.isInitialized();
+    }
+
+    isStarting(): boolean {
+        return this.rungViewerAppService.isStarting();
     }
 
     hasRungLegData(): boolean {
@@ -120,10 +125,9 @@ export class RungViewerAppComponent implements OnInit {
         const params = {
             accountId: this.getAccountId()
         };
-        this.progressRungModelService.postStarted(this.getRungId(), params)
-        .subscribe(() => {
-            this.contentRungModelService.deleteCache();
-            this.showRung = true;
-        });
+        this.rungViewerAppService.play(this.getRungId(), params)
+            .subscribe(() => {
+                this.showRung = true;
+            });
     }
 }

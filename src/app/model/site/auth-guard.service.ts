@@ -14,16 +14,11 @@ export class AuthGuardService implements CanActivate {
     }
 
     canActivate(): Observable<boolean> {
-        return this.identityService.getAccount()
-            .pipe(
-                map(() => {
-                    const hasIdentity = this.identityService.hasIdentity();
-                    if (!hasIdentity) {
-                        this.router.navigate(["/welcome"]);
-                        return false;
-                    }
-                    return hasIdentity;
-                })
-            );
+        console.log("initializing authguard");
+        if (!this.identityService.hasIdentity()) {
+            this.router.navigate(["/welcome"]);
+            return of(false);
+        }
+        return of(true);
     }
 }

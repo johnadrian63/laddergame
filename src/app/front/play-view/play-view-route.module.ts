@@ -4,6 +4,7 @@ import { PlayViewComponent } from "./play-view.component";
 import { PlayListViewComponent } from "./play-list-view/play-list-view.component";
 import { PlayDetailViewComponent } from "./play-detail-view/play-detail-view.component";
 import { AuthGuardService } from "../../model/site/auth-guard.service";
+import { CanPlayGuardService } from "../../model/guard/can-play-guard.service";
 const routes: Routes = [
     {
         path: "",
@@ -20,13 +21,13 @@ const routes: Routes = [
     {
         path: "detail/:hashKey",
         component: PlayDetailViewComponent,
-        canActivate: [
-            AuthGuardService
-        ]
     },
     {
         path: "view/:hashKey",
-        component: PlayViewComponent
+        component: PlayViewComponent,
+        canActivate: [
+            CanPlayGuardService
+        ]
     }
 ];
 @NgModule({

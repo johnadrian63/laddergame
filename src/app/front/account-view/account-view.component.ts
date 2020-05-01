@@ -9,6 +9,5 @@ import { IdentityService } from "../../model/site/identity.service";
 })
 export class AccountViewComponent {
     constructor(private identityService: IdentityService) {
-        this.identityService.initialize();
     }
 }

@@ -1,5 +1,5 @@
-<div class="play-menu text-center d-flex justify-content-center flex-column">
-    <span (click)="goBack()" class="go-back-button rounded-circle mb-2">
+<div class="play-menu text-center d-flex justify-content-center flex-row">
+    <span (click)="goBack()" class="go-back-button rounded-circle mr-2">
         <i class="fas fa-arrow-alt-circle-left"></i>
     </span>
     <span class="icon-wrapper rounded-circle d-flex justify-content-center"
@@ -7,7 +7,7 @@
         [popoverClass]="'play-menu-tooltip'"
         placement="right"
         container="body">
-        <i class="fas fa-bars"></i>
+        <i class="fa fa-ellipsis-v" aria-hidden="true"></i>
     </span>
 </div>
 
@@ -33,13 +33,7 @@
             <span>Failed to generate data. Please try again later.</span>
         </div>
     </ng-template>
-
-    <ng-template [ngIf]="!isInitialized()">
-        <app-loading 
-            [text]="'Building ladder..'"
-            [type]="'overlay'" 
-            [size]="'lg'"></app-loading>
-    </ng-template>
+    <ng-container [ngTemplateOutlet]="loadingMessage"></ng-container>
 </div>
 
 <ng-template #gameResultModal>
@@ -71,4 +65,18 @@
             <i class="fas fa-table"></i>
         </span>
     </div>
+</ng-template>
+
+
+<ng-template #loadingMessage>
+    <app-loading 
+        *ngIf="!isInitialized()"
+        [text]="'Building ladder..'"
+        [type]="'overlay'" 
+        [size]="'lg'"></app-loading>
+    <app-loading 
+        *ngIf="isStarting()"
+        [text]="'Starting game..'"
+        [type]="'overlay'" 
+        [size]="'lg'"></app-loading>
 </ng-template>

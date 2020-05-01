@@ -5,15 +5,18 @@ import { Observable, of, from, throwError } from "rxjs";
 import { map, finalize, catchError } from "rxjs/operators";
 import { NOT_FOUND } from "http-status-codes";
 import { ContentRungModelService } from "../../model/content/content-rung-model.service.ts";
+import { ProgressRungModelService, PostProgressRung } from "../../model/progress/progress-rung-model.service.ts";
 import { Leg, RungContainer } from "../../shared/rung-generator/rung-util";
 import { Rung, RungLegData } from "../../model/types/rung";
 @Injectable()
 export class RungViewerAppService {
     private rungLegData: RungLegData;
     private initialized: boolean = false;
+    private starting: boolean = false;
     private error: HttpErrorResponse;
 
-    constructor(private contentRungModelService: ContentRungModelService) {
+    constructor(private contentRungModelService: ContentRungModelService,
+                private progressRungModelService: ProgressRungModelService) {
 
     }
 
@@ -23,6 +26,14 @@ export class RungViewerAppService {
 
     setInitialize(initialized: boolean): void {
         this.initialized = initialized;
+    }
+
+    setStarting(starting: boolean): void {
+        this.starting = starting;
+    }
+
+    isStarting(): boolean {
+        return this.starting;
     }
 
     getData(hashKey: string): Observable<RungLegData> {
@@ -75,6 +86,17 @@ export class RungViewerAppService {
 
     isUnvailable(): boolean {
         return this.hasError() && this.getErrorStatus() != NOT_FOUND; 
+    }
+
+    play(rungId: number, params: PostProgressRung): Observable<Rung> {
+        this.setStarting(true);
+        return this.progressRungModelService.postStarted(rungId, params)
+            .pipe(
+                finalize(() => {
+                    this.contentRungModelService.deleteCache();
+                    this.setStarting(false);
+                })
+            );
     }
 
     getErrorStatus(): number {

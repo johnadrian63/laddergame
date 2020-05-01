@@ -11,9 +11,10 @@
 </ng-template>
 
 <ng-template [ngIf]="isTypeSimple()">
-    <div [ngClass]="getClassSize()">
+    <div [ngClass]="getClassSize()" class="d-flex align-items-center flex-column w-100">
         <div class="loader-border rounded-circle d-flex justify-content-center p-2">
             <span class="spinner-border spinner-border-sm lg-spinner text-info"></span>
         </div>    
+        <span *ngIf="getText()" class="mt-2">{{getText()}}</span>
     </div>
 </ng-template>

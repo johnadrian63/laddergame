@@ -3,6 +3,7 @@ import { CommonModule } from "@angular/common";
 import { RouterModule } from "@angular/router";
 import { NgbModule } from "@ng-bootstrap/ng-bootstrap";
 import { AuthenticationAppModule } from "../../shared/authentication-app/authentication-app.module";
+import { TokenInstallerModule } from "../../shared/token-installer/token-installer.module";
 import { HeaderNavigationViewComponent } from "./header-navigation-view.component";
 @NgModule({
     declarations: [
@@ -13,6 +14,7 @@ import { HeaderNavigationViewComponent } from "./header-navigation-view.componen
         CommonModule,
         RouterModule,
         AuthenticationAppModule,
+        TokenInstallerModule,
     ],
     exports: [
         HeaderNavigationViewComponent

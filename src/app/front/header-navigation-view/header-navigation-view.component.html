@@ -46,6 +46,14 @@
                     <span>Buy Token</span>
                 </span>
             </li>
+            <ng-template [ngIf]="isInitialized() && hasIdentity()">
+            <li class="nav-item d-flex align-items-center">
+                <span (click)="claimToken()" class="claim-link rounded px-2 py-1 bg-danger" routerLinkActive="active">
+                    <i class="fa fa-trophy mr-2"></i>
+                    <span>Claim Now!</span>
+                </span>
+            </li>
+            </ng-template>
         </ul>
         <ng-template [ngIf]="isInitialized() && !hasIdentity()">
             <span
@@ -67,27 +75,6 @@
             </span>
         </ng-template>
     </div>
-    <!--
-    <div class="navbar-collapse offcanvas-collapse">
-        <ul class="navbar-nav mr-auto">
-            <li class="nav-item mr-2">
-                <span class="nav-link" routerLink="/" >LadderG</span>
-            </li>
-            <li class="nav-item dropdown py-1">
-                <span routerLink="/game" routerLinkActive="active" class="btn btn-light btn-sm align-middle mr-2 border">
-                    <i class="fas fa-list mr-1"></i> Game History</span>
-            <span routerLink="/setup" routerLinkActive="active"  class="btn btn-light btn-sm align-middle mr-2 border">
-                <i class="fas fa-plus mr-1"></i> New Game</span>
-            <span routerLink="/about" routerLinkActive="active"  class="btn btn-light btn-sm align-middle mr-2 border">
-                <i class="fas fa-info mr-1"></i> How to play</span>
-            <span routerLink="/payment" routerLinkActive="active"  class="btn btn-light btn-sm align-middle mr-2 border">
-                <i class="fas fa-shopping-cart mr-1"></i> Buy</span>
-            </li>
-        </ul>
-        <span class="btn btn-light btn-sm border mr-2"><i class="far fa-user"></i></span>
-        <span class="btn btn-light btn-sm border"><i class="fas fa-power-off"></i></span>
-    </div>
-    -->
 </nav>
 
 
@@ -100,5 +87,11 @@
     </div>
     <div class="modal-body pt-0 pb-3 px-4">
         <app-authentication-app [authType]="getAuthType()" (onAuthenticate)="onAuthenticate($event)"></app-authentication-app>
+    </div>
+</ng-template>
+
+<ng-template #claimTokenContent>
+    <div class="modal-body">
+        <app-token-installer></app-token-installer>
     </div>
 </ng-template>

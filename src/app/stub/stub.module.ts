@@ -15,6 +15,9 @@ import { StubComponent } from "./stub.component";
     declarations: [
         StubComponent
     ],
+    exports: [
+        StubComponent
+    ],
     providers: [
     ],
 })

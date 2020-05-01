@@ -1,0 +1,21 @@
+<div class="d-flex flex-column">
+
+    <ng-template [ngIf]="isInstalling()">
+        <div class="py-3">
+            <app-loading [size]="'sm'"
+            [text]="'Loading..'"></app-loading>
+        </div>
+    </ng-template>
+
+    <ng-template [ngIf]="!isInstalling()">
+        <h5 class="pt-3"><i class="fa fa-trophy mr-2"></i> Claim Free Tokens!</h5>
+        <p class="mb-2 pt-2">
+            Hi {{getFirstName()}}. Thank you for registering on Laddergame. <br />
+            Please enjoy your free 5 tokens. Just click the "Claim Now" button below to get your free tokens. Thank you again and enjoy.    
+        </p>
+        <div class="text-center pt-2">
+            <span (click)="claim()"
+                class="btn btn-app bg-danger text-white font-weight-bold mx-1">Claim Now!</span>
+        </div>    
+    </ng-template>
+</div>

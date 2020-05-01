@@ -1,3 +1,5 @@
+@import "../../../assets/scss/common/mixin.scss";
+
 .navbar-brand {
     cursor: pointer;
     outline: none;
@@ -9,19 +11,27 @@
     outline: 0;
 }
 
+.claim-link {
+  @include elem-box-shadow();
+  @include cursor-pointer();
+  color: #fff;
+  font-weight: bold;
+}
+
 .dropdown-menu {
     min-width: 0 !important;
   }
   
-  .dropdown-item {
-    cursor: pointer;
-  }
-  
-  .active {
-    background-color: #E2E6EA;
-  }
-  
-  .nav-item .btn {
+.dropdown-item {
+  cursor: pointer;
+}
+
+.active {
+  background-color: #E2E6EA;
+}
+
+.nav-item {
+  .btn {
     outline: none;
   }
-  
+}
