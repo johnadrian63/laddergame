@@ -36,7 +36,7 @@
     <ng-container [ngTemplateOutlet]="loadingMessage"></ng-container>
 </div>
 
-<ng-template #gameResultModal>
+<ng-template #gameResultContent>
     <div class="modal-body bg-info pt-0 p-2">
         <h4 class="text-center text-white">Game Results!</h4>
         <ul class="list-group list-group-flush">
@@ -55,18 +55,37 @@
 
 <ng-template #playMenuContent>
     <div class="play-menu-content">
-        <span (click)="play()" class="play-button rounded-circle p-2 mx-1">
+        <span (click)="openTokenListViewer()" class="play-button rounded-circle p-2 mx-1">
             <i class="fas fa-play"></i>
         </span>
-        <span routerLink="/setup/edit/{{getHashKey()}}" class="result-button rounded-circle p-2 mx-1">
-            <i class="fas fa-pen-square"></i>
-        </span>
-        <span (click)="openResult()" class="result-button rounded-circle p-2 mx-1">
-            <i class="fas fa-table"></i>
-        </span>
+        <ng-template [ngIf]="!isStarted()">
+            <span routerLink="/setup/edit/{{getHashKey()}}" class="result-button rounded-circle p-2 mx-1">
+                <i class="fas fa-pen-square"></i>
+            </span>    
+        </ng-template>
+        <ng-template [ngIf]="isCompleted()">
+            <span (click)="openResult()" class="result-button rounded-circle p-2 mx-1">
+                <i class="fas fa-table"></i>
+            </span>
+        </ng-template>
     </div>
 </ng-template>
 
+<ng-template #tokenListViewerContent>
+    <div class="modal-body px-1">
+        <div class="p-1 mb-2 mx-2 p-2 play-note">
+            <span class="font-weight-bold">Note:</span> Once you click the Play button, you cannot not be able to edit this game anymore.
+        </div>
+        <app-token-list-viewer 
+            [accountId]="getAccountId()" 
+            [showSelector]="true"
+            (onSelect)="onSelectToken($event)"></app-token-list-viewer>
+    </div>
+    <div class="modal-footer d-flex justify-content-center">
+        <span (click)="play()" class="btn btn-app btn-play font-weight-bold">
+            <i class="fas fa-play"></i> Play</span>
+    </div>
+</ng-template>
 
 <ng-template #loadingMessage>
     <app-loading 
@@ -80,3 +99,4 @@
         [type]="'overlay'" 
         [size]="'lg'"></app-loading>
 </ng-template>
+

@@ -22,3 +22,16 @@
       }
     }
 }
+
+.play-note {
+  border: dashed 1px #ddd;
+  font-size: 0.8em;
+}
+
+.btn-play {
+  color: #505763;
+}
+
+.token-list-viewer-header {
+  @include elem-box-shadow();
+}

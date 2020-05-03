@@ -1,12 +1,21 @@
 import * as _ from "lodash";
 import { Injectable } from "@angular/core";
 import { Observable, of, from } from "rxjs";
-import { map } from "rxjs/operators";
+import { 
+    finalize, 
+    map, 
+    flatMap 
+} from "rxjs/operators";
+import { 
+    ContentPurchaseAccessCodeModelService, 
+    PostPurchaseAccessCode 
+} from "../../model/content/content-purchase-access-code-model.service";
+
 @Injectable()
 export class TokenInstallerService {
     private installing: boolean = false;
 
-    constructor() {
+    constructor(private contentPurchaseAccessCodeModelService: ContentPurchaseAccessCodeModelService) {
     }
 
     reset(): void {
@@ -17,9 +26,19 @@ export class TokenInstallerService {
         this.installing = installing;
     }
 
-
     isInstalling(): boolean {
         return this.installing;
+    }
+
+    purchaseAccessCode(params: PostPurchaseAccessCode): Observable<any> {
+        this.setInstalling(true);
+        return this.contentPurchaseAccessCodeModelService
+            .purchaseAccessCode(params)
+            .pipe(
+                finalize(() => {
+                    this.setInstalling(false);
+                })
+            );
     }
 }
 

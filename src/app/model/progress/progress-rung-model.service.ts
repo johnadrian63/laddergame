@@ -14,18 +14,19 @@ export class ProgressRungModelService {
     postStarted(rungId: number, params: PostProgressRung): Observable<Rung> {
         return this.connectionFactoryService
             .service("progress")
-            .setPath(`rung/${rungId}/started`)
+            .setPath(`rung/${rungId}/start`)
             .post({}, params);
     }
     
     postCompleted(rungId: number, params: PostProgressRung): Observable<Rung> {
         return this.connectionFactoryService
             .service("progress")
-            .setPath(`rung/${rungId}/completed`)
+            .setPath(`rung/${rungId}/complete`)
             .post({}, params);
     }
 }
 
 export class PostProgressRung {
     accountId?: number;
+    tokenId: number;
 }

@@ -1,0 +1,35 @@
+<div>
+    <ng-template [ngIf]="!isInitialized()">
+        <app-loading 
+            [type]="'simple'" 
+            [size]="'sm'"
+            [text]="'Loading token list..'"
+            ></app-loading>
+    </ng-template>
+
+    <ng-template [ngIf]="hasError()">
+        <ng-template [ngIf]="isNotFoundError()">
+            <div class="text-center py-4">You have no available tokens.</div>
+        </ng-template>
+        <ng-template [ngIf]="!isNotFoundError()">
+            <div class="text-center py-4">Service unvailable at the moment. Please try again later.</div>
+        </ng-template>
+    </ng-template>
+    <ng-template [ngIf]="isInitialized() && hasTokens()">
+        <ul class="list-group list-group-flush">
+            <ng-container *ngFor="let token of getTokens()">
+                <li class="list-group-item d-flex justify-content-between align-items-center pr-0 pl-2">
+                    <span class="mr-auto">{{token?.productName}}</span>
+                    <span class="mr-2 bg-danger text-white rounded token-count">
+                        <i class="fas fa-coins text-warning mr-1"></i>
+                        <span class="font-weight-bold">{{token?.quantity - token?.used}}</span>
+                    </span>
+                    <div *ngIf="shouldShowSelector()" class="custom-control custom-radio">
+                        <input type="radio" [attr.id]="getName(token)" class="custom-control-input">
+                        <label (click)="select(token)" class="custom-control-label" [attr.for]="getName(token)">&nbsp;</label>
+                    </div>
+                </li>   
+            </ng-container>
+         </ul>     
+    </ng-template>
+</div>

@@ -9,11 +9,13 @@ import {
     TemplateRef
 } from "@angular/core";
 import { Router } from "@angular/router";
-import { NgbModal, ModalDismissReasons } from "@ng-bootstrap/ng-bootstrap";
+import { NgbModal, NgbModalRef, NgbModalOptions, ModalDismissReasons } from "@ng-bootstrap/ng-bootstrap";
 import { ContentRungModelService } from "../../model/content/content-rung-model.service.ts";
+import { ContentTokenStateService } from "../../model/content/content-token-state.service.ts";
 import { ProgressRungModelService } from "../../model/progress/progress-rung-model.service.ts";
 import { Leg, RungContainer } from "../../shared/rung-generator/rung-util";
 import { Rung, RungLegData } from "../../model/types/rung";
+import { Token } from "../../model/types/token";
 import { STATUS_TRUE } from "../../model/types/flag";
 import { RungViewerAppService } from "./rung-viewer-app.service";
 
@@ -25,15 +27,19 @@ import { RungViewerAppService } from "./rung-viewer-app.service";
     ]
 })
 export class RungViewerAppComponent implements OnInit {
-    @ViewChild("gameResultModal", {static: false}) gameResultModal: NgbModal;
+    @ViewChild("tokenListViewerContent", {static: false}) tokenListViewerContent: NgbModal;
+    @ViewChild("gameResultContent", {static: false}) gameResultModal: NgbModal;
     @Input() rungId: number;
     @Input() hashKey: string;
     @Input() accountId: number;
     private rungLegData: RungLegData;
     private showRung: boolean = true;
+    private tokenListViewerModalRef: NgbModalRef;
+    private currentToken: Token;
     constructor(private rungViewerAppService: RungViewerAppService,
                 private progressRungModelService: ProgressRungModelService,
                 private contentRungModelService: ContentRungModelService,
+                private contentTokenStateService: ContentTokenStateService,
                 private router: Router,
                 private modalService: NgbModal) {
     }
@@ -121,12 +127,35 @@ export class RungViewerAppComponent implements OnInit {
         this.modalService.open(this.gameResultModal);
     }
 
+    openTokenListViewer(): void {
+        this.modalService.open(this.tokenListViewerContent, {
+            centered: true
+        });
+    }
+
+    onSelectToken(token: Token): void {
+        this.currentToken = token;
+        console.log("asdsadsad", this.currentToken);
+    }
+
+    getCurrentToken(): Token {
+        return this.currentToken;
+    }
+
+    getCurrentTokenId(): number {
+        return _.get(this.getCurrentToken(), "tokenId");
+    }
+
     play(): void {
         const params = {
-            accountId: this.getAccountId()
+            accountId: this.getAccountId(),
+            tokenId: this.getCurrentTokenId(),
         };
+        this.modalService.dismissAll();
         this.rungViewerAppService.play(this.getRungId(), params)
             .subscribe(() => {
+                this.contentTokenStateService.initializeTokenList(this.getAccountId())
+                    .subscribe();
                 this.showRung = true;
             });
     }

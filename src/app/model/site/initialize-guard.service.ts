@@ -15,7 +15,7 @@ export class InitializeGuardService implements CanActivate {
 
     canActivate(): Observable<boolean> {
         console.log("initializing guard.");
-        return this.identityService.getAccount()
+        return this.identityService.initialize()
             .pipe(
                 map(() => {
                     return true;

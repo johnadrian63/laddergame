@@ -4,6 +4,7 @@ import { RouterModule } from "@angular/router";
 import { NgbModule } from "@ng-bootstrap/ng-bootstrap";
 import { CommonModule } from "@angular/common";
 import { RungGeneratorModule } from "../rung-generator/rung-generator.module";
+import { TokenListViewerModule } from "../token-list-viewer/token-list-viewer.module";
 import { LoadingModule } from "../loading/loading.module";
 import { RungViewerAppComponent } from "./rung-viewer-app.component";
 import { RungViewerAppService } from "./rung-viewer-app.service";
@@ -16,6 +17,7 @@ import { RungViewerAppService } from "./rung-viewer-app.service";
       RouterModule,
       RungGeneratorModule,
       LoadingModule,
+      TokenListViewerModule,
   ],
   declarations: [
       RungViewerAppComponent

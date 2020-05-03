@@ -43,7 +43,7 @@ export class AppComponent implements OnInit, AfterViewInit {
     }
 
     ngAfterViewInit() { 
-        console.log("ASDASDSDADS ASD ASD 1", this.router.url);
+
     }
 
     open(): void {

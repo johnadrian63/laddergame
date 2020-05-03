@@ -1,5 +1,7 @@
-import { Component, ElementRef, ViewChild, OnDestroy } from "@angular/core";
+import * as _ from "lodash";
+import { Component, ElementRef, ViewChild, Output, OnDestroy, EventEmitter } from "@angular/core";
 import { IdentityService } from "../../model/site/identity.service";
+import { Token } from "../../model/types/token";
 import { TokenInstallerService } from "./token-installer.service";
 @Component({
     selector: "app-token-installer",
@@ -9,6 +11,7 @@ import { TokenInstallerService } from "./token-installer.service";
     ]
 })
 export class TokenInstallerComponent {
+    @Output() onClaimed: EventEmitter<Token> = new EventEmitter<Token>();
     constructor(private identityService: IdentityService,
                 private tokenInstallerService: TokenInstallerService) {
     }
@@ -22,7 +25,14 @@ export class TokenInstallerComponent {
     }
 
     claim(): void {
-        this.tokenInstallerService.setInstalling(true);
+        const params = {
+            accountId: this.identityService.getAccountId(),
+            accessCode: "G6fAupi6uB"
+        };
+        this.tokenInstallerService.purchaseAccessCode(params)
+            .subscribe((token) => {
+                this.onClaimed.emit(token);
+            });
     }
 
     isInstalling(): boolean {

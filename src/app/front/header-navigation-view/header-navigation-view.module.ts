@@ -4,6 +4,7 @@ import { RouterModule } from "@angular/router";
 import { NgbModule } from "@ng-bootstrap/ng-bootstrap";
 import { AuthenticationAppModule } from "../../shared/authentication-app/authentication-app.module";
 import { TokenInstallerModule } from "../../shared/token-installer/token-installer.module";
+import { TokenListViewerModule } from "../../shared/token-list-viewer/token-list-viewer.module";
 import { HeaderNavigationViewComponent } from "./header-navigation-view.component";
 @NgModule({
     declarations: [
@@ -15,6 +16,7 @@ import { HeaderNavigationViewComponent } from "./header-navigation-view.componen
         RouterModule,
         AuthenticationAppModule,
         TokenInstallerModule,
+        TokenListViewerModule,
     ],
     exports: [
         HeaderNavigationViewComponent

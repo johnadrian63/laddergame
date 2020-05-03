@@ -1,8 +1,11 @@
 import * as _ from "lodash";
-import { Component, ElementRef, ViewChild, OnInit } from "@angular/core";
+import { Component, ElementRef, ViewChild, OnInit, OnDestroy } from "@angular/core";
+import { finalize, map, take } from "rxjs/operators";
 import { Router, ActivatedRoute, NavigationEnd, RouterEvent } from "@angular/router";
-import { NgbModal, NgbModalOptions, ModalDismissReasons } from "@ng-bootstrap/ng-bootstrap";
+import { NgbModal, NgbModalRef, NgbModalOptions, ModalDismissReasons } from "@ng-bootstrap/ng-bootstrap";
 import { ContentRungModelService } from "../../model/content/content-rung-model.service";
+import { ContentTokenStateService } from "../../model/content/content-token-state.service";
+import { ContentPurchaseTokenModelService } from "../../model/content/content-purchase-token-model.service";
 import { IdentityService } from "../../model/site/identity.service";
 import { IdentityAccount } from "../../model/types/identity-account";
 import { isRoute, PLAY_VIEW_ROUTE } from "../../route";
@@ -15,14 +18,21 @@ import { AuthenticationAppService } from "../../shared/authentication-app/authen
         "./header-navigation-view.component.scss"
     ]
 })
-export class HeaderNavigationViewComponent implements OnInit {
+export class HeaderNavigationViewComponent implements OnInit, OnDestroy {
     @ViewChild("authenticationAppContent", {static: false}) authenticationAppContent: NgbModal;
     @ViewChild("claimTokenContent", {static: false}) claimTokenContent: NgbModal;
+    @ViewChild("tokenListViewerContent", {static: false}) tokenListViewerContent: NgbModal;
     private navCanvasOpen: boolean = false;
     private authType = AuthenticationAppService.AUTH_TYPE_LOGIN;
+    private authenticationModalRef: NgbModalRef;
+    private claimTokenModalRef: NgbModalRef;
+    private tokenListViewerModalRef: NgbModalRef;
     constructor(private modalService: NgbModal,
                 private identityService: IdentityService,
                 private contentRungModelService: ContentRungModelService,
+                private contentPurchaseTokenModelService: ContentPurchaseTokenModelService,
+                private contentTokenStateService: ContentTokenStateService,
+                private authenticationAppService: AuthenticationAppService,
                 private route: ActivatedRoute,
                 private router: Router) {
     }
@@ -32,10 +42,46 @@ export class HeaderNavigationViewComponent implements OnInit {
         this.initializeSubscribers();
     }
 
+    ngOnDestroy() {
+    }
+
     private initialize(): void {
+    }
+    
+    private initializeIdentityCalls(): void {
+        if (!this.identityService.hasIdentity()) {
+            return;
+        }
+
+        this.initializeTokens();
+    }
+
+    private initializeTokens(): void {
+        this.contentTokenStateService
+            .initializeTokenList(this.getAccountId())
+            .subscribe((tokenList) => {
+                console.log("tokenList", tokenList);
+            });
     }
 
     private initializeSubscribers(): void {
+        this.identityService
+            .getObservable(IdentityService.EVENT_IDENTITY_UPDATE)
+            .subscribe((identity) => {
+                this.initializeIdentityCalls();
+            });
+    }
+
+    hasToken(): boolean {
+        return this.contentTokenStateService.hasToken();
+    }
+
+    getTotalRemainingTokens(): number {
+        return this.contentTokenStateService.getTotalRemainingTokens();
+    }
+
+    isIinitializedTokenList(): boolean {
+        return this.contentTokenStateService.isInitialize();
     }
 
     hasIdentity(): boolean {
@@ -48,6 +94,10 @@ export class HeaderNavigationViewComponent implements OnInit {
 
     getFirstName(): string {
         return this.identityService.getFirstName();
+    }
+
+    getAccountId(): number {
+        return this.identityService.getAccountId();
     }
 
     toggle(): void {
@@ -83,6 +133,10 @@ export class HeaderNavigationViewComponent implements OnInit {
         return this.authType;
     }
 
+    isAuthTypeRegister(): boolean {
+        return this.getAuthType() == AuthenticationAppService.AUTH_TYPE_REGISTER;
+    }
+
     openLogin(): void {
         this.setAuthType(AuthenticationAppService.AUTH_TYPE_LOGIN);
         this.openAuthenticationApp();
@@ -91,17 +145,48 @@ export class HeaderNavigationViewComponent implements OnInit {
     openRegister(): void {
         this.setAuthType(AuthenticationAppService.AUTH_TYPE_REGISTER);
         this.openAuthenticationApp();
-        this
     }
 
     openAuthenticationApp(): void {
-        this.modalService.open(this.authenticationAppContent);
+        this.authenticationModalRef = this.modalService.open(this.authenticationAppContent);
     }
 
-    claimToken(): void {
-        this.modalService.open(this.claimTokenContent, {
+    openClaimToken(): void {
+        this.claimTokenModalRef = this.modalService.open(this.claimTokenContent, {
             centered: true
         });
+    }
+
+    openTokenListViewer(): void {
+        this.tokenListViewerModalRef = this.modalService.open(this.tokenListViewerContent, {
+            centered: true
+        });
+    }
+
+    onClaimed(): void {
+        this.initializeTokens();
+        this.closeClaimTokenModal();
+    }
+
+    closeAuthenticationModal(): void {
+        if (!this.authenticationModalRef) {
+            return;
+        }
+        this.authenticationModalRef.close();
+    }
+
+    closeClaimTokenModal(): void {
+        if (!this.claimTokenModalRef) {
+            return;
+        }
+        this.claimTokenModalRef.close();
+    }
+
+    closeTokenListViewerModal(): void {
+        if (!this.tokenListViewerModalRef) {
+            return;
+        }
+        this.tokenListViewerModalRef.close();
     }
 
     logout(): void {
@@ -116,12 +201,18 @@ export class HeaderNavigationViewComponent implements OnInit {
         console.log("AUTHENTICATED", authenticated);
         this.identityService.deleteCache();
         this.contentRungModelService.deleteCache();
+        this.contentPurchaseTokenModelService.deleteCache();
         if (!authenticated) {
             return;
         }
-
+        
+        if (this.authenticationAppService.isAuthTypeRegister()) {
+            this.openClaimToken();
+        }
+        this.closeAuthenticationModal();
+        this.identityService.initialize()
+            .subscribe();
         this.router.navigate(["/play/list"]);
-        this.modalService.dismissAll();
     }
 }
 
