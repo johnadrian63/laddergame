@@ -57,11 +57,14 @@ export class HeaderNavigationViewComponent implements OnInit, OnDestroy {
     }
 
     private initializeTokens(): void {
+        const params = {
+            accountId: this.getAccountId()
+        };
         this.contentTokenStateService
-            .initializeTokenList(this.getAccountId())
-            .subscribe((tokenList) => {
-                console.log("tokenList", tokenList);
+            .initializeTokenListHistoryCount(params)
+            .subscribe((tokenListHistoryCount) => {
             });
+
     }
 
     private initializeSubscribers(): void {
@@ -80,10 +83,6 @@ export class HeaderNavigationViewComponent implements OnInit, OnDestroy {
         return this.contentTokenStateService.getTotalRemainingTokens();
     }
 
-    isIinitializedTokenList(): boolean {
-        return this.contentTokenStateService.isInitialize();
-    }
-
     hasIdentity(): boolean {
         return this.identityService.hasIdentity();
     }
@@ -98,6 +97,10 @@ export class HeaderNavigationViewComponent implements OnInit, OnDestroy {
 
     getAccountId(): number {
         return this.identityService.getAccountId();
+    }
+
+    isTokenListHistoryCountInitialized(): boolean {
+        return this.contentTokenStateService.isTokenListHistoryCountInitialized();
     }
 
     toggle(): void {

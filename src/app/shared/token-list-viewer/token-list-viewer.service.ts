@@ -17,7 +17,10 @@ export class TokenListViewerService {
     initialize(accountId: number): Observable<Token[]> {
         this.setInitalize(false);
         this.setError(undefined);
-        return this.contentTokenStateService.initializeTokenList(accountId)
+        const params = {
+            accountId: accountId
+        };
+        return this.contentTokenStateService.initializeTokenList(params)
             .pipe(
                 finalize(() => {
                     this.setInitalize(true);
@@ -63,6 +66,12 @@ export class TokenListViewerService {
 
     isInitialized(): boolean {
         return this.initialized;
+    }
+
+    reset(): void {
+        this.initialized = false;
+        this.tokens = [];
+        this.error = undefined;
     }
 
 }

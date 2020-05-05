@@ -5,7 +5,6 @@ import { Observable, of, from, throwError } from "rxjs";
 import { map, finalize, catchError } from "rxjs/operators";
 import { NOT_FOUND } from "http-status-codes";
 import { ContentRungModelService } from "../../model/content/content-rung-model.service.ts";
-import { ContentPurchaseTokenModelService } from "../../model/content/content-purchase-token-model.service.ts";
 import { ProgressRungModelService, PostProgressRung } from "../../model/progress/progress-rung-model.service.ts";
 import { Leg, RungContainer } from "../../shared/rung-generator/rung-util";
 import { Rung, RungLegData } from "../../model/types/rung";
@@ -17,7 +16,6 @@ export class RungViewerAppService {
     private error: HttpErrorResponse;
 
     constructor(private contentRungModelService: ContentRungModelService,
-                private contentPurchaseTokenModelService: ContentPurchaseTokenModelService,
                 private progressRungModelService: ProgressRungModelService) {
 
     }
@@ -92,7 +90,6 @@ export class RungViewerAppService {
 
     play(rungId: number, params: PostProgressRung): Observable<Rung> {
         this.setStarting(true);
-        this.contentPurchaseTokenModelService.deleteCache();
         return this.progressRungModelService.postStarted(rungId, params)
             .pipe(
                 finalize(() => {

@@ -30,7 +30,7 @@
                     [class.border-top-0]="i == 0">
                     <div>
                         <span class="row-num mr-2">{{ getItemNumber(i + 1) }}</span>
-                        <span class="item-description font-weight-bold">{{item?.description}}</span>
+                        <span routerLink="/play/view/{{item?.hashKey}}" class="item-description font-weight-bold">{{item?.description}}</span>
                     </div>
                     <div class="ml-auto mx-3">
                         <app-game-status-badge [rung]="item"></app-game-status-badge>
@@ -61,7 +61,10 @@
     
     <ng-template [ngIf]="isInitialized() && isErrorEmpty()">
         <div class="d-flex flex-column justify-content-center align-items-center w-100 py-2 h-100">
-            <span class="d-block">No records found.</span>
+            <div class="d-flex justify-content-center flex-row">
+                <span class="mx-1">No records found.</span>
+                <a routerLink="/setup/new" class="mx-1">Create new game?</a>
+            </div>
             <a routerLink="/play/list">Go back</a>
         </div>
     </ng-template> 

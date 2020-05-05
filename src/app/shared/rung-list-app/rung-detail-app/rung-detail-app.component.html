@@ -65,7 +65,7 @@
         </div>
         <div class="text-center mb-5">
             <span routerLink="/play/view/{{getHashKey()}}" class="btn-app rounded-0 py-2 px-3 cursor-pointer mx-1">View Ladder</span>
-            <span routerLink="/setup/edit/{{getHashKey()}}" class="btn-app rounded-0 py-2 px-3 cursor-pointer mx-1">Edit game</span>
+            <span *ngIf="!isStarted()" routerLink="/setup/edit/{{getHashKey()}}" class="btn-app rounded-0 py-2 px-3 cursor-pointer mx-1">Edit game</span>
         </div>
     </ng-template>
 </div>

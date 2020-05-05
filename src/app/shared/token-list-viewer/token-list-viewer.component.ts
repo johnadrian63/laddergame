@@ -30,13 +30,12 @@ export class TokenListViewerComponent implements OnInit, OnDestroy {
     }
 
     ngOnDestroy() {
-
+        this.tokenListViewerService.reset();
     }
 
     private initialize(): void {
         this.tokenListViewerService.initialize(this.getAccountId())
             .subscribe(() => {
-                console.log("ASDSAD", this.tokenListViewerService.getTokens());
             });
             
     }

@@ -4,31 +4,52 @@ import { Observable, of } from "rxjs";
 import { map, finalize } from "rxjs/operators";
 import { Token } from "../types/token";
 import { ConnectionFactoryService } from "../../core/connection/connection-factory.service";
-import { ContentPurchaseTokenModelService } from "./content-purchase-token-model.service";
+import { 
+    ContentPurchaseTokenModelService,
+    GetTokenListParams, 
+    TokenListHistoryCount,
+    GetTokenListHistoryCountParams
+ } from "./content-purchase-token-model.service";
 
 @Injectable({
     providedIn: "root"
 })
 export class ContentTokenStateService {
     private tokens: Token[];
-    private totalToken: number = 0;
     private tokenCount: TokenCount;
-    private initialized: boolean = false;
+    private tokenListHistoryCount: TokenListHistoryCount;
+    private tokenListInitialized: boolean = false;
+    private tokenListHistoryCountInitialized: boolean = false;
     constructor(private contentPurchaseTokenModelService: ContentPurchaseTokenModelService) {
     }
 
-    initializeTokenList(accountId: number): Observable<Token[]> {
+    initializeTokenList(params: GetTokenListParams): Observable<Token[]> {
         this.tokens = undefined;
-        this.setInitialize(false);
-        return this.contentPurchaseTokenModelService.getTokenList(accountId)
+        this.setTokenListInitialize(false);
+        return this.contentPurchaseTokenModelService.getTokenList(params)
             .pipe(
                 finalize(() => {
-                    this.setInitialize(true);
+                    this.setTokenListInitialize(true);
                 }),
                 map((tokens: Token[]) => {
                     this.tokens = tokens;
                     this.tokenCount = this.extractTokenCount(tokens);
                     return tokens;
+                })
+            );
+    }
+
+    initializeTokenListHistoryCount(params: GetTokenListHistoryCountParams): Observable<TokenListHistoryCount> {
+        this.setTokenListHistoryCountInitialize(false);
+        return this.contentPurchaseTokenModelService
+            .geTokenListHistoryCount(params)
+            .pipe(
+                finalize(() => {
+                    this.setTokenListHistoryCountInitialize(true);
+                }),
+                map((tokenListHistoryCount) => {
+                    this.tokenListHistoryCount = tokenListHistoryCount;
+                    return tokenListHistoryCount;
                 })
             );
     }
@@ -41,6 +62,15 @@ export class ContentTokenStateService {
             acc.used = totalQuantity - totalUsed;
             return acc;
         }, new TokenCount());
+    }
+
+    reset(): void {
+        this.tokens = [];
+        this.tokenCount = undefined;
+        this.tokenListHistoryCount = undefined;
+        this.tokenListInitialized = false;
+        this.tokenListHistoryCountInitialized = false;
+        this.contentPurchaseTokenModelService.deleteCache();
     }
 
     getLatestToken(): Token {
@@ -56,12 +86,24 @@ export class ContentTokenStateService {
         return _.get(this.getLatestToken(), "tokenId");
     }
 
-    setInitialize(initialized: boolean): void {
-        this.initialized = initialized;
+    setTokenListInitialize(initialized: boolean): void {
+        this.tokenListInitialized = initialized;
     }
 
-    isInitialize(): boolean {
-        return this.initialized;
+    isTokenListInitialized(): boolean {
+        return this.tokenListInitialized;
+    }
+
+    setTokenListHistoryCountInitialize(initialized: boolean): void {
+        this.tokenListHistoryCountInitialized = initialized;
+    }
+
+    isTokenListHistoryCountInitialized(): boolean {
+        return this.tokenListHistoryCountInitialized;
+    }
+
+    getTokenListHistoryCount(): TokenListHistoryCount {
+        return this.tokenListHistoryCount;
     }
 
     getTokens(): Token[] {
@@ -69,20 +111,29 @@ export class ContentTokenStateService {
     }
     
     getTotalTokens(): number {
-        return _.get(this.getTokenCount(), "total");
+        return _.get(this.getTokenListHistoryCount(), "total", 0);
+    }
+
+    getUsedTokens(): number {
+        return _.get(this.getTokenListHistoryCount(), "used", 0);
     }
 
     getTotalRemainingTokens(): number {
-        return _.get(this.getTokenCount(), "used");
+        return this.getTotalTokens() - this.getUsedTokens();
     }
 
     getTokenCount(): TokenCount {
         return this.tokenCount;
     }
 
+    hasAvailableTokens(): boolean {
+        return this.getTotalRemainingTokens() > 0;
+    }
+
     hasToken(): boolean {
         return this.getTotalTokens() > 0;
     }
+
 }
 
 export class TokenCount {

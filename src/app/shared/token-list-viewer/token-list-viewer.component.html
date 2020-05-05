@@ -9,7 +9,7 @@
 
     <ng-template [ngIf]="hasError()">
         <ng-template [ngIf]="isNotFoundError()">
-            <div class="text-center py-4">You have no available tokens.</div>
+            <div class="text-center py-4">You have no tokens available.</div>
         </ng-template>
         <ng-template [ngIf]="!isNotFoundError()">
             <div class="text-center py-4">Service unvailable at the moment. Please try again later.</div>

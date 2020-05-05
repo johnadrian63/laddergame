@@ -29,12 +29,14 @@ import { RungViewerAppService } from "./rung-viewer-app.service";
 export class RungViewerAppComponent implements OnInit {
     @ViewChild("tokenListViewerContent", {static: false}) tokenListViewerContent: NgbModal;
     @ViewChild("gameResultContent", {static: false}) gameResultModal: NgbModal;
+    @ViewChild("buyWallContent", {static: false}) buyWallContent: NgbModal;
     @Input() rungId: number;
     @Input() hashKey: string;
     @Input() accountId: number;
     private rungLegData: RungLegData;
     private showRung: boolean = true;
     private tokenListViewerModalRef: NgbModalRef;
+    private buyWallModalRef: NgbModalRef;
     private currentToken: Token;
     constructor(private rungViewerAppService: RungViewerAppService,
                 private progressRungModelService: ProgressRungModelService,
@@ -128,8 +130,20 @@ export class RungViewerAppComponent implements OnInit {
     }
 
     openTokenListViewer(): void {
+        if (!this.contentTokenStateService.hasAvailableTokens()) {
+            this.openBuyWall();
+            return;
+        }
+
         this.modalService.open(this.tokenListViewerContent, {
             centered: true
+        });
+    }
+
+    openBuyWall(): void {
+        this.modalService.open(this.buyWallContent, {
+            centered: true,
+            size: "xs"
         });
     }
 
@@ -154,8 +168,11 @@ export class RungViewerAppComponent implements OnInit {
         this.modalService.dismissAll();
         this.rungViewerAppService.play(this.getRungId(), params)
             .subscribe(() => {
-                this.contentTokenStateService.initializeTokenList(this.getAccountId())
-                    .subscribe();
+                this.contentTokenStateService.reset();
+                this.contentTokenStateService.initializeTokenListHistoryCount({
+                    accountId: this.getAccountId()
+                })
+                .subscribe();
                 this.showRung = true;
             });
     }

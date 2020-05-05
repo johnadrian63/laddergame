@@ -2,6 +2,7 @@ import * as _ from "lodash";
 import { Component, ElementRef, ViewChild, Input, OnInit, OnDestroy } from "@angular/core";
 import { finalize } from "rxjs/operators";
 import { Rung, RungLegData, LegRungMatch } from "../../../model/types/rung";
+import { STATUS_TRUE } from "../../../model/types/flag";
 import { RungListAppService } from "../rung-list-app.service";
 import { 
     ContentRungModelService, 
@@ -58,6 +59,10 @@ export class RungDetailAppComponent implements OnInit, OnDestroy {
 
     getLegs(): LegRungMatch[] {
         return _.get(this.rungLegData, "legs", []);
+    }
+
+    isStarted(): boolean {
+        return _.get(this.getRung(), "started") == STATUS_TRUE;
     }
 
     ngOnDestroy() {

@@ -46,11 +46,11 @@
                     <span>Buy Token</span>
                 </span>
             </li>
-            <ng-template [ngIf]="isInitialized() && hasIdentity() && !hasToken()">
+            <ng-template [ngIf]="isInitialized() && hasIdentity() && !hasToken() && isTokenListHistoryCountInitialized()">
             <li class="nav-item d-flex align-items-center">
                 <span (click)="openClaimToken()" class="claim-link rounded px-2 py-1 bg-danger" routerLinkActive="active">
                     <i class="fa fa-trophy mr-2 text-warning"></i>
-                    <span>Claim Now!</span>
+                    <span>Free Tokens!</span>
                 </span>
             </li>
             </ng-template>
@@ -103,7 +103,7 @@
 <ng-template #tokenListViewerContent>
     <div class="modal-header py-2 border-0 token-list-viewer-header">
         <h5 class="mb-0 py-0">Token list</h5>
-    </div>
+    </div>    
     <div class="modal-body px-1">
         <app-token-list-viewer [accountId]="getAccountId()"></app-token-list-viewer>
     </div>

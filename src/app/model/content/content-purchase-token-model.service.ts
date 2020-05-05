@@ -11,34 +11,59 @@ import { StorageCache } from "../../core/cache/storage-cache";
 })
 export class ContentPurchaseTokenModelService {
     private tokenListCache = new StorageCache<Token[]>("ContentPurchaseTokenModelService");
+    private tokenListHistoryCountCache = new StorageCache<TokenListHistoryCount>("ContentPurchaseTokenModelService");
     constructor(private connectionFactoryService: ConnectionFactoryService) {
     }
 
-    getTokenList(accountId: number, 
+    getTokenList(params: GetTokenListParams, 
         refresh: boolean = false, 
         expiration: number = ConnectionFactoryService.CACHE_LIFETIME.content): Observable<Token[]> {
-        let cacheKey = {
-            accountId: accountId
-        };
-        return this.tokenListCache.getCache(cacheKey, () => {
-            return this.getRawTokenList(accountId);
+        return this.tokenListCache.getCache(params, () => {
+            return this.getRawTokenList(params);
         }, expiration, refresh);
     }
 
-    getRawTokenList(accountId: number): Observable<Token[]> {
+    getRawTokenList(params: GetTokenListParams): Observable<Token[]> {
         return this.connectionFactoryService
             .service("content")
-            .setPath(`purchase/token/list/${accountId}`)
-            .get({});
+            .setPath(`purchase/token/list`)
+            .get(params);
     }
+    
+    geTokenListHistoryCount(params: GetTokenListHistoryCountParams, 
+        refresh: boolean = false, 
+        expiration: number = ConnectionFactoryService.CACHE_LIFETIME.content): Observable<TokenListHistoryCount> {
+        const cacheKey = _.assign({}, {
+            key: "listHistoryCount"
+        }, params);
+        return this.tokenListHistoryCountCache.getCache(cacheKey, () => {
+            return this.getRawTokenListHistoryCount(params);
+        }, expiration, refresh);
+    }
+
+    getRawTokenListHistoryCount(params: GetTokenListHistoryCountParams): Observable<TokenListHistoryCount> {
+        return this.connectionFactoryService
+            .service("content")
+            .setPath(`purchase/token/list/history/count`)
+            .get(params);
+    }
+
     
     deleteCache(): void {
         this.tokenListCache.destroy();
+        this.tokenListHistoryCountCache.destroy();
     }
 }
 
-export class PostPurchaseAccessCode {
-    accountId?: number;
-    accessCode?: string;
+export class GetTokenListParams {
+    accountId: number;
+}
+
+export class GetTokenListHistoryCountParams extends GetTokenListParams {
+}
+
+export class TokenListHistoryCount {
+    total: number;
+    used: number;
 }
 

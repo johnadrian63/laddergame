@@ -72,6 +72,9 @@
 </ng-template>
 
 <ng-template #tokenListViewerContent>
+    <div class="modal-header py-3 border-0 token-list-viewer-header">
+        <h5 class="mb-0 py-0">Select token you want to use:</h5>
+    </div>
     <div class="modal-body px-1">
         <div class="p-1 mb-2 mx-2 p-2 play-note">
             <span class="font-weight-bold">Note:</span> Once you click the Play button, you cannot not be able to edit this game anymore.
@@ -82,8 +85,15 @@
             (onSelect)="onSelectToken($event)"></app-token-list-viewer>
     </div>
     <div class="modal-footer d-flex justify-content-center">
-        <span (click)="play()" class="btn btn-app btn-play font-weight-bold">
-            <i class="fas fa-play"></i> Play</span>
+        <button (click)="play()" class="btn btn-app btn-play font-weight-bold">
+            <i class="fas fa-play"></i> Play</button>
+    </div>
+</ng-template>
+
+
+<ng-template #buyWallContent>
+    <div class="modal-body pt-5 pb-4">
+        <app-buy-wall></app-buy-wall>
     </div>
 </ng-template>
 

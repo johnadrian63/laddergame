@@ -6,6 +6,7 @@
     outline: 0;
     &:disabled {
         cursor: default;
+        color: red;
     }
 }
 

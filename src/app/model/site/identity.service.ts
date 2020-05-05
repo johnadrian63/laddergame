@@ -7,6 +7,7 @@ import { IdentityAccount } from "../types/identity-account";
 import { ConnectionFactoryService } from "../../core/connection/connection-factory.service";
 import { IdentityAccountModelService } from "../identity/identity-account-model.service";
 import { ContentRungModelService } from "../content/content-rung-model.service";
+import { ContentTokenStateService } from "../content/content-token-state.service";
 import { Emitter } from "../../core/emitter/emitter";
 import { MemoryCache } from "../../core/cache/memory-cache";
 // import { CacheCollection } from "../../core/cache/cache-collection";
@@ -23,6 +24,7 @@ export class IdentityService {
 
     constructor(private ConnectionFactoryService: ConnectionFactoryService,
                 private identityAccountModelService: IdentityAccountModelService,
+                private contentTokenStateService: ContentTokenStateService,
                 private contentRungModelService: ContentRungModelService,
                 private cookieService: CookieService) {
     }
@@ -98,14 +100,19 @@ export class IdentityService {
     }
 
     logout(): Observable<any> {
+        this.identityAccount = undefined;
+        this.contentRungModelService.deleteCache();
+        this.contentTokenStateService.reset();
         return this.identityAccountModelService
             .logout()
-            .pipe(map((response) => {
-                this.identityAccount = undefined;
-                this.contentRungModelService.deleteCache();
-                this.cookieService.delete("accessToken");
-                return response;
-            }));
+            .pipe(
+                map((response) => {
+                    return response;
+                }),
+                finalize(() => {
+                    this.cookieService.delete("accessToken");
+                })
+            );
     }
 
     deleteCache(): void {
