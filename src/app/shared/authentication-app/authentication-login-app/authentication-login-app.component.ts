@@ -4,7 +4,6 @@ import { Validators, FormGroup, FormControl, FormBuilder } from "@angular/forms"
 import { finalize, map } from "rxjs/operators";
 import { CookieService } from "ngx-cookie-service";
 import { AuthenticationAppService } from "../authentication-app.service";
-import { AuthenticationLoginResponse } from "../authentication-adapter/authentication-response";
 import { AuthenticationAdapterService } from "../authentication-adapter/authentication-adapter.service";
 import { ConnectionFactoryService } from "../../../core/connection/connection-factory.service";
 @Component({

@@ -3,7 +3,6 @@ import { Router, CanActivate } from "@angular/router";
 import { Observable, of, throwError } from "rxjs";
 import { map, catchError } from "rxjs/operators";
 import { IdentityService } from "./identity.service";
-import { IdentityAccount } from "../../model/types/identity-account";
 
 @Injectable({
     providedIn: "root"

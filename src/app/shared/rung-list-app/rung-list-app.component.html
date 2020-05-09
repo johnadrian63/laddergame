@@ -1,7 +1,7 @@
 <div class="d-flex flex-column h-100">
     <h4 class="sticky-top bg-white mb-3"><i class="fas fa-table"></i> Game List</h4>
-    <div *ngIf="!isInitialized() || isLoadingGet()">
-        <div class="d-flex justify-content-center align-items-center w-100">
+    <div *ngIf="!isInitialized() || isLoadingGet()" class="loader-wrapper">
+        <div class="d-flex justify-content-center align-items-center w-100 h-100">
             <app-loading [type]="'simple'" [size]="'sm'"></app-loading>
         </div>
     </div>

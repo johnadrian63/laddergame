@@ -5,7 +5,7 @@
             <div class="loader-border rounded-circle d-flex justify-content-center p-2">
                 <span class="spinner-border spinner-border-sm lg-spinner text-info loader-lg"></span>
             </div>
-            <span *ngIf="getText()" class="mt-2">{{getText()}}</span>
+            <span *ngIf="getText()" class="mt-2 bg-info text-white px-2 rounded">{{getText()}}</span>
         </div>
     </div>    
 </ng-template>
@@ -15,6 +15,6 @@
         <div class="loader-border rounded-circle d-flex justify-content-center p-2">
             <span class="spinner-border spinner-border-sm lg-spinner text-info"></span>
         </div>    
-        <span *ngIf="getText()" class="mt-2">{{getText()}}</span>
+        <span *ngIf="getText()" class="mt-2 bg-info text-white px-2 rounded">{{getText()}}</span>
     </div>
 </ng-template>

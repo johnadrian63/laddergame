@@ -3,9 +3,10 @@ import { Component, ElementRef, ViewChild, Output, EventEmitter } from "@angular
 import { Validators, FormGroup, FormControl, FormBuilder } from "@angular/forms";
 import { finalize, flatMap } from "rxjs/operators";
 import { AuthenticationAdapterService } from "../authentication-adapter/authentication-adapter.service";
-import { AuthenticationErrorResponse } from "../authentication-adapter/authentication-response";
 import { AuthenticationAppService } from "../authentication-app.service";
 import { matchValueValidator } from "../../../core/utilities/validator/match-value-validator";
+import { Account } from "../../../model/types/account";
+import { ErrorList } from "../../../model/types/error-list";
 import { EMAIL_EXISTS } from "../../../core/constant/error-key";
 
 @Component({
@@ -24,8 +25,8 @@ export class AuthenticationRegisterAppComponent {
     email = new FormControl();
     password = new FormControl();
     passwordConfirm = new FormControl();
-
-    private error: AuthenticationErrorResponse;
+ 
+    private error: ErrorList[];
     constructor(private authenticationAppService: AuthenticationAppService,
                 private authenticationAdapterService: AuthenticationAdapterService,
                 private formBuilder: FormBuilder) {
@@ -122,12 +123,12 @@ export class AuthenticationRegisterAppComponent {
             });
     }
 
-    private setError(error): void {
+    private setError(error: ErrorList[]): void {
         this.error = error;
         console.log("ERRORS");
     }
 
-    getErrors(): AuthenticationErrorResponse {
+    getErrors(): ErrorList[] {
         return this.error;
     }
 

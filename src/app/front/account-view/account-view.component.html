@@ -1,18 +1,19 @@
 <div class="container">
     <div class="row">
-        <div class="col-lg-6 offset-lg-3 py-3 col-sm-12">
+        <div class="col-lg-8 offset-lg-2 py-3 col-sm-12">
             <nav>
                 <div class="nav nav-tabs">
-                    <a class="nav-item nav-link active">Account</a>
-                    <a class="nav-item nav-link">Purchase</a>
-                    <a class="nav-item nav-link">Security</a>
+                    <a routerLink="/account/detail" 
+                        routerLinkActive="active"
+                        class="nav-item nav-link">Account</a>
+                    <a routerLink="/account/purchase"
+                        routerLinkActive="active"
+                        class="nav-item nav-link">Purchase</a>
                 </div>
-              </nav>
-              <div class="tab-content">
-                    <div class="tab-pane fade show">...</div>
-                    <div class="tab-pane fade">...</div>
-                    <div class="tab-pane fade">...</div>
-              </div>
+            </nav>
+            <div class="tab-content py-4 px-3">
+                <router-outlet></router-outlet>
+            </div>
         </div>
     </div>
 </div>

@@ -1,4 +1,9 @@
-.pick-color[readonly] {
-  background: #fff;
-  cursor: pointer;
+@import "../../../assets/scss/common/mixin.scss";
+.nav-item:not(.active) {
+  @include cursor-pointer();
+}
+
+.tab-content {
+  border: 1px solid transparent;
+  border-color: #fff #dee2e6  #dee2e6 #dee2e6;
 }

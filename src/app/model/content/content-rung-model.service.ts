@@ -2,7 +2,6 @@ import * as _ from "lodash";
 import { Injectable } from "@angular/core";
 import { Observable, of, forkJoin } from "rxjs";
 import { flatMap, map } from "rxjs/operators";
-import { IdentityAccount } from "../types/identity-account";
 import { Rung, LegRungMatch, RungLegData } from "../types/rung";
 import { ConnectionFactoryService } from "../../core/connection/connection-factory.service";
 import { StorageCache } from "../../core/cache/storage-cache";

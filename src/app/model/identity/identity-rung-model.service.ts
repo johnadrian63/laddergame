@@ -1,6 +1,5 @@
 import { Injectable } from "@angular/core";
 import { Observable, of } from "rxjs";
-import { IdentityAccount } from "../types/identity-account";
 import { Rung, LegRungMatch } from "../types/rung";
 import { ConnectionFactoryService } from "../../core/connection/connection-factory.service";
 

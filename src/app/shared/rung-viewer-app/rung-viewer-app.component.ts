@@ -6,6 +6,7 @@ import {
     ViewChild, 
     Input,
     OnInit,
+    OnDestroy,
     TemplateRef
 } from "@angular/core";
 import { Router } from "@angular/router";
@@ -26,7 +27,7 @@ import { RungViewerAppService } from "./rung-viewer-app.service";
         "./rung-viewer-app.component.scss"
     ]
 })
-export class RungViewerAppComponent implements OnInit {
+export class RungViewerAppComponent implements OnInit, OnDestroy {
     @ViewChild("tokenListViewerContent", {static: false}) tokenListViewerContent: NgbModal;
     @ViewChild("gameResultContent", {static: false}) gameResultModal: NgbModal;
     @ViewChild("buyWallContent", {static: false}) buyWallContent: NgbModal;
@@ -50,10 +51,13 @@ export class RungViewerAppComponent implements OnInit {
         this.initialize();
     }
 
+    ngOnDestroy() {
+
+    }
+
     private initialize(): void {
         this.rungViewerAppService.getData(this.getHashKey())
             .subscribe(() => {
-                this.showRung = this.isCompleted() || this.isStarted();
             });
     }
 
@@ -82,19 +86,27 @@ export class RungViewerAppComponent implements OnInit {
     }
 
     getRung(): Rung {
-        return _.get(this.getRungLegData(), "rung");
+        return this.rungViewerAppService.getRung();
     }
 
     getRungId(): number {
-        return _.get(this.getRung(), "rungId");
+        return this.rungViewerAppService.getRungId();
     }
 
     getRungNodes(): RungContainer[] {
-        return _.get(this.getRung(), "rungNodes");
+        return this.rungViewerAppService.getRungNodes();
     }
     
     getLegs(): Leg[] {
-        return _.get(this.getRungLegData(), "legs", []);
+        return this.rungViewerAppService.getLegs();
+    }
+
+    isStarted(): boolean {
+        return this.rungViewerAppService.isStarted();
+    }
+
+    isCompleted(): boolean {
+        return this.rungViewerAppService.isCompleted();
     }
 
     getHashKey(): string {
@@ -105,20 +117,16 @@ export class RungViewerAppComponent implements OnInit {
         return this.accountId;
     }
 
-    isStarted(): boolean {
-        return this.getRung().completed != STATUS_TRUE && this.getRung().started == STATUS_TRUE;
-    }
-
-    isCompleted(): boolean {
-        return this.getRung().completed == STATUS_TRUE;
-    }
-
     shouldShowRung(): boolean {
         return this.showRung;
     }
 
     hasAccountId(): boolean {
         return !_.isUndefined(this.accountId);
+    }
+
+    isPlayed(): boolean {
+        return this.rungViewerAppService.isPlayed();
     }
 
     goBack(): void {
@@ -130,11 +138,6 @@ export class RungViewerAppComponent implements OnInit {
     }
 
     openTokenListViewer(): void {
-        if (!this.contentTokenStateService.hasAvailableTokens()) {
-            this.openBuyWall();
-            return;
-        }
-
         this.modalService.open(this.tokenListViewerContent, {
             centered: true
         });
@@ -149,7 +152,6 @@ export class RungViewerAppComponent implements OnInit {
 
     onSelectToken(token: Token): void {
         this.currentToken = token;
-        console.log("asdsadsad", this.currentToken);
     }
 
     getCurrentToken(): Token {
@@ -160,7 +162,21 @@ export class RungViewerAppComponent implements OnInit {
         return _.get(this.getCurrentToken(), "tokenId");
     }
 
-    play(): void {
+    onPlay(): void {
+        if (!this.contentTokenStateService.hasAvailableTokens()
+            && !this.isPlayed()) {
+            this.openBuyWall();
+            return;
+        }
+        
+        if (!this.isPlayed()) {
+            this.openTokenListViewer();
+            return;
+        }
+        this.play();
+    }
+
+    play(): void {        
         const params = {
             accountId: this.getAccountId(),
             tokenId: this.getCurrentTokenId(),
@@ -173,7 +189,6 @@ export class RungViewerAppComponent implements OnInit {
                     accountId: this.getAccountId()
                 })
                 .subscribe();
-                this.showRung = true;
             });
     }
 }

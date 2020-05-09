@@ -14,7 +14,7 @@
 <div class="d-flex flex-column justify-contdent-center h-100 w-100 pt-3">
     <ng-template [ngIf]="isInitialized() && hasRungLegData()">
         <app-rung-generator 
-            [showRung]="shouldShowRung()"
+            [showRung]="isPlayed()"
             [legs]="getLegs()"
             [rungs]="getRungNodes()"></app-rung-generator>
     </ng-template>
@@ -55,7 +55,7 @@
 
 <ng-template #playMenuContent>
     <div class="play-menu-content">
-        <span (click)="openTokenListViewer()" class="play-button rounded-circle p-2 mx-1">
+        <span (click)="onPlay()" class="play-button rounded-circle p-2 mx-1">
             <i class="fas fa-play"></i>
         </span>
         <ng-template [ngIf]="!isStarted()">

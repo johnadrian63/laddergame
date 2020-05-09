@@ -1,8 +1,8 @@
 import { Observable } from 'rxjs';
-import { AuthenticationRequest} from "./authentication-request";
-import { AuthenticationResponse, AuthenticationLoginResponse } from "./authentication-response";
+import { Account, AccountLogin } from "../../../model/types/account";
+import { PostAccount, PostAccountLogin } from "../../../model/identity/identity-account-model.service";
 
 export interface AuthenticationInterface {
-    login(requestData: AuthenticationRequest): Observable<AuthenticationLoginResponse>;
-    register(requestData: AuthenticationRequest): Observable<AuthenticationResponse>;
+    login(requestData: PostAccountLogin): Observable<AccountLogin>;
+    register(requestData: PostAccount): Observable<Account>;
 }

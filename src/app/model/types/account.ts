@@ -1,20 +1,23 @@
-export class AuthenticationResponse {
-    accountId?: number;
+import { ErrorList } from "./error-list";
+export class Account {
+    accountId?: string;
     firstName?: string;
     lastName?: string;
     email?: string;
-    dateCreated?: string;
+    password?: string;
+    message?: any;
 }
 
+ 
 export class AuthenticationErrorResponse {
     [key: string]: string[];
 }
 
-export class AuthenticationLoginResponse {
+export class AccountLogin {
     accessToken?: string;
     tokenType?: string;
     token?: string;
-    message?: string;
+    errors?: ErrorList[];
 }
 
 

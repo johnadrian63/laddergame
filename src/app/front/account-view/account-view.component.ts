@@ -1,5 +1,6 @@
 import { Component, ElementRef, ViewChild } from "@angular/core";
 import { IdentityService } from "../../model/site/identity.service";
+import { Account } from "../../model/types/account";
 @Component({
     selector: "app-account-view",
     templateUrl: "./account-view.component.html",
@@ -9,5 +10,6 @@ import { IdentityService } from "../../model/site/identity.service";
 })
 export class AccountViewComponent {
     constructor(private identityService: IdentityService) {
+
     }
 }

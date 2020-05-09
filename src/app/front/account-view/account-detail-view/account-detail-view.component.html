@@ -1,0 +1,41 @@
+<div class="position-relative">
+    <ng-template [ngIf]="isLoading()">
+        <div class="position-absolute h-100 w-100 d-flex align-items-center justify-content-center loading-wrapper">
+            <app-loading [size]="'sm'" [text]="'Saving..'"></app-loading>
+        </div>
+    </ng-template>
+    <form>
+        <div class="form-group row">
+          <label class="col-sm-3 col-form-label">First Name:</label>
+          <div class="col-sm-9">
+            <input type="text"
+                [class.form-control-plaintext]="!isEdit()" 
+                [class.form-control]="isEdit()"
+                [readonly]="!isEdit()"
+                [value]="getIdentity()?.firstName" />
+          </div>
+        </div>
+        <div class="form-group row">
+            <label class="col-sm-3 col-form-label">Last Name:</label>
+            <div class="col-sm-9">
+                <input type="text" 
+                    [class.form-control-plaintext]="!isEdit()" 
+                    [class.form-control]="isEdit()"
+                    [readonly]="!isEdit()"
+                    [value]="getIdentity()?.lastName" />
+              </div>
+        </div>
+        <div class="form-group row">
+            <label class="col-sm-3 col-form-label">Email:</label>
+            <div class="col-sm-9">
+                <input type="text" 
+                    [class.form-control-plaintext]="!isEdit()" 
+                    [class.form-control]="isEdit()"
+                    [readonly]="!isEdit()"
+                    [value]="getIdentity()?.email" />
+              </div>
+        </div>
+        <button *ngIf="!isEdit()" (click)="setEdit()" type="button" class="btn btn-app rounded-0">Edit</button>
+        <button *ngIf="isEdit()" (click)="save()" type="button" class="btn btn-app rounded-0">Update</button>
+    </form>
+</div>
