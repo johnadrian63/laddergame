@@ -9,6 +9,7 @@ import {
 } from "@angular/router";
 import { AppService } from "./app.service";
 import { PLAY_VIEW_ROUTE, isRoute } from "./route";
+import { IdentityService } from "../model/site/identity.service";
 @Component({
     selector: "app-root",
     templateUrl: "./app.component.html",
@@ -22,6 +23,7 @@ export class AppComponent implements OnInit, AfterViewInit {
     constructor(private location: Location,
         private route: ActivatedRoute,
         private router: Router,
+        private identityService: IdentityService,
         private appService: AppService) {
         this.router
             .events
@@ -40,10 +42,15 @@ export class AppComponent implements OnInit, AfterViewInit {
     }
 
     ngOnInit() {
+        this.initialize();
     }
 
     ngAfterViewInit() { 
 
+    }
+
+    private initialize(): void {
+        this.identityService.setLogoutRedirect("/welcome");
     }
 
     open(): void {

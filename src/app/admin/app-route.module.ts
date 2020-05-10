@@ -21,6 +21,18 @@ const routes: Routes = [
             {
                 path: "account",
                 loadChildren: "./account-view/account-view.module#AccountViewModule"
+            },
+            {
+                path: "login",
+                loadChildren: "./authentication-view/authentication-view.module#AuthenticationViewModule"
+            },
+            {
+                path: "rung-generator",
+                loadChildren: "./rung-generator-view/rung-generator-view.module#RungGeneratorViewModule"
+            },
+            {
+                path: "settings",
+                loadChildren: "./settings-view/settings-view.module#SettingsViewModule"
             }
         ]
     }

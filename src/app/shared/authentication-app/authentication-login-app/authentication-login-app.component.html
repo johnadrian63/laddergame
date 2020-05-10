@@ -33,9 +33,12 @@
             </p>
     </div>
     <button type="submit" class="btn btn-app mb-2 w-100 rounded-0" [disabled]="isLoading()">Login</button>
-    <div class="text-center">
-        <span class="mr-2">New to Laddergame?</span> <a [routerLink]="" (click)="gotoRegister()">Create an account</a>
-    </div>
+    <ng-template [ngIf]="shouldShowCallToAction()">
+        <div class="text-center">
+            <span class="mr-2">New to Laddergame?</span> <a [routerLink]="" (click)="gotoRegister()">Create an account</a>
+        </div>
+    
+    </ng-template>
     <!-- <div class="d-flex flex-column">
         <p class="text-center py-0 my-1">or</p>
         <div class="d-flex justify-content-center mb-2 py-1 w-100">

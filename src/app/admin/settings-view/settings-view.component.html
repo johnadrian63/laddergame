@@ -1,0 +1,17 @@
+<div class="p-2">
+    <nav>
+        <div class="nav nav-tabs">
+            <a routerLink="/settings/manage-users"
+                routerLinkActive="active"
+                class="nav-item nav-link">
+                <i class="fas fa-users mr-1"></i>Manage User</a>
+            <a routerLink="/settings/manage-site"
+                routerLinkActive="active"
+                class="nav-item nav-link">
+                <i class="fas fa-cog mr-1"></i>Manage Site</a>
+        </div>
+    </nav>
+    <div class="tab-content p-3">
+        <router-outlet></router-outlet>
+    </div>
+</div>

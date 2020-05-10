@@ -17,7 +17,9 @@ import { MemoryCache } from "../../core/cache/memory-cache";
 export class IdentityService {
     private cache = new MemoryCache<Account>();
     private account: Account;
+    private logoutRedirect: string;
     private initialized: boolean = false;
+    private cms: boolean = false;
     private emitter: Emitter = new Emitter(Emitter.TYPE_REPLAY);
     static readonly EVENT_IDENTITY_UPDATE = "eventIdentityUpdate";
 
@@ -100,6 +102,22 @@ export class IdentityService {
 
     isInitialized(): boolean {
         return this.initialized;
+    }
+
+    setLogoutRedirect(logoutRedirect: string): void {
+        this.logoutRedirect = logoutRedirect;
+    }
+    
+    setCms(isCms: boolean): void {
+        this.cms = isCms;
+    }
+
+    isCms(): boolean {
+        return this.cms;
+    }
+
+    getLogoutRedirect(): string {
+        return this.logoutRedirect;
     }
 
     logout(): Observable<any> {

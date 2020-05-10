@@ -1,6 +1,8 @@
 <app-authentication-login-app
-    *ngIf="isAuthTypeLogin()" 
+    *ngIf="isAuthTypeLogin()"
+    [showCallToAction]="shouldShowCallToAction()" 
     (onAuthenticate)="authenticate($event)"></app-authentication-login-app>
 <app-authentication-register-app
     *ngIf="isAuthTypeRegister()"
+    [showCallToAction]="shouldShowCallToAction()" 
     (onAuthenticate)="authenticate($event)"></app-authentication-register-app>

@@ -4,6 +4,8 @@ import { Component, ElementRef, ViewChild, Input, OnInit, OnDestroy } from "@ang
 import { AccountListViewService } from "./account-list-view.service";
 import { Account } from "../../../model/types/account";
 import { STATUS_TRUE } from "../../../model/types/flag";
+import { NgbModal, NgbModalRef, NgbModalOptions, ModalDismissReasons } from "@ng-bootstrap/ng-bootstrap";
+
 @Component({
     selector: "app-account-list-view",
     templateUrl: "./account-list-view.component.html",
@@ -12,9 +14,11 @@ import { STATUS_TRUE } from "../../../model/types/flag";
     ]
 })
 export class AccountListViewComponent implements OnInit, OnDestroy {
+    @ViewChild("newUserContent", {static: false}) newUserContent: NgbModal;
     @Input() showHeading: boolean = true;
     @Input() showFilter: boolean = true;
-    constructor(private accountListViewService: AccountListViewService) {
+    constructor(private modalService: NgbModal,
+                private accountListViewService: AccountListViewService) {
     }
 
     ngOnInit() {
@@ -47,5 +51,9 @@ export class AccountListViewComponent implements OnInit, OnDestroy {
 
     shouldShowFilter(): boolean {
         return this.showFilter;
+    }
+    
+    openNewUser(): void {
+        this.modalService.open(this.newUserContent);
     }
 }

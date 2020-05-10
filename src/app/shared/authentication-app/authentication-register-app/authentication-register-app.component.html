@@ -75,7 +75,9 @@
             </p>
     </div>
     <button type="submit" class="btn btn-app mb-2 w-100 rounded-0" [disabled]="isLoading()">Register</button>
+    <ng-template [ngIf]="shouldShowCallToAction()">
     <div class="text-center">
         <span class="mr-2">Existing User?</span> <a [routerLink]="" (click)="gotoLogin()">Login</a>
     </div>
+    </ng-template>
 </form>

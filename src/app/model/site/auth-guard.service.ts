@@ -13,9 +13,8 @@ export class AuthGuardService implements CanActivate {
     }
 
     canActivate(): Observable<boolean> {
-        console.log("initializing authguard");
         if (!this.identityService.hasIdentity()) {
-            this.router.navigate(["/welcome"]);
+            this.router.navigate([this.identityService.getLogoutRedirect()]);
             return of(false);
         }
         return of(true);

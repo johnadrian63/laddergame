@@ -1,5 +1,5 @@
 import * as _ from "lodash";
-import { Component, ElementRef, ViewChild, Output, EventEmitter } from "@angular/core";
+import { Component, ElementRef, ViewChild, Input, Output, EventEmitter } from "@angular/core";
 import { Validators, FormGroup, FormControl, FormBuilder } from "@angular/forms";
 import { finalize, map } from "rxjs/operators";
 import { CookieService } from "ngx-cookie-service";
@@ -16,6 +16,7 @@ import { ConnectionFactoryService } from "../../../core/connection/connection-fa
 })
 export class AuthenticationLoginAppComponent {
     @Output() onAuthenticate: EventEmitter<boolean> = new EventEmitter<boolean>();
+    @Input() showCallToAction: boolean = true;
     currentForm: FormGroup;
     email = new FormControl();
     password = new FormControl();
@@ -94,6 +95,14 @@ export class AuthenticationLoginAppComponent {
             });
     }
     
+    shouldShowCallToAction(): boolean {
+        return this.showCallToAction;
+    }
+
+    gotoRegister(): void {
+        this.authenticationAppService.setAuthTypeRegister();
+    }
+
     private validateFormFields(formGroup: FormGroup): void {
         Object.keys(formGroup.controls).forEach(field => {
             const control = formGroup.get(field);            
@@ -103,9 +112,5 @@ export class AuthenticationLoginAppComponent {
                 this.validateFormFields(control);           
             }
         });
-    }
-
-    gotoRegister(): void {
-        this.authenticationAppService.setAuthTypeRegister();
     }
 }

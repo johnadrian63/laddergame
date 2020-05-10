@@ -1,5 +1,6 @@
 import { Component, OnInit, AfterViewInit } from "@angular/core";
 import { Location } from "@angular/common";
+import { IdentityService } from "../model/site/identity.service";
 import {
     ActivatedRoute,
     Router,
@@ -21,6 +22,7 @@ export class AppComponent implements OnInit, AfterViewInit {
     constructor(private location: Location,
         private route: ActivatedRoute,
         private router: Router,
+        private identityService: IdentityService,
         private appService: AppService) {
         this.router
             .events
@@ -39,10 +41,16 @@ export class AppComponent implements OnInit, AfterViewInit {
     }
 
     ngOnInit() {
+        this.initialize();
     }
 
     ngAfterViewInit() { 
 
+    }
+
+    private initialize(): void {
+        this.identityService.setCms(true);
+        this.identityService.setLogoutRedirect("/login");
     }
 
     open(): void {

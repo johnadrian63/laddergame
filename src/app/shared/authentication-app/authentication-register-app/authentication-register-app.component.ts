@@ -1,5 +1,5 @@
 import * as _ from "lodash";
-import { Component, ElementRef, ViewChild, Output, EventEmitter } from "@angular/core";
+import { Component, ElementRef, ViewChild, Input, Output, EventEmitter } from "@angular/core";
 import { Validators, FormGroup, FormControl, FormBuilder } from "@angular/forms";
 import { finalize, flatMap } from "rxjs/operators";
 import { AuthenticationAdapterService } from "../authentication-adapter/authentication-adapter.service";
@@ -18,6 +18,7 @@ import { EMAIL_EXISTS } from "../../../core/constant/error-key";
     ]
 })
 export class AuthenticationRegisterAppComponent {
+    @Input() showCallToAction: boolean = true;
     @Output() onAuthenticate: EventEmitter<boolean> = new EventEmitter<boolean>();
     currentForm: FormGroup;
     firstName = new FormControl();
@@ -138,6 +139,10 @@ export class AuthenticationRegisterAppComponent {
 
     isEmailTaken(): boolean {
         return _.includes(this.getEmailErrors(), EMAIL_EXISTS);
+    }
+
+    shouldShowCallToAction(): boolean {
+        return this.showCallToAction;
     }
 
     private validateFormFields(formGroup: FormGroup): void {

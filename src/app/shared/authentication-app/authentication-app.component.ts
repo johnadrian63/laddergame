@@ -21,6 +21,7 @@ import { IdentityService } from "../../model/site/identity.service";
 })
 export class AuthenticationAppComponent implements OnInit, OnDestroy {
     @Input() authType: string;
+    @Input() showCallToAction: boolean = true;
     @Output() onAuthenticate: EventEmitter<boolean> = new EventEmitter<boolean>();
     constructor(private authenticationAppService: AuthenticationAppService,
                 private identityService: IdentityService) {
@@ -60,5 +61,9 @@ export class AuthenticationAppComponent implements OnInit, OnDestroy {
         if (authenticated) {
             this.identityService.initialize();
         }
+    }
+
+    shouldShowCallToAction(): boolean {
+        return this.showCallToAction;
     }
 }
