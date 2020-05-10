@@ -5,6 +5,7 @@ export class Account {
     lastName?: string;
     email?: string;
     password?: string;
+    dateCreated?: string;
     message?: any;
 }
 

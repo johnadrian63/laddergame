@@ -1,6 +1,6 @@
 import { Injectable } from "@angular/core";
 import { Subscription } from "rxjs";
-import { Emitter } from "./core/emitter/emitter";
+import { Emitter } from "../core/emitter/emitter";
 
 @Injectable()
 export class AppService {

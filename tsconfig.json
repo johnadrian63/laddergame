@@ -23,5 +23,9 @@
   "angularCompilerOptions": {
     "fullTemplateTypeCheck": true,
     "strictInjectionParameters": true
-  }
+  },
+  "exclude": [
+    "src/**/*.ts",
+    "src/**/*.spec.ts"
+  ]
 }

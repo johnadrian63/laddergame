@@ -1,6 +1,6 @@
 import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
-import { FormsModule } from "@angular/forms";
+import { FormsModule, ReactiveFormsModule } from "@angular/forms";
 import { RouterModule } from "@angular/router";
 import { NgbModule } from "@ng-bootstrap/ng-bootstrap";
 import { AccountViewRouteModule } from "./account-view-route.module";
@@ -8,6 +8,7 @@ import { AccountViewComponent } from "./account-view.component";
 import { AccountDetailViewComponent } from "./account-detail-view/account-detail-view.component";
 import { AccountDetailViewService } from "./account-detail-view/account-detail-view.service";
 import { AccountPurchaseViewComponent } from "./account-purchase-view/account-purchase-view.component";
+import { AccountPurchaseViewService } from "./account-purchase-view/account-purchase-view.service";
 import { LoadingModule } from "../../shared/loading/loading.module";
 
 @NgModule({
@@ -15,6 +16,7 @@ import { LoadingModule } from "../../shared/loading/loading.module";
         NgbModule,
         CommonModule,
         FormsModule,
+        ReactiveFormsModule,
         RouterModule,
         AccountViewRouteModule,
         LoadingModule,
@@ -30,7 +32,8 @@ import { LoadingModule } from "../../shared/loading/loading.module";
         AccountPurchaseViewComponent
     ],
     providers: [
-        AccountDetailViewService
+        AccountDetailViewService,
+        AccountPurchaseViewService,
     ]
 })
 export class AccountViewModule {}

@@ -4,25 +4,25 @@ import { Observable, of, from } from "rxjs";
 import { map, finalize } from "rxjs/operators";
 import { Account } from "../../../model/types/account";
 import { IdentityService } from "../../../model/site/identity.service";
+import { IdentityAccountModelService, PutAccount } from "../../../model/identity/identity-account-model.service";
 
 @Injectable()
 export class AccountDetailViewService {
     private edit: boolean = false;
     private loading: boolean = false;
 
-    constructor(private identityService: IdentityService) {
+    constructor(private identityService: IdentityService,
+                private identityAccountModelService: IdentityAccountModelService) {
     }
 
-    intialize(): void {
+    initialize(): Observable<Account> {
         this.setLoading(true);
-        this.identityService.initialize()
+        return this.identityService.initialize()
         .pipe(
             finalize(() => {
                 this.setLoading(false);
             })
         )
-        .subscribe(() => {
-        });
     }
 
     getIdentity(): Account {
@@ -45,9 +45,19 @@ export class AccountDetailViewService {
         return this.loading;
     }
 
-    save(): Observable<Account> {
+    save(params: PutAccount): Observable<Account> {
         this.setLoading(true);
-        return of(undefined);
+        return this.identityAccountModelService.putAccount(this.identityService.getAccountId(), params)
+            .pipe(
+                finalize(() => {
+                    this.setLoading(false);
+                }),
+                map((account: Account) => {
+                    this.identityService.setAccount(account);
+                    this.setEdit(false);
+                    return account;
+                })
+            );
     }
 
     reset(): void {

@@ -1,6 +1,13 @@
 import * as _ from "lodash";
-import { Component, ElementRef, ViewChild } from "@angular/core";
-
+import * as moment from "moment";
+import { 
+    Component, 
+    ElementRef, 
+    ViewChild, OnInit
+ } from "@angular/core";
+import { IdentityService } from "../../../model/site/identity.service";
+import { Token } from "../../../model/types/token";
+import { AccountPurchaseViewService } from "./account-purchase-view.service";
 @Component({
     selector: "app-account-purchase-view",
     templateUrl: "./account-purchase-view.component.html",
@@ -9,6 +16,40 @@ import { Component, ElementRef, ViewChild } from "@angular/core";
     ]
 })
 export class AccountPurchaseViewComponent {
-    constructor() {
+    private tokens: Token[];
+    constructor(private identityService: IdentityService,
+                private accountPurchaseViewService: AccountPurchaseViewService) {
+    }
+
+
+    ngOnInit() {
+        this.initialize();
+    }
+
+    isLoading(): boolean {
+        return this.accountPurchaseViewService.isLoading();
+    }
+
+    isInitialized(): boolean {
+        return this.accountPurchaseViewService.isInitialized();
+    }
+
+    private initialize(): void {
+        this.accountPurchaseViewService.initialize()
+            .subscribe((tokens: Token[]) => {
+            });
+    }
+
+    getTokenListHistory(): Token[] {
+        return this.accountPurchaseViewService.getTokenListHistory();
+    }
+
+    hasTokenList(): boolean {
+        return this.accountPurchaseViewService.hasTokenList();
+    }
+    
+
+    getDateString(date: string): string {
+        return moment(date).format("MM/DD/YYYY");
     }
 }

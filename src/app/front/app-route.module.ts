@@ -1,7 +1,7 @@
 import { BrowserModule } from "@angular/platform-browser";
 import { NgModule } from "@angular/core";
 import { RouterModule, Routes } from "@angular/router";
-import { InitializeGuardService } from "./model/site/initialize-guard.service";
+import { InitializeGuardService } from "../model/site/initialize-guard.service";
 const routes: Routes = [
     {
         path: "",
@@ -16,31 +16,31 @@ const routes: Routes = [
             },
             {
                 path: "about",
-                loadChildren: "./front/about-view/about-view.module#AboutViewModule"
+                loadChildren: "./about-view/about-view.module#AboutViewModule"
             },
             {
                 path: "welcome",
-                loadChildren: "./front/about-view/about-view.module#AboutViewModule"
+                loadChildren: "./about-view/about-view.module#AboutViewModule"
             },
             {
                 path: "setup",
-                loadChildren: "./front/setup-view/setup-view.module#SetupViewModule",
+                loadChildren: "./setup-view/setup-view.module#SetupViewModule",
             },
             {
                 path: "play",
-                loadChildren: "./front/play-view/play-view.module#PlayViewModule"
+                loadChildren: "./play-view/play-view.module#PlayViewModule"
             },
             {
                 path: "game",
-                loadChildren: "./front/game-view/game-view.module#GameViewModule"
+                loadChildren: "./game-view/game-view.module#GameViewModule"
             },
             {
                 path: "purchase",
-                loadChildren: "./front/purchase-view/purchase-view.module#PurchaseViewModule",
+                loadChildren: "./purchase-view/purchase-view.module#PurchaseViewModule",
             },
             {
                 path: "account",
-                loadChildren: "./front/account-view/account-view.module#AccountViewModule"
+                loadChildren: "./account-view/account-view.module#AccountViewModule"
             }
         ]
     }

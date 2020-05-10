@@ -60,10 +60,14 @@ export class IdentityService {
                     if (!account) {
                         return undefined;
                     }
-                    this.account = account;
+                    this.setAccount(account);
                     return account;
                 })
             );
+    }
+
+    setAccount(account: Account): void {
+        this.account = account;
     }
 
     getIdentity(): Account {

@@ -3,8 +3,10 @@ import {
     Component, 
     ElementRef, 
     ViewChild,
+    OnInit,
     OnDestroy 
 } from "@angular/core";
+import { Validators, FormGroup, FormControl, FormBuilder } from "@angular/forms";
 import { IdentityService } from "../../../model/site/identity.service";
 import { Account } from "../../../model/types/account";
 import { AccountDetailViewService } from "./account-detail-view.service";
@@ -15,12 +17,74 @@ import { AccountDetailViewService } from "./account-detail-view.service";
         "./account-detail-view.component.scss"
     ]
 })
-export class AccountDetailViewComponent implements OnDestroy {
-    constructor(private accountDetailViewService: AccountDetailViewService) {
+export class AccountDetailViewComponent implements OnInit, OnDestroy {
+    currentForm: FormGroup;
+    firstName = new FormControl();
+    lastName = new FormControl();
+    email = new FormControl();
+    password = new FormControl();
+    passwordConfirm = new FormControl();
+
+    constructor(private accountDetailViewService: AccountDetailViewService,
+                private formBuilder: FormBuilder) {
+    }
+
+    ngOnInit() {
+        this.initialize();
+        this.initializeForm();
     }
 
     ngOnDestroy() {
         this.accountDetailViewService.reset();
+    }
+
+    private initialize(): void {
+        this.accountDetailViewService.initialize()
+            .subscribe(() => {
+                this.firstName.setValue(this.accountDetailViewService.getIdentity().firstName);
+                this.lastName.setValue(this.accountDetailViewService.getIdentity().lastName);
+            });
+    }
+
+    private initializeForm(): void {
+        const MIN_LENGTH_THRESHOLD = 2;
+        const MIN_LENGTH_PASSWORD_THRESHOLD = 5;
+        const MAX_LENGTH_THRESHOLD = 100;
+
+        this.currentForm = this.formBuilder.group({
+            firstName: this.firstName,
+            lastName: this.lastName,
+            email: this.email,
+            password: this.password,
+            passwordConfirm: this.passwordConfirm,
+        });
+
+        this.currentForm.controls["firstName"].setValidators([
+            Validators.required,
+            Validators.minLength(MIN_LENGTH_THRESHOLD),
+            Validators.maxLength(MAX_LENGTH_THRESHOLD)
+        ]);
+
+        this.currentForm.controls["lastName"].setValidators([
+            Validators.required,
+            Validators.minLength(MIN_LENGTH_THRESHOLD),
+            Validators.maxLength(MAX_LENGTH_THRESHOLD)
+        ]);
+
+        // this.currentForm.controls["email"].setValidators([
+        //     Validators.required,
+        //     Validators.email
+        // ]);
+
+        // this.currentForm.controls["password"].setValidators([
+        //     Validators.required,
+        //     Validators.minLength(MIN_LENGTH_PASSWORD_THRESHOLD)
+        // ]);
+
+        // this.currentForm.controls["passwordConfirm"].setValidators([
+        //     Validators.required,
+        //     matchValueValidator("password", this.currentForm)
+        // ]);
     }
 
     getIdentity(): Account {
@@ -40,7 +104,34 @@ export class AccountDetailViewComponent implements OnDestroy {
         return this.accountDetailViewService.isLoading();
     }
 
+    onSubmit(): void {
+        if (!this.currentForm.valid) {
+          this.validateFormFields(this.currentForm);
+            return;
+        }
+
+        this.save();
+    }
+
     save(): void {
-        this.accountDetailViewService.save();
+        const params = {
+            firstName: this.firstName.value,
+            lastName: this.lastName.value,
+        };
+        this.accountDetailViewService.save(params)
+            .subscribe(() => {
+
+            });
+    }
+
+    private validateFormFields(formGroup: FormGroup): void {
+        Object.keys(formGroup.controls).forEach(field => {
+            const control = formGroup.get(field);            
+            if (control instanceof FormControl) {            
+                control.markAsTouched({ onlySelf: true });
+            } else if (control instanceof FormGroup) {       
+                this.validateFormFields(control);           
+            }
+        });
     }
 }

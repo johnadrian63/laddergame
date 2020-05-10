@@ -7,9 +7,6 @@ import { TokenInstallerModule } from "../../shared/token-installer/token-install
 import { TokenListViewerModule } from "../../shared/token-list-viewer/token-list-viewer.module";
 import { HeaderNavigationViewComponent } from "./header-navigation-view.component";
 @NgModule({
-    declarations: [
-        HeaderNavigationViewComponent
-    ],
     imports: [
         NgbModule,
         CommonModule,
@@ -18,6 +15,10 @@ import { HeaderNavigationViewComponent } from "./header-navigation-view.componen
         TokenInstallerModule,
         TokenListViewerModule,
     ],
+    declarations: [
+        HeaderNavigationViewComponent
+    ],
+
     exports: [
         HeaderNavigationViewComponent
     ],

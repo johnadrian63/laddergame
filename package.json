@@ -2,8 +2,10 @@
   "name": "laddergame",
   "version": "0.0.0",
   "scripts": {
-    "start": "webpack-dev-server --https --config ./config/webpack.dev.ts",
-    "build": "webpack --config ./config/webpack.prod.ts",
+    "start:front": "webpack-dev-server --https --config ./config/front/webpack.dev.ts",
+    "start:admin": "webpack-dev-server --https --config ./config/admin/webpack.dev.ts",
+    "build:front": "webpack --config ./config/front/webpack.prod.ts",
+    "build:admin": "webpack --config ./config/admin/webpack.prod.ts",
     "test": "ng test",
     "lint": "ng lint",
     "e2e": "ng e2e"
@@ -23,6 +25,7 @@
     "core-js": "3.6.3",
     "http-status-codes": "^1.4.0",
     "localforage": "1.7.3",
+    "moment": "^2.25.3",
     "ngx-cookie-service": "^3.0.4",
     "rxjs": "6.4.0",
     "tslib": "1.10.0",

@@ -6,7 +6,9 @@ import { HttpClient, HttpResponse, HttpHeaders } from '@angular/common/http';
 import { Observable, throwError } from "rxjs";
 import { catchError } from "rxjs/operators";
 
-@Injectable()
+@Injectable({
+    providedIn: "root"
+})
 export class ConnectionFactoryService {
     static readonly ACCESS_TOKEN_KEY = "accessToken";
     static CACHE_LIFETIME = {

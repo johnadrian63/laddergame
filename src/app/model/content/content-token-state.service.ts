@@ -3,11 +3,11 @@ import { Injectable } from "@angular/core";
 import { Observable, of } from "rxjs";
 import { map, finalize } from "rxjs/operators";
 import { Token } from "../types/token";
+import { TokenListHistoryCount } from "../types/token-history";
 import { ConnectionFactoryService } from "../../core/connection/connection-factory.service";
 import { 
     ContentPurchaseTokenModelService,
     GetTokenListParams, 
-    TokenListHistoryCount,
     GetTokenListHistoryCountParams
  } from "./content-purchase-token-model.service";
 

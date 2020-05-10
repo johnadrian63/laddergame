@@ -7,7 +7,7 @@ import { ContentRungModelService } from "../../model/content/content-rung-model.
 import { ContentTokenStateService } from "../../model/content/content-token-state.service";
 import { ContentPurchaseTokenModelService } from "../../model/content/content-purchase-token-model.service";
 import { IdentityService } from "../../model/site/identity.service";
-import { isRoute, PLAY_VIEW_ROUTE } from "../../route";
+import { isRoute, PLAY_VIEW_ROUTE } from "../route";
 import { AuthenticationAppService } from "../../shared/authentication-app/authentication-app.service";
 
 @Component({

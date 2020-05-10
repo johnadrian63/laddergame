@@ -3,6 +3,7 @@ import { Injectable } from "@angular/core";
 import { Observable, of } from "rxjs";
 import { map } from "rxjs/operators";
 import { Token } from "../types/token";
+import { TokenListHistory, TokenListHistoryCount } from "../types/token-history";
 import { ConnectionFactoryService } from "../../core/connection/connection-factory.service";
 import { StorageCache } from "../../core/cache/storage-cache";
 
@@ -11,6 +12,7 @@ import { StorageCache } from "../../core/cache/storage-cache";
 })
 export class ContentPurchaseTokenModelService {
     private tokenListCache = new StorageCache<Token[]>("ContentPurchaseTokenModelService");
+    private tokenListHistory = new StorageCache<TokenListHistory[]>("ContentPurchaseTokenModelService");
     private tokenListHistoryCountCache = new StorageCache<TokenListHistoryCount>("ContentPurchaseTokenModelService");
     constructor(private connectionFactoryService: ConnectionFactoryService) {
     }
@@ -49,8 +51,27 @@ export class ContentPurchaseTokenModelService {
     }
 
     
+    getTokenListHistory(params: GetTokenListHistoryParams, 
+        refresh: boolean = false, 
+        expiration: number = ConnectionFactoryService.CACHE_LIFETIME.content): Observable<TokenListHistory[]> {
+        const cacheKey = _.assign({}, {
+            key: "listHistory"
+        }, params);
+        return this.tokenListHistory.getCache(cacheKey, () => {
+            return this.getRawTokenListHistory(params);
+        }, expiration, refresh);
+    }
+
+    getRawTokenListHistory(params: GetTokenListHistoryParams): Observable<TokenListHistory[]> {
+        return this.connectionFactoryService
+            .service("content")
+            .setPath(`purchase/token/list/history`)
+            .get(params);
+    }
+    
     deleteCache(): void {
         this.tokenListCache.destroy();
+        this.tokenListHistory.destroy();
         this.tokenListHistoryCountCache.destroy();
     }
 }
@@ -59,11 +80,11 @@ export class GetTokenListParams {
     accountId: number;
 }
 
+export class GetTokenListHistoryParams extends GetTokenListParams {
+}
+
 export class GetTokenListHistoryCountParams extends GetTokenListParams {
 }
 
-export class TokenListHistoryCount {
-    total: number;
-    used: number;
-}
+
 

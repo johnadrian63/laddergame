@@ -8,7 +8,7 @@ import { Account, AccountLogin } from "../../model/types/account";
     providedIn: "root"
 })
 export class IdentityAccountModelService {
-    private cache = new StorageCache<Account[]>("IdentityAccountModelService");
+    private accountListCache = new StorageCache<Account[]>("IdentityAccountModelService");
     constructor(private connectionFactoryService: ConnectionFactoryService) {
     }
     
@@ -19,11 +19,11 @@ export class IdentityAccountModelService {
             .post(undefined, requestData);
     }
 
-    putAccount(requestData?: PutAccount): Observable<Account> {
+    putAccount(accountId: number, requestData?: PutAccount): Observable<Account> {
         return this.connectionFactoryService
             .service("identity")
-            .setPath("account")
-            .post(undefined, requestData);
+            .setPath(`account/${accountId}`)
+            .put(undefined, requestData);
     }
 
     postAccountLogin(requestData?: PostAccountLogin): Observable<AccountLogin> {
@@ -36,8 +36,26 @@ export class IdentityAccountModelService {
     getAccount(): Observable<Account> {
         return this.connectionFactoryService
             .service("identity")
-            .setPath("account")
+            .setPath("account/me")
             .get({});
+    }
+
+    getAccountList(params: GetAccountList, 
+        refresh: boolean = false, 
+        expiration: number = ConnectionFactoryService.CACHE_LIFETIME.content): Observable<Account[]> {
+        let cacheKey = {
+            key: "accountListCache"
+        };
+        return this.accountListCache.getCache(cacheKey, () => {
+            return this.getRawAccountList(params);
+        }, expiration, refresh);
+    }
+
+    getRawAccountList(params: GetAccountList): Observable<Account[]> {
+        return this.connectionFactoryService
+            .service("identity")
+            .setPath("account")
+            .get(params);
     }
 
     logout(): Observable<void> {
@@ -46,6 +64,11 @@ export class IdentityAccountModelService {
             .setPath(`account/logout`)
             .post({});
     }
+}
+
+export class GetAccountList {
+    page?: number;
+    pageSize?: number;
 }
 
 

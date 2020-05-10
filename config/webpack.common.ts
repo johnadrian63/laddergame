@@ -4,19 +4,16 @@ const AssetsPlugin = require("assets-webpack-plugin");
 const MiniCssExtractPlugin = require("mini-css-extract-plugin");
 const OptimizeCssAssetsPlugin = require("optimize-css-assets-webpack-plugin");
 const { CleanWebpackPlugin } = require("clean-webpack-plugin");
-const HtmlWebpackPlugin = require("html-webpack-plugin");
 const CompressionPlugin = require("compression-webpack-plugin");
 const assetsPluginInstance = new AssetsPlugin({
   filename: "assets.bundle.json",
-  path: path.resolve(__dirname, "../src/dist")
+  path: path.resolve(__dirname, "../../src/dist")
 });
-
 
 module.exports = {
     entry: {
         vendor: "./src/vendor.ts",
-        polyfills: "./src/polyfills.ts",
-        main: "./src/main.ts",
+        polyfills: "./src/polyfills.ts"
     },
     output: {
         filename: "[name].[contentHash].bundle.js",
@@ -35,14 +32,14 @@ module.exports = {
             vendor: {
                 test: /[\\/]node_modules[\\/]/,
                 name(module) {
-                // get the name. E.g. node_modules/packageName/not/this/part.js
-                // or node_modules/packageName
-                const packageName = module.context.match(/[\\/]node_modules[\\/](.*?)([\\/]|$)/)[1];
+                    // get the name. E.g. node_modules/packageName/not/this/part.js
+                    // or node_modules/packageName
+                    const packageName = module.context.match(/[\\/]node_modules[\\/](.*?)([\\/]|$)/)[1];
 
-                // npm package names are URL-safe, but some servers don't like @ symbols
-                return `package.${packageName.replace('@', '')}`;
+                    // npm package names are URL-safe, but some servers don't like @ symbols
+                    return `package.${packageName.replace('@', '')}`;
                 },
-            },
+                },
             },
         },
     },
@@ -52,9 +49,6 @@ module.exports = {
         new CleanWebpackPlugin(),
         assetsPluginInstance,
         new MiniCssExtractPlugin({ filename: "[name].[contentHash].css" }),
-        new HtmlWebpackPlugin({
-            template: "./src/template.html"
-        })
     ],
     module: {
     rules: [
