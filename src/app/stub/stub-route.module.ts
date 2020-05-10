@@ -1,10 +1,10 @@
 import { NgModule } from "@angular/core";
 import { RouterModule, Routes } from "@angular/router";
-import { RungGeneratorViewComponent } from "./stub.component";
+import { StubComponent } from "./stub.component";
 const routes: Routes = [
     {
         path: "",
-        component: RungGeneratorViewComponent
+        component: StubComponent
     }
 ];
 @NgModule({
@@ -12,4 +12,4 @@ const routes: Routes = [
         RouterModule.forChild(routes)
     ],
 })
-export class RungGeneratorViewRouteModule {}
+export class StubRouteModule {}

@@ -1,0 +1,27 @@
+<form>
+    <div class="form-group">
+      <label>Name:</label>
+      <input type="text" class="form-control rounded-0">
+    </div>
+    <div class="form-group">
+        <label>Category:</label>
+        <select class="form-control rounded-0">
+          <option *ngFor="let productCategory of getList()">{{productCategory?.name}}</option>
+        </select>
+    </div>
+    <div class="form-group">
+        <label>Description:</label>
+        <textarea class="form-control rounded-0" rows="3"></textarea>
+    </div>
+    <div class="form-group">
+        <label>Default Quantity:</label>
+        <input type="text" class="form-control rounded-0">
+    </div>
+    <div class="form-check mb-2">
+        <input class="form-check-input rounded-0" type="checkbox" value="">
+        <label class="form-check-label">
+          Custom Quantity
+        </label>
+    </div>
+    <button type="submit" class="btn btn-app rounded-0">Save</button>
+</form>

@@ -31,6 +31,10 @@ const routes: Routes = [
                 loadChildren: "./rung-generator-view/rung-generator-view.module#RungGeneratorViewModule"
             },
             {
+                path: "products",
+                loadChildren: "./product-view/product-view.module#ProductViewModule"
+            },
+            {
                 path: "settings",
                 loadChildren: "./settings-view/settings-view.module#SettingsViewModule"
             }
