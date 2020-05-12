@@ -5,6 +5,7 @@ import { finalize, flatMap } from "rxjs/operators";
 import { AuthenticationAdapterService } from "../authentication-adapter/authentication-adapter.service";
 import { AuthenticationAppService } from "../authentication-app.service";
 import { matchValueValidator } from "../../../core/utilities/validator/match-value-validator";
+import { validateFormFields } from "../../../core/utilities/validator/validate-form-fields";
 import { Account } from "../../../model/types/account";
 import { ErrorList } from "../../../model/types/error-list";
 import { EMAIL_EXISTS } from "../../../core/constant/error-key";
@@ -82,7 +83,7 @@ export class AuthenticationRegisterAppComponent {
     onSubmit(): void {
         this.setError(undefined);
         if (!this.currentForm.valid) {
-          this.validateFormFields(this.currentForm);
+            validateFormFields(this.currentForm);
             return;
         }
 
@@ -145,14 +146,4 @@ export class AuthenticationRegisterAppComponent {
         return this.showCallToAction;
     }
 
-    private validateFormFields(formGroup: FormGroup): void {
-        Object.keys(formGroup.controls).forEach(field => {
-            const control = formGroup.get(field);            
-            if (control instanceof FormControl) {            
-                control.markAsTouched({ onlySelf: true });
-            } else if (control instanceof FormGroup) {       
-                this.validateFormFields(control);           
-            }
-        });
-    }
 }

@@ -6,6 +6,9 @@ import { CookieService } from "ngx-cookie-service";
 import { AuthenticationAppService } from "../authentication-app.service";
 import { AuthenticationAdapterService } from "../authentication-adapter/authentication-adapter.service";
 import { ConnectionFactoryService } from "../../../core/connection/connection-factory.service";
+import { validateFormFields } from "../../../core/utilities/validator/validate-form-fields";
+
+
 @Component({
     selector: "app-authentication-login-app",
     templateUrl: "./authentication-login-app.component.html",
@@ -52,7 +55,7 @@ export class AuthenticationLoginAppComponent {
     onSubmit(): void {
         this.setCredentialInvalid(false);
         if (!this.currentForm.valid) {
-            this.validateFormFields(this.currentForm);
+            validateFormFields(this.currentForm);
             return;
         }
         this.login();
@@ -101,16 +104,5 @@ export class AuthenticationLoginAppComponent {
 
     gotoRegister(): void {
         this.authenticationAppService.setAuthTypeRegister();
-    }
-
-    private validateFormFields(formGroup: FormGroup): void {
-        Object.keys(formGroup.controls).forEach(field => {
-            const control = formGroup.get(field);            
-            if (control instanceof FormControl) {            
-                control.markAsTouched({ onlySelf: true });
-            } else if (control instanceof FormGroup) {       
-                this.validateFormFields(control);           
-            }
-        });
     }
 }

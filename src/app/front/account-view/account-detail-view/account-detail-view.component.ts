@@ -7,6 +7,7 @@ import {
     OnDestroy 
 } from "@angular/core";
 import { Validators, FormGroup, FormControl, FormBuilder } from "@angular/forms";
+import { NgbModal, NgbModalRef, NgbModalOptions, ModalDismissReasons } from "@ng-bootstrap/ng-bootstrap";
 import { IdentityService } from "../../../model/site/identity.service";
 import { Account } from "../../../model/types/account";
 import { AccountDetailViewService } from "./account-detail-view.service";
@@ -18,6 +19,8 @@ import { AccountDetailViewService } from "./account-detail-view.service";
     ]
 })
 export class AccountDetailViewComponent implements OnInit, OnDestroy {
+    @ViewChild("changePasswordContent", {static: false}) changePasswordContent: NgbModal;
+
     currentForm: FormGroup;
     firstName = new FormControl();
     lastName = new FormControl();
@@ -26,7 +29,9 @@ export class AccountDetailViewComponent implements OnInit, OnDestroy {
     passwordConfirm = new FormControl();
 
     constructor(private accountDetailViewService: AccountDetailViewService,
-                private formBuilder: FormBuilder) {
+                private identityService: IdentityService,
+                private formBuilder: FormBuilder,
+                private modalService: NgbModal) {
     }
 
     ngOnInit() {
@@ -122,6 +127,18 @@ export class AccountDetailViewComponent implements OnInit, OnDestroy {
             .subscribe(() => {
 
             });
+    }
+
+    openChangePassword(): void {
+        this.modalService.open(this.changePasswordContent);
+    }
+
+    onCloseChangePassword(): void {
+        this.modalService.dismissAll();
+    }
+
+    getAccountId(): number {
+        return this.identityService.getAccountId();
     }
 
     private validateFormFields(formGroup: FormGroup): void {

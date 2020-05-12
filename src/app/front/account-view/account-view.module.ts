@@ -9,6 +9,7 @@ import { AccountDetailViewComponent } from "./account-detail-view/account-detail
 import { AccountDetailViewService } from "./account-detail-view/account-detail-view.service";
 import { AccountPurchaseViewComponent } from "./account-purchase-view/account-purchase-view.component";
 import { AccountPurchaseViewService } from "./account-purchase-view/account-purchase-view.service";
+import { ChangePasswordModule } from "../../shared/change-password/change-password.module";
 import { LoadingModule } from "../../shared/loading/loading.module";
 
 @NgModule({
@@ -19,6 +20,7 @@ import { LoadingModule } from "../../shared/loading/loading.module";
         ReactiveFormsModule,
         RouterModule,
         AccountViewRouteModule,
+        ChangePasswordModule,
         LoadingModule,
     ],
     declarations: [

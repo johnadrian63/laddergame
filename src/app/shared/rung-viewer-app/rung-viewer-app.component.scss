@@ -12,6 +12,10 @@
         font-size: 1.2em;
       }
     }
+    
+    .play-wrapper {
+      @include elem-box-shadow();
+    }
 
     .go-back-button {
       @include cursor-pointer();

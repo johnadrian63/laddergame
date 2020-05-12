@@ -111,11 +111,12 @@ export class RungViewerAppService {
     }
 
     isStarted(): boolean {
-        return this.getRung().completed != STATUS_TRUE && this.getRung().started == STATUS_TRUE;
+        return _.get(this.getRung(), "completed") != STATUS_TRUE 
+            && _.get(this.getRung(), "started") == STATUS_TRUE;
     }
 
     isCompleted(): boolean {
-        return this.getRung().completed == STATUS_TRUE;
+        return _.get(this.getRung(), "completed") == STATUS_TRUE;
     }
 
     play(rungId: number, params: PostProgressRung): Observable<Rung> {

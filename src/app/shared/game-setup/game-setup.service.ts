@@ -174,7 +174,7 @@ export class GameSetupService {
     }
 
     draw(): void {
-        this.rungGeneratorService.draw(this.getLegs())
+        this.rungGeneratorService.draw(this.getLegs(), this.getTotalLegs() * 2)
             .subscribe((rungNodes) => {
                 this.rungNodes = rungNodes;
             });

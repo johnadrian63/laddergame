@@ -28,7 +28,7 @@ export class RungGeneratorService {
 
     draw(legs: Leg[], rows: number = RungGeneratorService.TOTAL_ROWS): Observable<RungContainer[]> {
         const totalLegs = _.size(legs);
-        return this.generateRungs(totalLegs);
+        return this.generateRungs(totalLegs, rows);
     }
 
     play(): void {

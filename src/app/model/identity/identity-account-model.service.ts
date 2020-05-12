@@ -58,6 +58,14 @@ export class IdentityAccountModelService {
             .get(params);
     }
 
+
+    putChangePassword(accountId: number, requestData: PutChangePassword): Observable<any> {
+        return this.connectionFactoryService
+            .service("identity")
+            .setPath(`account/changePassword/${accountId}`)
+            .put(undefined, requestData);
+    }
+
     logout(): Observable<void> {
         return this.connectionFactoryService
             .service("identity")
@@ -83,4 +91,21 @@ export class PutAccount extends Account {
 export class PostAccountLogin extends PostAccount {
 
 }
+
+export class PutChangePassword {
+    oldPassword?: string;
+    newPassword?: string;
+}
+
+
+
+
+
+
+
+
+
+
+
+
 
