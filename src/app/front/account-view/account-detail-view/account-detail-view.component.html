@@ -55,7 +55,13 @@
                     [value]="getIdentity()?.email" />
               </div>
         </div>
-        <button *ngIf="!isEdit()" (click)="setEdit()" type="button" class="btn btn-app rounded-0">Edit</button>
-        <button *ngIf="isEdit()" type="submit" class="btn btn-app rounded-0">Update</button>
+        <button *ngIf="!isEdit()" 
+                (click)="setEdit()" 
+                type="button" 
+                class="btn  btn-sm btn-app rounded-0"><i class="fas fa-edit mr-1"></i>Edit</button>
+        <button *ngIf="isEdit()" 
+            type="submit" 
+            class="btn  btn-sm btn-app rounded-0">
+            <i class="fas fa-save mr-1"></i>Update</button>
     </form>
 </div>

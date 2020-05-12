@@ -7,8 +7,10 @@ import { NOT_FOUND } from "http-status-codes";
 import { ContentRungModelService } from "../../model/content/content-rung-model.service.ts";
 import { ProgressRungModelService, PostProgressRung } from "../../model/progress/progress-rung-model.service.ts";
 import { Leg, RungContainer } from "../../shared/rung-generator/rung-util";
+import { RungGeneratorService } from "../../shared/rung-generator/rung-generator.service";
 import { Rung, RungLegData } from "../../model/types/rung";
 import { STATUS_TRUE } from "../../model/types/flag";
+
 @Injectable()
 export class RungViewerAppService {
     private rungLegData: RungLegData;
@@ -18,7 +20,8 @@ export class RungViewerAppService {
     private error: HttpErrorResponse;
 
     constructor(private contentRungModelService: ContentRungModelService,
-                private progressRungModelService: ProgressRungModelService) {
+                private progressRungModelService: ProgressRungModelService,
+                private rungGeneratorService: RungGeneratorService) {
 
     }
 
@@ -117,6 +120,7 @@ export class RungViewerAppService {
 
     play(rungId: number, params: PostProgressRung): Observable<Rung> {
         if (this.isPlayed()) {
+            this.rungGeneratorService.play();
             return of(this.getRung())
         }
         this.setStarting(true);
@@ -124,6 +128,7 @@ export class RungViewerAppService {
             .pipe(
                 finalize(() => {
                     this.setPlayed(true);
+                    this.rungGeneratorService.play();
                     this.contentRungModelService.deleteCache();
                     this.setStarting(false);
                 })

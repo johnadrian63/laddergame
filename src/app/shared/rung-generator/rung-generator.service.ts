@@ -1,12 +1,16 @@
 import * as _ from "lodash";
 import { Injectable } from "@angular/core";
-import { Observable, of, from } from "rxjs";
+import { Observable, of, from, Subscription } from "rxjs";
 import { map } from "rxjs/operators";
 import { Leg, RungContainer, generateRungs } from "./rung-util";
+import { Emitter } from "../../core/emitter/emitter";
+
 @Injectable()
 export class RungGeneratorService {
-    static readonly TOTAL_ROWS = 30;
+    static readonly TOTAL_ROWS = 50;
+    static readonly EVENT_PLAY = "eventOnPlay";
     private currentList: RungContainer[];
+    private emitter: Emitter = new Emitter(Emitter.TYPE_REPLAY);
     constructor() {
     }
 
@@ -25,6 +29,26 @@ export class RungGeneratorService {
     draw(legs: Leg[], rows: number = RungGeneratorService.TOTAL_ROWS): Observable<RungContainer[]> {
         const totalLegs = _.size(legs);
         return this.generateRungs(totalLegs);
+    }
+
+    play(): void {
+        this.publish(RungGeneratorService.EVENT_PLAY);
+    }
+
+    getObservable(eventName: string): Observable<any> {
+        return this.emitter.getObservable(eventName);
+    }
+    
+    publish(eventName: string, data?: any): void {
+        this.emitter.publish(eventName, data);
+    }
+
+    subscribe(eventName: string, successFn: (data?) => void, errorFn?: (e?) => void): Subscription {
+        return this.emitter.subscribe(eventName, successFn, errorFn);
+    }
+
+    destroy(): void {
+        this.emitter.destroy();
     }
 }
 

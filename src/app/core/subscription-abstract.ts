@@ -1,0 +1,19 @@
+import { OnDestroy } from "@angular/core";
+import { Observable, Subject } from "rxjs";
+
+export abstract class SubscriptionAbstract implements OnDestroy {
+    protected destroyInterceptor$: Subject<boolean> = new Subject();
+
+    getDestroyInterceptor(): Observable<boolean> {
+        // disallow mutation: getDestroyInterceptor().next() is not allowed
+        return this.destroyInterceptor$.asObservable();
+    }
+
+    destroySubscriptions(): void {
+        this.destroyInterceptor$.next(true);
+    }
+
+    ngOnDestroy(): void {
+        this.destroySubscriptions();
+    }
+}

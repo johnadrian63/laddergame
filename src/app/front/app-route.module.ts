@@ -35,6 +35,10 @@ const routes: Routes = [
                 loadChildren: "./game-view/game-view.module#GameViewModule"
             },
             {
+                path: "friends",
+                loadChildren: "./participant-view/participant-view.module#ParticipantViewModule"
+            },
+            {
                 path: "purchase",
                 loadChildren: "./purchase-view/purchase-view.module#PurchaseViewModule",
             },

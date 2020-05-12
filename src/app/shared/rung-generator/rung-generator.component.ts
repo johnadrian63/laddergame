@@ -1,5 +1,13 @@
 import * as _ from "lodash";
-import { Component, Input, OnInit, OnDestroy, OnChanges, SimpleChanges } from "@angular/core";
+import { 
+    Component, 
+    Input, 
+    OnInit, 
+    OnDestroy, 
+    OnChanges, 
+    SimpleChanges,
+    ChangeDetectionStrategy 
+} from "@angular/core";
 import {
     RungCell, 
     RungContainer, 
@@ -10,14 +18,15 @@ import { RungGeneratorService } from "./rung-generator.service";
 import { RungState } from "./rung-state";
 import { interval, of } from "rxjs";
 import { takeUntil } from "rxjs/operators";
+import { SubscriptionAbstract } from "../../core/subscription-abstract";
 @Component({
     selector: "app-rung-generator",
     templateUrl: "./rung-generator.component.html",
     styleUrls: [
         "./rung-generator.component.scss"
-    ]
+    ],
 })
-export class RungGeneratorComponent implements OnInit, OnChanges, OnDestroy {
+export class RungGeneratorComponent extends SubscriptionAbstract implements OnInit, OnChanges, OnDestroy {
     @Input() legs: Leg[] = [];
     @Input() rungs: RungContainer[];
     @Input() showRung: boolean = true;
@@ -26,13 +35,34 @@ export class RungGeneratorComponent implements OnInit, OnChanges, OnDestroy {
     private totalRungs: number;
     private currentList: RungContainer[];
     constructor(private rungGeneratorService: RungGeneratorService) {
+        super();
+    }
 
+    ngOnInit() {
+        this.initializeSubscribers();
+    }
+
+    ngOnChanges(changes: SimpleChanges) {
+        if (_.has(changes, "rungs")
+            && changes.rungs.currentValue !== changes.rungs.previousValue) {
+            console.log("REGENARTE", changes.rungs.currentValue);
+            this.initialize();
+        }
+    }
+
+    ngOnDestroy() {
+        this.destroySubscriptions();
     }
 
     private initialize(): void {
         this.totalLegs = _.size(this.getLegs());
         this.totalRungs = _.size(this.getTotalRungs());
         console.log("BUILD RUNG CONTAINERS: ", this.getRungs());
+
+        // const s1 = new RungState(this.rungs);
+        // s1.setColor("#ce26b4");
+        // s1.go(0);
+
         // console.log("this.hasRungs()", this.rungs);
         // console.log("this.hasRungs()", this.hasRungs());
         // if (this.hasRungs()) {
@@ -87,6 +117,23 @@ export class RungGeneratorComponent implements OnInit, OnChanges, OnDestroy {
         // });
     }
 
+    private onPlay(): void {
+        const s1 = new RungState(this.getRungs());
+        s1.setColor("#ce26b4");
+        s1.go(0);
+
+    }
+
+    private initializeSubscribers(): void {
+        this.rungGeneratorService.getObservable(RungGeneratorService.EVENT_PLAY)
+            .pipe(
+                takeUntil(this.destroyInterceptor$)
+            )
+            .subscribe(() => {
+                this.onPlay();
+            });        
+    }
+
     isOn(row: number): boolean {
         return row === MODE_ON;
     }
@@ -126,21 +173,6 @@ export class RungGeneratorComponent implements OnInit, OnChanges, OnDestroy {
             styleObject.color = _.get(leg, "color");
         }
         return styleObject;
-    }
-
-    ngOnInit() {
-        this.initialize();
-    }
-
-    ngOnChanges(changes: SimpleChanges) {
-        if (_.has(changes, "rungs")
-            && changes.rungs.currentValue !== changes.rungs.previousValue) {
-            console.log("REGENARTE", changes.rungs.currentValue);
-            this.initialize();
-        }
-    }
-
-    ngOnDestroy() {
     }
 }
 

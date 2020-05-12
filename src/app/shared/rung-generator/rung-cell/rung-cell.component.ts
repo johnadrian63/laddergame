@@ -1,5 +1,5 @@
 import * as _ from "lodash";
-import { Component, Input, OnInit } from "@angular/core";
+import { Component, Input, OnInit, ChangeDetectionStrategy } from "@angular/core";
 import { RungCell } from "../rung-util";
 
 
@@ -9,7 +9,8 @@ import { RungCell } from "../rung-util";
     styleUrls: [
         "./rung-cell.component.scss",
         "./rung-cell-animation.component.scss"
-    ]
+    ],
+    // changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class RungCellComponent implements OnInit {
     @Input() cell: RungCell;

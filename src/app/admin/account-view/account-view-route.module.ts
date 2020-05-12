@@ -1,8 +1,6 @@
 import { NgModule } from "@angular/core";
 import { RouterModule, Routes } from "@angular/router";
 import { AccountViewComponent } from "./account-view.component";
-import { AccountListViewComponent } from "./account-list-view/account-list-view.component";
-import { AccountDetailViewComponent } from "./account-detail-view/account-detail-view.component";
 const routes: Routes = [
     {
       path: "",
@@ -18,7 +16,7 @@ const routes: Routes = [
         },
         {
             path: "detail/:accountId",
-            component: AccountDetailViewComponent
+            loadChildren: "./account-detail-view/account-detail-view.module#AccountDetailViewModule"
         }
       ]      
     }

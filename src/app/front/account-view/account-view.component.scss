@@ -1,6 +1,9 @@
 @import "../../../assets/scss/common/mixin.scss";
-.nav-item:not(.active) {
-  @include cursor-pointer();
+.nav-item {
+  @include cursor-default();
+  &:not(.active) {
+    @include cursor-pointer();
+  } 
 }
 
 .tab-content {

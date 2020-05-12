@@ -5,7 +5,6 @@ import { RouterModule } from "@angular/router";
 import { NgbModule } from "@ng-bootstrap/ng-bootstrap";
 import { AccountViewRouteModule } from "./account-view-route.module";
 import { AccountViewComponent } from "./account-view.component";
-import { AccountDetailViewComponent } from "./account-detail-view/account-detail-view.component";
 import { AccountViewService } from "./account-view.service";
 
 @NgModule({
@@ -18,11 +17,9 @@ import { AccountViewService } from "./account-view.service";
     ],
     declarations: [
         AccountViewComponent,
-        AccountDetailViewComponent,
     ],
     exports: [
         AccountViewComponent,
-        AccountDetailViewComponent,
     ],
     providers: [
         AccountViewService,
