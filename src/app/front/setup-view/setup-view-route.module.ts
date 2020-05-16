@@ -1,6 +1,7 @@
 import { NgModule } from "@angular/core";
 import { RouterModule, Routes } from "@angular/router";
 import { SetupViewComponent } from "./setup-view.component";
+import { AuthGuardService } from "../../model/site/auth-guard.service";
 const routes: Routes = [
     { 
         path: "", 
@@ -13,7 +14,10 @@ const routes: Routes = [
     },
     {
       path: "edit/:hashKey",
-      component: SetupViewComponent
+      component: SetupViewComponent,
+      canActivate: [
+        AuthGuardService
+      ]
     }
 ];
 @NgModule({

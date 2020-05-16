@@ -4,6 +4,11 @@
             <app-loading [size]="'sm'" [text]="'Saving..'"></app-loading>
         </div>
     </ng-template>
+    <ng-template [ngIf]="hasError()">
+        <div class="alert alert-danger">
+            Service unvailable at the moment. Please try again later
+        </div>
+    </ng-template>
     <form [formGroup]="currentForm" (ngSubmit)="onSubmit()">
         <div class="form-group row mb-2">
           <label class="col-sm-3 col-form-label">First Name:</label>
@@ -76,6 +81,7 @@
     <div class="modal-body">
         <app-change-password 
             [accountId]="getAccountId()"
+            (onSave)="onChangePassword($event)"
             (onClose)="onCloseChangePassword($event)"></app-change-password>
     </div>
 </ng-template>

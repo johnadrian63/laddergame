@@ -1,18 +1,21 @@
 import * as _ from "lodash";
 import { Injectable } from "@angular/core";
-import { Observable, of, from } from "rxjs";
-import { map, finalize } from "rxjs/operators";
+import { HttpErrorResponse } from "@angular/common/http";
+import { Observable, of, from, throwError } from "rxjs";
+import { map, finalize, catchError } from "rxjs/operators";
 import { Account } from "../../../model/types/account";
 import { TokenListHistory } from "../../../model/types/token-history";
 import { IdentityService } from "../../../model/site/identity.service";
 import { IdentityAccountModelService, PutAccount } from "../../../model/identity/identity-account-model.service";
 import { ContentPurchaseTokenModelService } from "../../../model/content/content-purchase-token-model.service";
+import { HttpErrorResponseState } from "../../../core/handler/http-error-response-state";
 
 @Injectable()
 export class AccountPurchaseViewService {
     private initialized: boolean = false;
     private loading: boolean = false;
     private tokenListHistory: TokenListHistory[];
+    private error: HttpErrorResponseState;
     constructor(private identityService: IdentityService,
                 private contentPurchaseTokenModelService: ContentPurchaseTokenModelService) {
     }
@@ -20,10 +23,15 @@ export class AccountPurchaseViewService {
     initialize(): Observable<TokenListHistory[]> {
         this.setLoading(true);
         this.setInitialized(false);
+        this.error = undefined;
         return this.contentPurchaseTokenModelService.getTokenListHistory({
             accountId: this.identityService.getAccountId()        
         })
         .pipe(
+            catchError((error) => {
+                this.setError(error);
+                return throwError(error);
+            }),
             finalize(() => {
                 this.setLoading(false);
                 this.setInitialized(true);
@@ -59,7 +67,20 @@ export class AccountPurchaseViewService {
         return this.loading;
     }
 
+    setError(error: HttpErrorResponse): void {
+        this.error = new HttpErrorResponseState(error);
+    } 
+
+    getError(): HttpErrorResponseState {
+        return this.error;
+    }
+
+    hasError(): boolean {
+        return !_.isUndefined(this.error);
+    }
+
     reset(): void {
+        this.error = undefined;
         this.setInitialized(false);
         this.setLoading(false);
     }

@@ -1,6 +1,7 @@
 import * as _ from "lodash";
 import { Component, ElementRef, ViewChild, Input, Output, EventEmitter } from "@angular/core";
 import { Validators, FormGroup, FormControl, FormBuilder } from "@angular/forms";
+import { HttpErrorResponse } from "@angular/common/http";
 import { finalize, flatMap } from "rxjs/operators";
 import { AuthenticationAdapterService } from "../authentication-adapter/authentication-adapter.service";
 import { AuthenticationAppService } from "../authentication-app.service";
@@ -9,6 +10,7 @@ import { validateFormFields } from "../../../core/utilities/validator/validate-f
 import { Account } from "../../../model/types/account";
 import { ErrorList } from "../../../model/types/error-list";
 import { EMAIL_EXISTS } from "../../../core/constant/error-key";
+import { HttpErrorResponseState } from "../../../core/handler/http-error-response-state";
 
 @Component({
     selector: "app-authentication-register-app",
@@ -28,7 +30,8 @@ export class AuthenticationRegisterAppComponent {
     password = new FormControl();
     passwordConfirm = new FormControl();
  
-    private error: ErrorList[];
+    // private error: ErrorList[];
+    private error: HttpErrorResponseState;
     constructor(private authenticationAppService: AuthenticationAppService,
                 private authenticationAdapterService: AuthenticationAdapterService,
                 private formBuilder: FormBuilder) {
@@ -120,22 +123,29 @@ export class AuthenticationRegisterAppComponent {
                 this.onAuthenticate.emit(true);
             }, (error) => {
                 this.onAuthenticate.emit(false);
-                this.setError(_.get(error, "error"));
-                console.log("LOGIN ERROR: ", this.getErrors());
+                this.setError(error);
+                console.log("LOGIN ERROR: ", this.getErrorList());
             });
     }
 
-    private setError(error: ErrorList[]): void {
-        this.error = error;
-        console.log("ERRORS");
+    private setError(error: HttpErrorResponse): void {
+        this.error = new HttpErrorResponseState(error);
     }
 
-    getErrors(): ErrorList[] {
+    hasError(): boolean {
+        return !_.isUndefined(this.error);
+    }
+
+    getError(): HttpErrorResponseState {
         return this.error;
     }
 
+    getErrorList(): ErrorList[] {
+        return this.hasError() && this.getError().getErrorList();
+    }
+
     getEmailErrors(): string[] {
-        return _.get(this.getErrors(), "email");
+        return _.get(this.getErrorList(), "email");
     }
 
     isEmailTaken(): boolean {

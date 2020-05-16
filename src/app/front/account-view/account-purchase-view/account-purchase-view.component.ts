@@ -8,6 +8,8 @@ import {
 import { IdentityService } from "../../../model/site/identity.service";
 import { Token } from "../../../model/types/token";
 import { AccountPurchaseViewService } from "./account-purchase-view.service";
+import { HttpErrorResponseState } from "../../../core/handler/http-error-response-state";
+
 @Component({
     selector: "app-account-purchase-view",
     templateUrl: "./account-purchase-view.component.html",
@@ -47,7 +49,14 @@ export class AccountPurchaseViewComponent {
     hasTokenList(): boolean {
         return this.accountPurchaseViewService.hasTokenList();
     }
-    
+
+    hasError(): boolean {
+        return this.accountPurchaseViewService.hasError();
+    }
+
+    getError(): HttpErrorResponseState {
+        return this.accountPurchaseViewService.getError();
+    }
 
     getDateString(date: string): string {
         return moment(date).format("MM/DD/YYYY");

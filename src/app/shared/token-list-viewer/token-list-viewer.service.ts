@@ -6,11 +6,13 @@ import { Observable, of, from, throwError } from "rxjs";
 import { map, flatMap, finalize, catchError } from "rxjs/operators";
 import { ContentTokenStateService } from "../../model/content/content-token-state.service";
 import { Token } from "../../model/types/token";
+import { HttpErrorResponseState } from "../../core/handler/http-error-response-state";
+
 @Injectable()
 export class TokenListViewerService {
     private initialized: boolean = false;
     private tokens: Token[];
-    private error: HttpErrorResponse;
+    private error: HttpErrorResponseState;
     constructor(private contentTokenStateService: ContentTokenStateService) {
     }
 
@@ -37,10 +39,10 @@ export class TokenListViewerService {
     }
 
     setError(error: HttpErrorResponse): void {
-        this.error = error;
+        this.error = new HttpErrorResponseState(error);
     }
 
-    getError(): HttpErrorResponse {
+    getError(): HttpErrorResponseState {
         return this.error;
     }
 

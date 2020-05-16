@@ -1,13 +1,14 @@
 import * as _ from "lodash";
 import { Component, ElementRef, ViewChild, Input, Output, EventEmitter } from "@angular/core";
 import { Validators, FormGroup, FormControl, FormBuilder } from "@angular/forms";
+import { HttpErrorResponse } from "@angular/common/http";
 import { finalize, map } from "rxjs/operators";
 import { CookieService } from "ngx-cookie-service";
 import { AuthenticationAppService } from "../authentication-app.service";
 import { AuthenticationAdapterService } from "../authentication-adapter/authentication-adapter.service";
 import { ConnectionFactoryService } from "../../../core/connection/connection-factory.service";
 import { validateFormFields } from "../../../core/utilities/validator/validate-form-fields";
-
+import { HttpErrorResponseState } from "../../../core/handler/http-error-response-state";
 
 @Component({
     selector: "app-authentication-login-app",
@@ -23,7 +24,7 @@ export class AuthenticationLoginAppComponent {
     currentForm: FormGroup;
     email = new FormControl();
     password = new FormControl();
-
+    private error: HttpErrorResponseState;
     private credentialsInvalid: boolean = false;
     constructor(private authenticationAppService: AuthenticationAppService,
                 private authenticationAdapterService: AuthenticationAdapterService,
@@ -53,20 +54,12 @@ export class AuthenticationLoginAppComponent {
     }
 
     onSubmit(): void {
-        this.setCredentialInvalid(false);
+        this.setError(undefined);
         if (!this.currentForm.valid) {
             validateFormFields(this.currentForm);
             return;
         }
         this.login();
-    }
-    
-    isCredentialsInvalid(): boolean {
-        return this.credentialsInvalid;
-    }
-
-    setCredentialInvalid(invalid: boolean): boolean {
-        return this.credentialsInvalid = invalid;
     }
 
     isLoading(): boolean {
@@ -92,10 +85,22 @@ export class AuthenticationLoginAppComponent {
             .subscribe(() => {
                 this.onAuthenticate.emit(true);
             }, error => {
+                this.setError(error);
                 this.onAuthenticate.emit(false);
-                this.setCredentialInvalid(true);
                 console.log("LOGIN ERROR: ", error);
             });
+    }
+
+    private setError(error: HttpErrorResponse): void {
+        this.error = new HttpErrorResponseState(error);
+    }
+
+    hasError(): boolean {
+        return !_.isUndefined(this.error);
+    }
+
+    getError(): HttpErrorResponseState {
+        return this.error;
     }
     
     shouldShowCallToAction(): boolean {

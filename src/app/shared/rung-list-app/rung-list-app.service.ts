@@ -14,6 +14,7 @@ import {
     DeleteRungParams 
 } from "../../model/identity/identity-rung-model.service";
 import { Rung } from "../../model/types/rung";
+import { HttpErrorResponseState } from "../../core/handler/http-error-response-state";
 
 @Injectable()
 export class RungListAppService {
@@ -26,7 +27,7 @@ export class RungListAppService {
     private currentList: Rung[] = [];
     private currentCount: number = 0;
     private initialized: boolean = false;
-    private error: string;
+    private error: HttpErrorResponseState;
     private loadingDelete: boolean = false;
     private loadingGet: boolean = true;
     private currentParams: GetRungAccountParams = {};
@@ -90,21 +91,24 @@ export class RungListAppService {
         return RungListAppService.PAGE_SIZES;
     }
     
+    hasError(): boolean {
+        return !_.isUndefined(this.error);
+    }
+
     isErrorEmpty(): boolean {
-        return this.error ==  RungListAppService.ERROR_EMPTY;
+        return this.hasError() && this.getError().isErrorNotFound();
     }
 
     isErrorUnvailable(): boolean {
-        return this.error ==  RungListAppService.ERROR_UNAVAILABLE;
+        return this.hasError() && this.getError().isError5xx();
     }
 
     setError(error: HttpErrorResponse): void {
-        if (_.get(error, "status") < INTERNAL_SERVER_ERROR) {
-            this.error = RungListAppService.ERROR_EMPTY;
-            return;
-        }
+        this.error = new HttpErrorResponseState(error);
+    }
 
-        this.error = RungListAppService.ERROR_UNAVAILABLE;
+    getError(): HttpErrorResponseState {
+        return this.error;
     }
 
     isLoadingDelete(): boolean {

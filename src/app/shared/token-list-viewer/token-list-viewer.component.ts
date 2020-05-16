@@ -11,6 +11,8 @@ import {
 import { ContentTokenStateService } from "../../model/content/content-token-state.service";
 import { Token } from "../../model/types/token";
 import { TokenListViewerService } from "./token-list-viewer.service";
+import { HttpErrorResponseState } from "../../core/handler/http-error-response-state";
+
 @Component({
     selector: "app-token-list-viewer",
     templateUrl: "./token-list-viewer.component.html",
@@ -52,8 +54,8 @@ export class TokenListViewerComponent implements OnInit, OnDestroy {
         return this.tokenListViewerService.isInitialized();
     }
 
-    isNotFoundError(): boolean {
-        return this.tokenListViewerService.isNotFoundError();
+    getError(): HttpErrorResponseState {
+        return this.tokenListViewerService.getError();
     }
 
     hasError(): boolean {

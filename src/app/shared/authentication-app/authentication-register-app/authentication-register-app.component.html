@@ -1,7 +1,13 @@
 <h3 class="mb-3">Registration</h3>
-<div *ngIf="isEmailTaken()" class="alert alert-danger">
-    Email is already taken.
-</div>
+<ng-template [ngIf]="hasError()">
+    <div *ngIf="getError().isErrorMethodNotAllowed()" class="alert alert-danger">
+        <span *ngIf="isEmailTaken()">Email is already taken.</span>
+        <span *ngIf="!isEmailTaken()">Invalid registration data.</span>
+    </div>    
+    <div *ngIf="getError().isError5xx()" class="alert alert-danger">
+        Service unvailable at the moment. Please try again later.
+    </div>    
+</ng-template>
 <form [formGroup]="currentForm" (ngSubmit)="onSubmit()">
     <app-loading *ngIf="isLoading()" [type]="'overlay'" [size]="'sm'"></app-loading>
     <div class="form-group">

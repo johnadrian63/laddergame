@@ -6,6 +6,7 @@ import {
     OnInit,
     OnDestroy 
 } from "@angular/core";
+import { Router } from "@angular/router";
 import { Validators, FormGroup, FormControl, FormBuilder } from "@angular/forms";
 import { NgbModal, NgbModalRef, NgbModalOptions, ModalDismissReasons } from "@ng-bootstrap/ng-bootstrap";
 import { IdentityService } from "../../../model/site/identity.service";
@@ -31,7 +32,8 @@ export class AccountDetailViewComponent implements OnInit, OnDestroy {
     constructor(private accountDetailViewService: AccountDetailViewService,
                 private identityService: IdentityService,
                 private formBuilder: FormBuilder,
-                private modalService: NgbModal) {
+                private modalService: NgbModal,
+                private router: Router) {
     }
 
     ngOnInit() {
@@ -137,8 +139,20 @@ export class AccountDetailViewComponent implements OnInit, OnDestroy {
         this.modalService.dismissAll();
     }
 
+    onChangePassword(): void {
+        this.identityService.logout()
+            .subscribe(() => {
+                this.onCloseChangePassword();
+                this.router.navigate(["/welcome"]);
+            });
+    }
+
     getAccountId(): number {
         return this.identityService.getAccountId();
+    }
+
+    hasError(): boolean {
+        return this.accountDetailViewService.hasError();
     }
 
     private validateFormFields(formGroup: FormGroup): void {

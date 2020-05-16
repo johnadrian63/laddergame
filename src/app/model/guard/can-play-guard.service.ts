@@ -15,7 +15,6 @@ export class CanPlayGuardService implements CanActivate {
     constructor(private contentRungModelService: ContentRungModelService,
                 private identityService: IdentityService,
                 private router: Router) {
-            
     }
 
     canActivate(route: ActivatedRouteSnapshot): Observable<boolean> {

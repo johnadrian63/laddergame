@@ -1,6 +1,9 @@
 <h3 class="mb-3">Login</h3>
-<div *ngIf="isCredentialsInvalid()" class="alert alert-danger">
+<div *ngIf="hasError() && getError().isErrorNotFound()" class="alert alert-danger">
     Invalid Email or Password.
+</div>
+<div *ngIf="hasError() && getError().isError5xx()" class="alert alert-danger">
+    Service unvailable at the moment. Please try again later.
 </div>
 <form [formGroup]="currentForm" (ngSubmit)="onSubmit()">
     <app-loading *ngIf="isLoading()" [type]="'overlay'" [size]="'sm'"></app-loading>
@@ -36,8 +39,7 @@
     <ng-template [ngIf]="shouldShowCallToAction()">
         <div class="text-center">
             <span class="mr-2">New to Laddergame?</span> <a [routerLink]="" (click)="gotoRegister()">Create an account</a>
-        </div>
-    
+        </div>    
     </ng-template>
     <!-- <div class="d-flex flex-column">
         <p class="text-center py-0 my-1">or</p>

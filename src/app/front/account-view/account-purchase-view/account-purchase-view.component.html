@@ -4,9 +4,12 @@
             <app-loading [size]="'sm'" [text]="'Loading..'"></app-loading>
         </div>
     </ng-template>
-    <ng-template [ngIf]="!isLoading() && isInitialized() && !hasTokenList()">
-        <div class="text-center py-4">
-            <span>No purchase history.</span>
+    <ng-template [ngIf]="hasError()">
+        <div *ngIf="getError().isErrorNotFound()" class="alert alert-info mb-0 rounded-0">
+            No purchase history.
+        </div>
+        <div *ngIf="getError().isError5xx()" class="alert alert-danger mb-0 rounded-0">
+            Service unvailable at the moment. Please try again later
         </div>
     </ng-template>
     <ng-template [ngIf]="!isLoading() && isInitialized() && hasTokenList()">

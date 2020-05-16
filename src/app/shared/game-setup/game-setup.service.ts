@@ -9,6 +9,7 @@ import { Rung, LegRungMatch } from "../../model/types/rung";
 import { IdentityRungModelService, PostRungParams } from "../../model/identity/identity-rung-model.service";
 import { ContentRungModelService } from "../../model/content/content-rung-model.service";
 import { GameSetupStateService } from "./game-setup-state.service";
+import { HttpErrorResponseState } from "../../core/handler/http-error-response-state";
 
 @Injectable()
 export class GameSetupService {
@@ -18,7 +19,7 @@ export class GameSetupService {
     private originalLegs: Leg[] = [];
     private rung: Rung;
     private rungNodes: RungContainer[] = [];
-    private error: HttpErrorResponse;
+    private error: HttpErrorResponseState;
     private description: string = "";
     constructor(private rungGeneratorService: RungGeneratorService,
                 private contentRungModelService: ContentRungModelService,
@@ -196,8 +197,7 @@ export class GameSetupService {
 
     save(params: PostRungParams): Observable<Rung> {
         this.gameSetupStateService.setLoading(true);
-        this.setError(undefined);
-
+        this.error = undefined;
         let rungObservable = this.identityRungModelService.post(params);
         if (this.hasRungId()) {
             rungObservable = this.identityRungModelService.put(this.getRungId(), params);
@@ -316,7 +316,7 @@ export class GameSetupService {
     }
 
     setError(error: HttpErrorResponse): void {
-        this.error = error;
+        this.error = new HttpErrorResponseState(error);
     }
 
     hasError(): boolean {

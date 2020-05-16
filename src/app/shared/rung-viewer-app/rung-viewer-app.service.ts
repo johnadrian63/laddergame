@@ -10,6 +10,7 @@ import { Leg, RungContainer } from "../../shared/rung-generator/rung-util";
 import { RungGeneratorService } from "../../shared/rung-generator/rung-generator.service";
 import { Rung, RungLegData } from "../../model/types/rung";
 import { STATUS_TRUE } from "../../model/types/flag";
+import { HttpErrorResponseState } from "../../core/handler/http-error-response-state";
 
 @Injectable()
 export class RungViewerAppService {
@@ -17,7 +18,7 @@ export class RungViewerAppService {
     private initialized: boolean = false;
     private starting: boolean = false;
     private played: boolean = false;
-    private error: HttpErrorResponse;
+    private error: HttpErrorResponseState;
 
     constructor(private contentRungModelService: ContentRungModelService,
                 private progressRungModelService: ProgressRungModelService,
@@ -90,12 +91,12 @@ export class RungViewerAppService {
         return _.get(this.getRungLegData(), "legs", []);
     }
 
-    getError(): HttpErrorResponse {
+    getError(): HttpErrorResponseState {
         return this.error;
     }
 
     setError(error: HttpErrorResponse): void {
-        this.error = error;
+        this.error = new HttpErrorResponseState(error);
     }
 
     hasError(): boolean {
@@ -103,11 +104,11 @@ export class RungViewerAppService {
     }
 
     isEmpty(): boolean {
-        return this.hasError() && this.getErrorStatus() == NOT_FOUND;
+        return this.hasError() && this.getError().isErrorNotFound();
     }
 
     isUnvailable(): boolean {
-        return this.hasError() && this.getErrorStatus() != NOT_FOUND; 
+        return this.hasError() && this.getError().isError5xx();
     }
 
     isStarted(): boolean {

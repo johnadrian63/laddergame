@@ -1,15 +1,18 @@
 import * as _ from "lodash";
 import { Injectable } from "@angular/core";
-import { Observable, of, from } from "rxjs";
-import { map, finalize } from "rxjs/operators";
+import { HttpErrorResponse } from "@angular/common/http";
+import { Observable, of, from, throwError } from "rxjs";
+import { map, finalize, catchError } from "rxjs/operators";
 import { Account } from "../../../model/types/account";
 import { IdentityService } from "../../../model/site/identity.service";
 import { IdentityAccountModelService, PutAccount } from "../../../model/identity/identity-account-model.service";
+import { HttpErrorResponseState } from "../../../core/handler/http-error-response-state";
 
 @Injectable()
 export class AccountDetailViewService {
     private edit: boolean = false;
     private loading: boolean = false;
+    private error: HttpErrorResponseState;
 
     constructor(private identityService: IdentityService,
                 private identityAccountModelService: IdentityAccountModelService) {
@@ -47,8 +50,13 @@ export class AccountDetailViewService {
 
     save(params: PutAccount): Observable<Account> {
         this.setLoading(true);
+        this.error = undefined;
         return this.identityAccountModelService.putAccount(this.identityService.getAccountId(), params)
             .pipe(
+                catchError((error) => {
+                    this.setError(error);
+                    return throwError(error);
+                }),
                 finalize(() => {
                     this.setLoading(false);
                 }),
@@ -60,7 +68,20 @@ export class AccountDetailViewService {
             );
     }
 
+    setError(error: HttpErrorResponse): void {
+        this.error = new HttpErrorResponseState(error);
+    } 
+
+    getError(): HttpErrorResponseState {
+        return this.error;
+    }
+
+    hasError(): boolean {
+        return !_.isUndefined(this.error);
+    }
+
     reset(): void {
+        this.error = undefined;
         this.setEdit(false);
         this.setLoading(false);
     }

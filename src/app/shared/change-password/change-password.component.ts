@@ -11,6 +11,8 @@ import { Validators, FormGroup, FormControl, FormBuilder } from "@angular/forms"
 import { matchValueValidator } from "../../core/utilities/validator/match-value-validator";
 import { validateFormFields } from "../../core/utilities/validator/validate-form-fields";
 import { ChangePasswordService } from "./change-password.service";
+import { HttpErrorResponseState } from "../../core/handler/http-error-response-state";
+
 @Component({
     selector: "app-change-password",
     templateUrl: "./change-password.component.html",
@@ -21,6 +23,7 @@ import { ChangePasswordService } from "./change-password.service";
 export class ChangePasswordComponent {
     @Input() accountId: number = 0;
     @Output() onClose: EventEmitter<boolean> = new EventEmitter<boolean>();
+    @Output() onSave: EventEmitter<boolean> = new EventEmitter<boolean>();
     currentForm: FormGroup;
     passwordCurrent = new FormControl();
     passwordNew = new FormControl();
@@ -73,15 +76,21 @@ export class ChangePasswordComponent {
                 newPassword: this.passwordNew.value,
             })
             .subscribe(() => {
-                this.onClose.emit(true);
+                this.onSave.emit(true);
             }, () => {
-                this.onClose.emit(true);
-
             });
     }
 
     isLoading(): boolean {
         return this.changePasswordService.isLoading();
+    }
+
+    hasError(): boolean {
+        return this.changePasswordService.hasError();
+    }
+
+    getError(): HttpErrorResponseState {
+        return this.changePasswordService.getError();
     }
 
     close(): void {

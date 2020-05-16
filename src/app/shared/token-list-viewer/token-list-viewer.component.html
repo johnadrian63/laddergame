@@ -8,10 +8,10 @@
     </ng-template>
 
     <ng-template [ngIf]="hasError()">
-        <ng-template [ngIf]="isNotFoundError()">
+        <ng-template [ngIf]="getError().isErrorNotFound()">
             <div class="text-center py-4">You have no tokens available.</div>
         </ng-template>
-        <ng-template [ngIf]="!isNotFoundError()">
+        <ng-template [ngIf]="getError().isError5xx()">
             <div class="text-center py-4">Service unvailable at the moment. Please try again later.</div>
         </ng-template>
     </ng-template>
