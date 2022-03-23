@@ -5,22 +5,20 @@ import { InitializeGuardService } from "../model/site/initialize-guard.service";
 const routes: Routes = [
     {
         path: "",
-        canActivate: [
-            InitializeGuardService
-        ],
+        canActivate: [InitializeGuardService],
         children: [
             {
-                path: '',
+                path: "",
                 redirectTo: "about",
-                pathMatch: "full"
+                pathMatch: "full",
             },
             {
                 path: "about",
-                loadChildren: "./about-view/about-view.module#AboutViewModule"
+                loadChildren: "./about-view/about-view.module#AboutViewModule",
             },
             {
                 path: "welcome",
-                loadChildren: "./about-view/about-view.module#AboutViewModule"
+                loadChildren: "./about-view/about-view.module#AboutViewModule",
             },
             {
                 path: "setup",
@@ -28,32 +26,37 @@ const routes: Routes = [
             },
             {
                 path: "play",
-                loadChildren: "./play-view/play-view.module#PlayViewModule"
+                loadChildren: "./demo-view/demo-view.module#DemoViewModule",
+                // loadChildren: "./play-view/play-view.module#PlayViewModule",
             },
             {
                 path: "game",
-                loadChildren: "./game-view/game-view.module#GameViewModule"
+                loadChildren: "./game-view/game-view.module#GameViewModule",
             },
             {
                 path: "friends",
-                loadChildren: "./participant-view/participant-view.module#ParticipantViewModule"
+                loadChildren:
+                    "./participant-view/participant-view.module#ParticipantViewModule",
             },
             {
                 path: "purchase",
-                loadChildren: "./purchase-view/purchase-view.module#PurchaseViewModule",
+                loadChildren:
+                    "./purchase-view/purchase-view.module#PurchaseViewModule",
             },
             {
                 path: "account",
-                loadChildren: "./account-view/account-view.module#AccountViewModule"
-            }
-        ]
-    }
+                loadChildren:
+                    "./account-view/account-view.module#AccountViewModule",
+            },
+            {
+                path: "demo",
+                loadChildren: "./demo-view/demo-view.module#DemoViewModule",
+            },
+        ],
+    },
 ];
 
 @NgModule({
-  imports: [
-    BrowserModule,
-    RouterModule.forRoot(routes)
-  ],
+    imports: [BrowserModule, RouterModule.forRoot(routes)],
 })
 export class AppRouteModule {}

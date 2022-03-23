@@ -1,13 +1,13 @@
 import * as _ from "lodash";
-import { 
-    Component, 
-    ElementRef, 
-    ViewChild, 
+import {
+    Component,
+    ElementRef,
+    ViewChild,
     OnInit,
     OnDestroy,
     Input,
     Output,
-    EventEmitter
+    EventEmitter,
 } from "@angular/core";
 import { throwError } from "rxjs";
 import { flatMap, finalize, catchError } from "rxjs/operators";
@@ -22,21 +22,22 @@ import { NgbPopover, ModalDismissReasons } from "@ng-bootstrap/ng-bootstrap";
 @Component({
     selector: "app-game-setup",
     templateUrl: "./game-setup.component.html",
-    styleUrls: [
-        "./game-setup.component.scss"
-    ]
+    styleUrls: ["./game-setup.component.scss"],
 })
 export class GameSetupComponent implements OnInit, OnDestroy {
-    @ViewChild("proceedConfirmPopover", {static: false}) proceedConfirmPopover: NgbPopover;
-    @ViewChild("saveConfirmPopover", {static: false}) saveConfirmPopover: NgbPopover;
+    @ViewChild("proceedConfirmPopover", { static: false })
+    proceedConfirmPopover: NgbPopover;
+    @ViewChild("saveConfirmPopover", { static: false })
+    saveConfirmPopover: NgbPopover;
     @Input() accountId: number;
     @Input() hashKey: string;
     @Output() onSaved: EventEmitter<Rung> = new EventEmitter<Rung>();
-    constructor(private contentRungModelService: ContentRungModelService,
-                private gameSetupStateService: GameSetupStateService,
-                private gameSetupService: GameSetupService,
-                private rungGeneratorService: RungGeneratorService) {
-    }
+    constructor(
+        private contentRungModelService: ContentRungModelService,
+        private gameSetupStateService: GameSetupStateService,
+        private gameSetupService: GameSetupService,
+        private rungGeneratorService: RungGeneratorService
+    ) {}
 
     ngOnInit() {
         this.gameSetupService.setDebugMode(false);
@@ -45,8 +46,8 @@ export class GameSetupComponent implements OnInit, OnDestroy {
 
     ngOnDestroy() {
         this.gameSetupStateService.gotoFirstStep();
-        this.gameSetupService.setDescription(undefined);        
-        this.gameSetupService.setError(undefined);        
+        this.gameSetupService.setDescription(undefined);
+        this.gameSetupService.setError(undefined);
     }
 
     private initializeByHashKey(): void {
@@ -90,8 +91,11 @@ export class GameSetupComponent implements OnInit, OnDestroy {
 
     goNext(): void {
         const currentStep = this.gameSetupStateService.getCurrentStep();
-        if (this.isStepGenerateRungs() 
-            && (!this.gameSetupService.hasRungs() || this.gameSetupService.isLegModified())) {
+        if (
+            this.isStepGenerateRungs() &&
+            (!this.gameSetupService.hasRungs() ||
+                this.gameSetupService.isLegModified())
+        ) {
             this.proceedConfirmPopover.open();
             return;
         }
@@ -155,7 +159,7 @@ export class GameSetupComponent implements OnInit, OnDestroy {
         popover.open();
     }
 
-    save(): void{
+    save(): void {
         this.closeSavePopover();
         if (!this.gameSetupService.hasDescription()) {
             this.openSavePopover();
@@ -165,16 +169,15 @@ export class GameSetupComponent implements OnInit, OnDestroy {
         const rungParams = {
             accountId: this.getAccountId(),
             description: this.gameSetupService.getDescription(),
-            rungNodes: this.gameSetupService.getGeneratedRungs()
+            rungNodes: this.gameSetupService.getGeneratedRungs(),
         };
 
-        this.gameSetupService.save(rungParams)
-            .subscribe((rung) => {
-                this.onSaved.emit(undefined);
-                this.gameSetupService.reset(); 
-            });
+        this.gameSetupService.save(rungParams).subscribe((rung) => {
+            this.onSaved.emit(undefined);
+            this.gameSetupService.reset();
+        });
     }
-    
+
     isLoading(): boolean {
         return this.gameSetupStateService.isLoading();
     }

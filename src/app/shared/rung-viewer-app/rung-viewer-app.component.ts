@@ -1,16 +1,21 @@
 import "../../../assets/scss/global/rung-viewer-app.scss";
 import * as _ from "lodash";
-import { 
-    Component, 
-    ElementRef, 
-    ViewChild, 
+import {
+    Component,
+    ElementRef,
+    ViewChild,
     Input,
     OnInit,
     OnDestroy,
-    TemplateRef
+    TemplateRef,
 } from "@angular/core";
 import { Router } from "@angular/router";
-import { NgbModal, NgbModalRef, NgbModalOptions, ModalDismissReasons } from "@ng-bootstrap/ng-bootstrap";
+import {
+    NgbModal,
+    NgbModalRef,
+    NgbModalOptions,
+    ModalDismissReasons,
+} from "@ng-bootstrap/ng-bootstrap";
 import { ContentRungModelService } from "../../model/content/content-rung-model.service.ts";
 import { ContentTokenStateService } from "../../model/content/content-token-state.service.ts";
 import { ProgressRungModelService } from "../../model/progress/progress-rung-model.service.ts";
@@ -23,42 +28,44 @@ import { RungViewerAppService } from "./rung-viewer-app.service";
 @Component({
     selector: "app-rung-viewer-app",
     templateUrl: "./rung-viewer-app.component.html",
-    styleUrls: [
-        "./rung-viewer-app.component.scss"
-    ]
+    styleUrls: ["./rung-viewer-app.component.scss"],
 })
 export class RungViewerAppComponent implements OnInit, OnDestroy {
-    @ViewChild("tokenListViewerContent", {static: false}) tokenListViewerContent: NgbModal;
-    @ViewChild("gameResultContent", {static: false}) gameResultModal: NgbModal;
-    @ViewChild("buyWallContent", {static: false}) buyWallContent: NgbModal;
+    @ViewChild("tokenListViewerContent", { static: false })
+    @ViewChild("gameResultContent", { static: false })
+    @ViewChild("buyWallContent", { static: false })
+    buyWallContent: NgbModal;
+    tokenListViewerContent: NgbModal;
+    gameResultModal: NgbModal;
     @Input() rungId: number;
     @Input() hashKey: string;
     @Input() accountId: number;
+    @Input() legs: Leg[] = [];
+    @Input() rungs: RungContainer[];
     private rungLegData: RungLegData;
     private showRung: boolean = true;
     private tokenListViewerModalRef: NgbModalRef;
     private buyWallModalRef: NgbModalRef;
     private currentToken: Token;
-    constructor(private rungViewerAppService: RungViewerAppService,
-                private progressRungModelService: ProgressRungModelService,
-                private contentRungModelService: ContentRungModelService,
-                private contentTokenStateService: ContentTokenStateService,
-                private router: Router,
-                private modalService: NgbModal) {
-    }
+    constructor(
+        private rungViewerAppService: RungViewerAppService,
+        private progressRungModelService: ProgressRungModelService,
+        private contentRungModelService: ContentRungModelService,
+        private contentTokenStateService: ContentTokenStateService,
+        private router: Router,
+        private modalService: NgbModal
+    ) {}
 
     ngOnInit() {
         this.initialize();
     }
 
-    ngOnDestroy() {
-
-    }
+    ngOnDestroy() {}
 
     private initialize(): void {
-        this.rungViewerAppService.getData(this.getHashKey())
-            .subscribe(() => {
-            });
+        this.rungViewerAppService
+            .getData(this.getHashKey())
+            .subscribe(() => {});
     }
 
     isInitialized(): boolean {
@@ -96,7 +103,7 @@ export class RungViewerAppComponent implements OnInit, OnDestroy {
     getRungNodes(): RungContainer[] {
         return this.rungViewerAppService.getRungNodes();
     }
-    
+
     getLegs(): Leg[] {
         return this.rungViewerAppService.getLegs();
     }
@@ -139,14 +146,14 @@ export class RungViewerAppComponent implements OnInit, OnDestroy {
 
     openTokenListViewer(): void {
         this.modalService.open(this.tokenListViewerContent, {
-            centered: true
+            centered: true,
         });
     }
 
     openBuyWall(): void {
         this.modalService.open(this.buyWallContent, {
             centered: true,
-            size: "xs"
+            size: "xs",
         });
     }
 
@@ -163,12 +170,14 @@ export class RungViewerAppComponent implements OnInit, OnDestroy {
     }
 
     onPlay(): void {
-        if (!this.contentTokenStateService.hasAvailableTokens()
-            && !this.isPlayed()) {
+        if (
+            !this.contentTokenStateService.hasAvailableTokens() &&
+            !this.isPlayed()
+        ) {
             this.openBuyWall();
             return;
         }
-        
+
         if (!this.isPlayed()) {
             this.openTokenListViewer();
             return;
@@ -176,19 +185,21 @@ export class RungViewerAppComponent implements OnInit, OnDestroy {
         this.play();
     }
 
-    play(): void {        
+    play(): void {
         const params = {
             accountId: this.getAccountId(),
             tokenId: this.getCurrentTokenId(),
         };
         this.modalService.dismissAll();
-        this.rungViewerAppService.play(this.getRungId(), params)
+        this.rungViewerAppService
+            .play(this.getRungId(), params)
             .subscribe(() => {
                 this.contentTokenStateService.reset();
-                this.contentTokenStateService.initializeTokenListHistoryCount({
-                    accountId: this.getAccountId()
-                })
-                .subscribe();
+                this.contentTokenStateService
+                    .initializeTokenListHistoryCount({
+                        accountId: this.getAccountId(),
+                    })
+                    .subscribe();
             });
     }
 }

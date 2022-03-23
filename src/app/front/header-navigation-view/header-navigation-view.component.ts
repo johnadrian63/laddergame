@@ -1,8 +1,24 @@
 import * as _ from "lodash";
-import { Component, ElementRef, ViewChild, OnInit, OnDestroy } from "@angular/core";
+import {
+    Component,
+    ElementRef,
+    ViewChild,
+    OnInit,
+    OnDestroy,
+} from "@angular/core";
 import { finalize, map, take } from "rxjs/operators";
-import { Router, ActivatedRoute, NavigationEnd, RouterEvent } from "@angular/router";
-import { NgbModal, NgbModalRef, NgbModalOptions, ModalDismissReasons } from "@ng-bootstrap/ng-bootstrap";
+import {
+    Router,
+    ActivatedRoute,
+    NavigationEnd,
+    RouterEvent,
+} from "@angular/router";
+import {
+    NgbModal,
+    NgbModalRef,
+    NgbModalOptions,
+    ModalDismissReasons,
+} from "@ng-bootstrap/ng-bootstrap";
 import { ContentRungModelService } from "../../model/content/content-rung-model.service";
 import { ContentTokenStateService } from "../../model/content/content-token-state.service";
 import { ContentPurchaseTokenModelService } from "../../model/content/content-purchase-token-model.service";
@@ -13,40 +29,40 @@ import { AuthenticationAppService } from "../../shared/authentication-app/authen
 @Component({
     selector: "app-header-navigation-view",
     templateUrl: "./header-navigation-view.component.html",
-    styleUrls: [
-        "./header-navigation-view.component.scss"
-    ]
+    styleUrls: ["./header-navigation-view.component.scss"],
 })
 export class HeaderNavigationViewComponent implements OnInit, OnDestroy {
-    @ViewChild("authenticationAppContent", {static: false}) authenticationAppContent: NgbModal;
-    @ViewChild("claimTokenContent", {static: false}) claimTokenContent: NgbModal;
-    @ViewChild("tokenListViewerContent", {static: false}) tokenListViewerContent: NgbModal;
+    @ViewChild("authenticationAppContent", { static: false })
+    authenticationAppContent: NgbModal;
+    @ViewChild("claimTokenContent", { static: false })
+    claimTokenContent: NgbModal;
+    @ViewChild("tokenListViewerContent", { static: false })
+    tokenListViewerContent: NgbModal;
     private navCanvasOpen: boolean = false;
     private authType = AuthenticationAppService.AUTH_TYPE_LOGIN;
     private authenticationModalRef: NgbModalRef;
     private claimTokenModalRef: NgbModalRef;
     private tokenListViewerModalRef: NgbModalRef;
-    constructor(private modalService: NgbModal,
-                private identityService: IdentityService,
-                private contentRungModelService: ContentRungModelService,
-                private contentPurchaseTokenModelService: ContentPurchaseTokenModelService,
-                private contentTokenStateService: ContentTokenStateService,
-                private authenticationAppService: AuthenticationAppService,
-                private route: ActivatedRoute,
-                private router: Router) {
-    }
+    constructor(
+        private modalService: NgbModal,
+        private identityService: IdentityService,
+        private contentRungModelService: ContentRungModelService,
+        private contentPurchaseTokenModelService: ContentPurchaseTokenModelService,
+        private contentTokenStateService: ContentTokenStateService,
+        private authenticationAppService: AuthenticationAppService,
+        private route: ActivatedRoute,
+        private router: Router
+    ) {}
 
     ngOnInit() {
         this.initialize();
         this.initializeSubscribers();
     }
 
-    ngOnDestroy() {
-    }
+    ngOnDestroy() {}
 
-    private initialize(): void {
-    }
-    
+    private initialize(): void {}
+
     private initializeIdentityCalls(): void {
         if (!this.identityService.hasIdentity()) {
             return;
@@ -57,13 +73,11 @@ export class HeaderNavigationViewComponent implements OnInit, OnDestroy {
 
     private initializeTokens(): void {
         const params = {
-            accountId: this.getAccountId()
+            accountId: this.getAccountId(),
         };
         this.contentTokenStateService
             .initializeTokenListHistoryCount(params)
-            .subscribe((tokenListHistoryCount) => {
-            });
-
+            .subscribe((tokenListHistoryCount) => {});
     }
 
     private initializeSubscribers(): void {
@@ -115,11 +129,11 @@ export class HeaderNavigationViewComponent implements OnInit, OnDestroy {
             this.openRegister();
             return;
         }
-        this.router.navigate(["/play/list"]);        
+        this.router.navigate(["/play/list"]);
     }
 
     navigateToPurchase(): void {
-        if (this.identityService.isAnonymous()) { 
+        if (this.identityService.isAnonymous()) {
             this.openRegister();
             return;
         }
@@ -136,7 +150,9 @@ export class HeaderNavigationViewComponent implements OnInit, OnDestroy {
     }
 
     isAuthTypeRegister(): boolean {
-        return this.getAuthType() == AuthenticationAppService.AUTH_TYPE_REGISTER;
+        return (
+            this.getAuthType() == AuthenticationAppService.AUTH_TYPE_REGISTER
+        );
     }
 
     openLogin(): void {
@@ -150,19 +166,27 @@ export class HeaderNavigationViewComponent implements OnInit, OnDestroy {
     }
 
     openAuthenticationApp(): void {
-        this.authenticationModalRef = this.modalService.open(this.authenticationAppContent);
+        this.authenticationModalRef = this.modalService.open(
+            this.authenticationAppContent
+        );
     }
 
     openClaimToken(): void {
-        this.claimTokenModalRef = this.modalService.open(this.claimTokenContent, {
-            centered: true
-        });
+        this.claimTokenModalRef = this.modalService.open(
+            this.claimTokenContent,
+            {
+                centered: true,
+            }
+        );
     }
 
     openTokenListViewer(): void {
-        this.tokenListViewerModalRef = this.modalService.open(this.tokenListViewerContent, {
-            centered: true
-        });
+        this.tokenListViewerModalRef = this.modalService.open(
+            this.tokenListViewerContent,
+            {
+                centered: true,
+            }
+        );
     }
 
     onClaimed(): void {
@@ -192,11 +216,9 @@ export class HeaderNavigationViewComponent implements OnInit, OnDestroy {
     }
 
     logout(): void {
-        this.identityService
-            .logout()
-            .subscribe((response) => {
-                console.log("Logout success", response);
-            });
+        this.identityService.logout().subscribe((response) => {
+            console.log("Logout success", response);
+        });
     }
 
     onAuthenticate(authenticated: boolean): void {
@@ -207,15 +229,12 @@ export class HeaderNavigationViewComponent implements OnInit, OnDestroy {
         if (!authenticated) {
             return;
         }
-        
+
         if (this.authenticationAppService.isAuthTypeRegister()) {
             this.openClaimToken();
         }
         this.closeAuthenticationModal();
-        this.identityService.initialize()
-            .subscribe();
+        this.identityService.initialize().subscribe();
         this.router.navigate(["/play/list"]);
     }
 }
-
-
