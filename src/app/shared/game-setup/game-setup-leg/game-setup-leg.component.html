@@ -1,50 +1,68 @@
-<div *ngFor="let currentItem of getList();let i = index"
-     class="input-group mb-2">
+<div
+    *ngFor="let currentItem of getList(); let i = index"
+    class="input-group mb-2"
+>
     <div class="input-group-prepend">
-        <span class="input-group-text bg-light rounded-0">Leg {{i + 1}}</span>
+        <span class="input-group-text bg-light rounded-0">Leg {{ i + 1 }}</span>
     </div>
-    <input type="text"
-            [(ngModel)]="currentItem.name"
-            class="form-control"
-            placeholder="Enter player's name here">
-    <input type="text"
-            [(ngModel)]="currentItem.color"
-            class="form-control col-2 pick-color"
-            [cpDisableInput]="true"
-            [cpPosition]="left"
-            [cpPositionRelativeToArrow]="true"
-            [(colorPicker)]="currentItem.color" 
-            [style.background]="currentItem?.color"
-            readonly="readonly"
-            placeholder="Line color">
+    <input
+        type="text"
+        [(ngModel)]="currentItem.name"
+        class="form-control"
+        placeholder="Enter player's name here"
+    />
+    <input
+        type="text"
+        [(ngModel)]="currentItem.color"
+        class="form-control col-2 pick-color"
+        [cpDisableInput]="true"
+        [cpPosition]="'left'"
+        [cpPositionRelativeToArrow]="true"
+        [(colorPicker)]="currentItem.color"
+        [style.background]="currentItem?.color"
+        readonly="readonly"
+        placeholder="Line color"
+    />
     <div class="input-group-append">
-        <button class="btn btn-app rounded-0"
-                type="button"
-                placement="top" ngbTooltip="Remove player"
-                (click)="removeLeg(currentItem)">
-        <span class="fas fa-minus"></span>
+        <button
+            class="btn btn-app rounded-0"
+            type="button"
+            placement="top"
+            ngbTooltip="Remove player"
+            (click)="removeLeg(currentItem)"
+        >
+            <span class="fas fa-minus"></span>
         </button>
     </div>
 </div>
 <form>
     <div class="input-group mb-2">
-      <input type="text" [(ngModel)]="currentName"
-             class="form-control rounded-0"
-             name="current-name"
-             placeholder="Name here" #currentNameInput>
-      <input type="text"
-             class="form-control col-2 pick-color "
-             name="current-color"
-             [(ngModel)]="currentColor"
-             [(colorPicker)]="currentColor"
-             [style.background]="currentColor">
-      <div class="input-group-append">
-        <button class="btn btn-app rounded-0"
+        <input
+            type="text"
+            [(ngModel)]="currentName"
+            class="form-control rounded-0"
+            name="current-name"
+            placeholder="Name here"
+            #currentNameInput
+        />
+        <input
+            type="text"
+            class="form-control col-2 pick-color"
+            name="current-color"
+            [(ngModel)]="currentColor"
+            [(colorPicker)]="currentColor"
+            [style.background]="currentColor"
+        />
+        <div class="input-group-append">
+            <button
+                class="btn btn-app rounded-0"
                 type="submit"
-                placement="top" ngbTooltip="Add Player"
-                (click)="addLeg()">
-          <span class="fas fa-plus"></span>
-        </button>
-      </div>
+                placement="top"
+                ngbTooltip="Add Player"
+                (click)="addLeg()"
+            >
+                <span class="fas fa-plus"></span>
+            </button>
+        </div>
     </div>
-  </form>
+</form>

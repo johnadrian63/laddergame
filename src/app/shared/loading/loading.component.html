@@ -1,20 +1,39 @@
 <ng-template [ngIf]="isTypeOverlay()">
     <div class="loading-overlay-main" [ngClass]="getClassSize()">
         <div class="loading-bg"></div>
-        <div class="loading-content d-flex justify-content-center align-items-center flex-column">
-            <div class="loader-border rounded-circle d-flex justify-content-center p-2">
-                <span class="spinner-border spinner-border-sm lg-spinner text-info loader-lg"></span>
+        <div
+            class="loading-content d-flex justify-content-center align-items-center flex-column"
+        >
+            <div
+                class="loader-border rounded-circle d-flex justify-content-center p-2"
+            >
+                <span
+                    class="spinner-border spinner-border-sm lg-spinner text-info loader-lg"
+                ></span>
             </div>
-            <span *ngIf="getText()" class="mt-2 bg-info text-white px-2 rounded">{{getText()}}</span>
+            <span
+                *ngIf="getText()"
+                class="mt-2 bg-info text-white px-2 rounded"
+                >{{ getText() }}</span
+            >
         </div>
-    </div>    
+    </div>
 </ng-template>
 
 <ng-template [ngIf]="isTypeSimple()">
-    <div [ngClass]="getClassSize()" class="d-flex align-items-center flex-column w-100">
-        <div class="loader-border rounded-circle d-flex justify-content-center p-2">
-            <span class="spinner-border spinner-border-sm lg-spinner text-info"></span>
-        </div>    
-        <span *ngIf="getText()" class="mt-2 bg-info text-white px-2 rounded">{{getText()}}</span>
+    <div
+        [ngClass]="getClassSize()"
+        class="d-flex align-items-center flex-column w-100"
+    >
+        <div
+            class="loader-border rounded-circle d-flex justify-content-center p-2"
+        >
+            <span
+                class="spinner-border spinner-border-sm lg-spinner text-dark"
+            ></span>
+        </div>
+        <span *ngIf="getText()" class="mt-2 bg-info text-white px-2 rounded">{{
+            getText()
+        }}</span>
     </div>
 </ng-template>
