@@ -26,8 +26,8 @@ import { NgbPopover, ModalDismissReasons } from "@ng-bootstrap/ng-bootstrap";
 })
 export class GameSetupComponent implements OnInit, OnDestroy {
     @ViewChild("proceedConfirmPopover", { static: false })
-    proceedConfirmPopover: NgbPopover;
     @ViewChild("saveConfirmPopover", { static: false })
+    proceedConfirmPopover: NgbPopover;
     saveConfirmPopover: NgbPopover;
     @Input() accountId: number;
     @Input() hashKey: string;
