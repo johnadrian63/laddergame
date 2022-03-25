@@ -1,4 +1,4 @@
-import { isUndefined } from "lodash";
+import { isUndefined } from "lodash-es";
 
 declare var window: any;
 
@@ -13,8 +13,7 @@ export class GlobalCache {
         return window[GlobalCache.NS][nameSpace] || undefined;
     }
 
-    static setCache<T>(nameSpace: string,
-                       value?: T): T | undefined {
+    static setCache<T>(nameSpace: string, value?: T): T | undefined {
         if (!window[GlobalCache.NS]) {
             window[GlobalCache.NS] = {};
         }
@@ -32,7 +31,7 @@ export class GlobalCache {
         }
 
         if (!window[GlobalCache.NS][nameSpace]) {
-           return;
+            return;
         }
 
         window[GlobalCache.NS][nameSpace] = undefined;

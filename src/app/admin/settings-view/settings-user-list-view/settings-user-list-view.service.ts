@@ -1,14 +1,9 @@
-import * as _ from "lodash";
 import { Injectable } from "@angular/core";
 import { Observable, of, from, throwError } from "rxjs";
-import { 
-    map, 
-    catchError, 
-    finalize
- } from "rxjs/operators";
-import { 
-    IdentityAccountModelService, 
-    GetAccountList 
+import { map, catchError, finalize } from "rxjs/operators";
+import {
+    IdentityAccountModelService,
+    GetAccountList,
 } from "../../../model/identity/identity-account-model.service";
 import { Account } from "../../../model/types/account";
 import { ErrorList } from "../../../model/types/error-list";
@@ -18,31 +13,31 @@ export class SettingsUserListViewService {
     private currentList: Account[];
 
     private errorGet: ErrorList[];
-    constructor(private identityAccountModelService: IdentityAccountModelService) {
-    }
+    constructor(
+        private identityAccountModelService: IdentityAccountModelService
+    ) {}
 
     initialize(params: GetAccountList): Observable<Account[]> {
         this.setLoadingGet(true);
-        return this.identityAccountModelService.getAccountList(params)
-            .pipe(
-                finalize(() => {
-                    this.setLoadingGet(false);
-                }),
-                catchError((errorList: ErrorList[]) => {
-                    this.errorGet = errorList;
-                    return throwError(errorList);
-                }),
-                map((accountList) => {
-                    this.currentList = accountList;
-                    return accountList;
-                })
-            );
+        return this.identityAccountModelService.getAccountList(params).pipe(
+            finalize(() => {
+                this.setLoadingGet(false);
+            }),
+            catchError((errorList: ErrorList[]) => {
+                this.errorGet = errorList;
+                return throwError(errorList);
+            }),
+            map((accountList) => {
+                this.currentList = accountList;
+                return accountList;
+            })
+        );
     }
 
     getList(): Account[] {
         return this.currentList;
     }
- 
+
     setLoadingGet(loading: boolean): void {
         this.loadingGet = loading;
     }
@@ -55,20 +50,3 @@ export class SettingsUserListViewService {
         return this.errorGet;
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

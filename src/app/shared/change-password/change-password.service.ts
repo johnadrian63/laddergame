@@ -1,8 +1,11 @@
-import * as _ from "lodash";
+import { isUndefined } from "lodash-es";
 import { Injectable } from "@angular/core";
 import { Observable, of, from, throwError } from "rxjs";
 import { map, finalize, catchError } from "rxjs/operators";
-import { IdentityAccountModelService, PutChangePassword } from "../../model/identity/identity-account-model.service";
+import {
+    IdentityAccountModelService,
+    PutChangePassword,
+} from "../../model/identity/identity-account-model.service";
 import { ErrorList } from "../../model/types/error-list";
 import { HttpErrorResponseState } from "../../core/handler/http-error-response-state";
 
@@ -11,9 +14,9 @@ export class ChangePasswordService {
     private loading: boolean = false;
     private errorList: ErrorList[];
     private httpErrorResponseState: HttpErrorResponseState;
-    constructor(private identityAccountModelService: IdentityAccountModelService,
-                ) {
-    }
+    constructor(
+        private identityAccountModelService: IdentityAccountModelService
+    ) {}
 
     setLoading(loading: boolean): void {
         this.loading = loading;
@@ -22,7 +25,7 @@ export class ChangePasswordService {
     isLoading(): boolean {
         return this.loading;
     }
-    
+
     setErrors(errors: ErrorList[]): void {
         this.errorList = errors;
     }
@@ -30,13 +33,16 @@ export class ChangePasswordService {
     save(accountId: number, params: PutChangePassword): Observable<any> {
         this.setLoading(true);
         this.httpErrorResponseState = undefined;
-        return this.identityAccountModelService.putChangePassword(accountId, params)
+        return this.identityAccountModelService
+            .putChangePassword(accountId, params)
             .pipe(
                 finalize(() => {
                     this.setLoading(false);
                 }),
                 catchError((errors) => {
-                    this.httpErrorResponseState = new HttpErrorResponseState(errors);
+                    this.httpErrorResponseState = new HttpErrorResponseState(
+                        errors
+                    );
                     this.setErrors(errors);
                     return throwError(errors);
                 }),
@@ -47,27 +53,10 @@ export class ChangePasswordService {
     }
 
     hasError(): boolean {
-        return !_.isUndefined(this.httpErrorResponseState);
+        return !isUndefined(this.httpErrorResponseState);
     }
 
     getError(): HttpErrorResponseState {
         return this.httpErrorResponseState;
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

@@ -1,7 +1,7 @@
 import { Component, ElementRef, Input, ViewChild } from "@angular/core";
+import { isUndefined } from "lodash-es";
 import { GameSetupService } from "../game-setup.service";
 import { Leg } from "../../rung-generator/rung-util";
-import { isUndefined } from "lodash";
 @Component({
     selector: "app-game-setup-preview-details",
     templateUrl: "./game-setup-preview-details.component.html",

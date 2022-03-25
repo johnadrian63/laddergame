@@ -1,8 +1,6 @@
-import * as _ from "lodash";
+import { includes } from "lodash-es";
 export const PLAY_VIEW_ROUTE = "play/view";
 
 export const isRoute = (route: string, routeToMatch: string): boolean => {
-    return _.includes(route, routeToMatch);
+    return includes(route, routeToMatch);
 };
-
-

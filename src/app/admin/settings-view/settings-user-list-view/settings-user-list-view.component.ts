@@ -1,40 +1,38 @@
-import * as _ from "lodash";
-import { 
-    Component, 
-    ElementRef, 
+import {
+    Component,
+    ElementRef,
     ViewChild,
     OnInit,
-    OnDestroy
+    OnDestroy,
 } from "@angular/core";
 import { SettingsUserListViewService } from "./settings-user-list-view.service";
 import { Account } from "../../../model/types/account";
-import { NgbModal, NgbModalRef, NgbModalOptions, ModalDismissReasons } from "@ng-bootstrap/ng-bootstrap";
+import {
+    NgbModal,
+    NgbModalRef,
+    NgbModalOptions,
+    ModalDismissReasons,
+} from "@ng-bootstrap/ng-bootstrap";
 @Component({
     selector: "app-settings-user-list-view",
     templateUrl: "./settings-user-list-view.component.html",
-    styleUrls: [
-        "./settings-user-list-view.component.scss"
-    ]
+    styleUrls: ["./settings-user-list-view.component.scss"],
 })
 export class SettingsUserListViewComponent implements OnInit, OnDestroy {
-    @ViewChild("newUserContent", {static: false}) newUserContent: NgbModal;
-    constructor(private modalService: NgbModal,
-                private settingsUserListViewService: SettingsUserListViewService) {
-    }
+    @ViewChild("newUserContent", { static: false }) newUserContent: NgbModal;
+    constructor(
+        private modalService: NgbModal,
+        private settingsUserListViewService: SettingsUserListViewService
+    ) {}
 
     ngOnInit() {
         this.initialize();
     }
 
-    ngOnDestroy() {
-
-    }
+    ngOnDestroy() {}
 
     private initialize(): void {
-        this.settingsUserListViewService.initialize({})
-            .subscribe(() => {
-
-            });
+        this.settingsUserListViewService.initialize({}).subscribe(() => {});
     }
 
     getList(): Account[] {

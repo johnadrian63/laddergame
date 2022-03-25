@@ -1,21 +1,26 @@
-import * as _ from "lodash";
-import { Component, ElementRef, ViewChild, Input, OnInit, OnDestroy } from "@angular/core";
+import { isUndefined, get } from "lodash-es";
+import {
+    Component,
+    ElementRef,
+    ViewChild,
+    Input,
+    OnInit,
+    OnDestroy,
+} from "@angular/core";
 import { finalize } from "rxjs/operators";
 import { Rung, RungLegData, LegRungMatch } from "../../../model/types/rung";
 import { STATUS_TRUE } from "../../../model/types/flag";
 import { RungListAppService } from "../rung-list-app.service";
-import { 
-    ContentRungModelService, 
-    GetRungAccountParams, 
-    GetRungAccountCountParams 
+import {
+    ContentRungModelService,
+    GetRungAccountParams,
+    GetRungAccountCountParams,
 } from "../../../model/content/content-rung-model.service";
 
 @Component({
     selector: "app-rung-detail-app",
     templateUrl: "./rung-detail-app.component.html",
-    styleUrls: [
-        "./rung-detail-app.component.scss"
-    ]
+    styleUrls: ["./rung-detail-app.component.scss"],
 })
 export class RungDetailAppComponent implements OnInit, OnDestroy {
     @Input() hashKey: string;
@@ -23,9 +28,10 @@ export class RungDetailAppComponent implements OnInit, OnDestroy {
     private rungLegData: RungLegData;
     private initialized: boolean = false;
 
-    constructor(private rungListAppService: RungListAppService,
-                private contentRungModelService: ContentRungModelService,) {
-    }
+    constructor(
+        private rungListAppService: RungListAppService,
+        private contentRungModelService: ContentRungModelService
+    ) {}
 
     ngOnInit() {
         this.initialize();
@@ -34,10 +40,11 @@ export class RungDetailAppComponent implements OnInit, OnDestroy {
     private initialize(): void {
         this.initialized = false;
         this.rungLegData = undefined;
-        this.contentRungModelService.getRungLegsDataByHashKey(this.getHashKey())
+        this.contentRungModelService
+            .getRungLegsDataByHashKey(this.getHashKey())
             .pipe(
                 finalize(() => {
-                    this.initialized = true
+                    this.initialized = true;
                 })
             )
             .subscribe((rungLegData) => {
@@ -46,7 +53,7 @@ export class RungDetailAppComponent implements OnInit, OnDestroy {
     }
 
     hasData(): boolean {
-        return !_.isUndefined(this.rungLegData);
+        return !isUndefined(this.rungLegData);
     }
 
     isInitialized(): boolean {
@@ -54,22 +61,20 @@ export class RungDetailAppComponent implements OnInit, OnDestroy {
     }
 
     getRung(): Rung {
-        return _.get(this.rungLegData, "rung", []);
+        return get(this.rungLegData, "rung", []);
     }
 
     getLegs(): LegRungMatch[] {
-        return _.get(this.rungLegData, "legs", []);
+        return get(this.rungLegData, "legs", []);
     }
 
     isStarted(): boolean {
-        return _.get(this.getRung(), "started") == STATUS_TRUE;
+        return get(this.getRung(), "started") == STATUS_TRUE;
     }
 
-    ngOnDestroy() {
-    }
+    ngOnDestroy() {}
 
     getHashKey(): string {
         return this.hashKey;
     }
-
 }

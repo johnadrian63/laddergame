@@ -1,5 +1,4 @@
-// import * as _ from "lodash";
-// import { Dictionary } from "lodash";
+// import { Dictionary, has, map } from "lodash-es";
 // import { Observable, of } from "rxjs";
 // import { StorageCache } from "./storage-cache";
 // import { MemoryCache } from "./memory-cache";
@@ -8,14 +7,14 @@
 // export class CacheCollection {
 //     static CACHES: any;
 //     static set = (key: string, cache: StorageCache<any> | MemoryCache<any>) => {
-//         if (_.has(CacheCollection, key)) {
+//         if (has(CacheCollection, key)) {
 //             return;
 //         }
 //         CacheCollection.CACHES[key] = cache;
 //     }
 
 //     static get = (key: string): StorageCache<any> | MemoryCache<any>  => {
-//         if (_.has(CacheCollection, key)) {
+//         if (has(CacheCollection, key)) {
 //             return CacheCollection[key];
 //         }
 //         return undefined;
@@ -29,7 +28,7 @@
 //         if (!CacheCollection.CACHES) {
 //             return;
 //         }
-//         _.map(CacheCollection.getCollection(), (cache) => {
+//         map(CacheCollection.getCollection(), (cache) => {
 //             return cache.destroy();
 //         });
 //     }

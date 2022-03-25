@@ -1,4 +1,4 @@
-import * as _ from "lodash";
+import { size, get, head, find, isUndefined } from "lodash-es";
 import { RungCell, MODE_ON, MODE_OFF, RungContainer } from "./rung-util";
 import { RungDirection } from "./rung-direction";
 import { Observable, interval, Subject, of } from "rxjs";
@@ -20,8 +20,8 @@ export class RungState {
 
     constructor(rungs: RungContainer[]) {
         this.rungs = rungs;
-        this.totalColumns = _.size(rungs);
-        this.totalRows = _.size(_.get(_.head(rungs), "list"));
+        this.totalColumns = size(rungs);
+        this.totalRows = size(get(head(rungs), "list"));
     }
 
     getRungs(): RungContainer[] | undefined {
@@ -55,7 +55,7 @@ export class RungState {
     }
 
     getRungDirectionInstance(): RungDirection | undefined {
-        return _.find(this.indexList, (rungDirection: RungDirection) => {
+        return find(this.indexList, (rungDirection: RungDirection) => {
             return this.getStartingIndex() === rungDirection.getRungIndex();
         });
     }
@@ -253,7 +253,7 @@ export class RungState {
         const currentColumns = this.getCurrentColumnsByIndex(
             this.getCurrentColumnIndex()
         );
-        return !_.isUndefined(currentColumns)
+        return !isUndefined(currentColumns)
             ? currentColumns[this.getCurrentRowIndex()]
             : undefined;
     }
@@ -262,7 +262,7 @@ export class RungState {
         const currentColumns = this.getCurrentColumnsByIndex(
             this.getCurrentColumnIndex() - 1
         );
-        return !_.isUndefined(currentColumns)
+        return !isUndefined(currentColumns)
             ? currentColumns[this.getCurrentRowIndex()]
             : undefined;
     }
@@ -271,44 +271,43 @@ export class RungState {
         const currentColumns = this.getCurrentColumnsByIndex(
             this.getCurrentColumnIndex() + 1
         );
-        return !_.isUndefined(currentColumns)
+        return !isUndefined(currentColumns)
             ? currentColumns[this.getCurrentRowIndex()]
             : undefined;
     }
 
     getCurrentColumnsByIndex(index: number): RungCell[] {
         const currentColumns = this.getRungs()[index];
-        return !_.isUndefined(currentColumns)
-            ? _.get(currentColumns, "list")
+        return !isUndefined(currentColumns)
+            ? get(currentColumns, "list")
             : undefined;
     }
 
     hasCurrentCell(): boolean {
-        return !_.isUndefined(this.getCurrentCell());
+        return !isUndefined(this.getCurrentCell());
     }
 
     hasLeftCell(): boolean {
-        return !_.isUndefined(this.getLeftCell());
+        return !isUndefined(this.getLeftCell());
     }
 
     hasRightCell(): boolean {
-        return !_.isUndefined(this.getRightCell());
+        return !isUndefined(this.getRightCell());
     }
 
     isCurrentCellOn(): boolean {
-        return _.get(this.getCurrentCell(), "mode") === MODE_ON;
+        return get(this.getCurrentCell(), "mode") === MODE_ON;
     }
 
     isLeftCellOn(): boolean {
         return (
-            this.hasLeftCell() && _.get(this.getLeftCell(), "mode") === MODE_ON
+            this.hasLeftCell() && get(this.getLeftCell(), "mode") === MODE_ON
         );
     }
 
     isRigtCellOn(): boolean {
         return (
-            this.hasRightCell() &&
-            _.get(this.getRightCell(), "mode") === MODE_ON
+            this.hasRightCell() && get(this.getRightCell(), "mode") === MODE_ON
         );
     }
 

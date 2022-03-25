@@ -1,6 +1,18 @@
-import * as _ from "lodash";
-import { Component, ElementRef, ViewChild, Input, Output, EventEmitter } from "@angular/core";
-import { Validators, FormGroup, FormControl, FormBuilder } from "@angular/forms";
+import { isUndefined } from "lodash-es";
+import {
+    Component,
+    ElementRef,
+    ViewChild,
+    Input,
+    Output,
+    EventEmitter,
+} from "@angular/core";
+import {
+    Validators,
+    FormGroup,
+    FormControl,
+    FormBuilder,
+} from "@angular/forms";
 import { HttpErrorResponse } from "@angular/common/http";
 import { finalize, map } from "rxjs/operators";
 import { CookieService } from "ngx-cookie-service";
@@ -15,21 +27,24 @@ import { HttpErrorResponseState } from "../../../core/handler/http-error-respons
     templateUrl: "./authentication-login-app.component.html",
     styleUrls: [
         "../authentication-app.component.scss",
-        "./authentication-login-app.component.scss"
-    ]
+        "./authentication-login-app.component.scss",
+    ],
 })
 export class AuthenticationLoginAppComponent {
-    @Output() onAuthenticate: EventEmitter<boolean> = new EventEmitter<boolean>();
+    @Output() onAuthenticate: EventEmitter<boolean> =
+        new EventEmitter<boolean>();
     @Input() showCallToAction: boolean = true;
     currentForm: FormGroup;
     email = new FormControl();
     password = new FormControl();
     private error: HttpErrorResponseState;
     private credentialsInvalid: boolean = false;
-    constructor(private authenticationAppService: AuthenticationAppService,
-                private authenticationAdapterService: AuthenticationAdapterService,
-                private cookieService: CookieService,
-                private formBuilder: FormBuilder) {
+    constructor(
+        private authenticationAppService: AuthenticationAppService,
+        private authenticationAdapterService: AuthenticationAdapterService,
+        private cookieService: CookieService,
+        private formBuilder: FormBuilder
+    ) {
         this.initializeForm();
     }
 
@@ -40,16 +55,16 @@ export class AuthenticationLoginAppComponent {
 
         this.currentForm = this.formBuilder.group({
             email: this.email,
-            password: this.password
+            password: this.password,
         });
 
         this.currentForm.controls["email"].setValidators([
             Validators.required,
-            Validators.email
+            Validators.email,
         ]);
 
         this.currentForm.controls["password"].setValidators([
-            Validators.required
+            Validators.required,
         ]);
     }
 
@@ -74,21 +89,25 @@ export class AuthenticationLoginAppComponent {
     private loginEmail(): void {
         const requestData = {
             email: this.email.value,
-            password: this.password.value
+            password: this.password.value,
         };
         this.authenticationAdapterService
             .login(AuthenticationAdapterService.TYPE_EMAIL, requestData)
-            .pipe(          
+            .pipe(
                 finalize(() => {
-                this.authenticationAppService.setLoading(false);
-            }))
-            .subscribe(() => {
-                this.onAuthenticate.emit(true);
-            }, error => {
-                this.setError(error);
-                this.onAuthenticate.emit(false);
-                console.log("LOGIN ERROR: ", error);
-            });
+                    this.authenticationAppService.setLoading(false);
+                })
+            )
+            .subscribe(
+                () => {
+                    this.onAuthenticate.emit(true);
+                },
+                (error) => {
+                    this.setError(error);
+                    this.onAuthenticate.emit(false);
+                    console.log("LOGIN ERROR: ", error);
+                }
+            );
     }
 
     private setError(error: HttpErrorResponse): void {
@@ -96,13 +115,13 @@ export class AuthenticationLoginAppComponent {
     }
 
     hasError(): boolean {
-        return !_.isUndefined(this.error);
+        return !isUndefined(this.error);
     }
 
     getError(): HttpErrorResponseState {
         return this.error;
     }
-    
+
     shouldShowCallToAction(): boolean {
         return this.showCallToAction;
     }

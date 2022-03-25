@@ -1,5 +1,4 @@
-import * as _ from "lodash";
-import { Dictionary } from "lodash";
+import { Dictionary, isUndefined, has, isEmpty, size, reduce } from "lodash-es";
 import { Observable, of } from "rxjs";
 import { CacheAbstract } from "./cache-abstract";
 import { map, share } from "rxjs/operators";
@@ -11,9 +10,12 @@ export class MemoryCache<T> extends CacheAbstract<T> {
         super();
     }
 
-    getCache(params: object, generateFn?: () => Observable<T>): Observable<T | undefined> {
+    getCache(
+        params: object,
+        generateFn?: () => Observable<T>
+    ): Observable<T | undefined> {
         let cached = this.getCachedValue(params);
-        if (!_.isUndefined(cached)) {
+        if (!isUndefined(cached)) {
             return of(cached);
         }
 
@@ -21,32 +23,32 @@ export class MemoryCache<T> extends CacheAbstract<T> {
             return of(undefined);
         }
 
-        return generateFn()
-            .pipe(
-                map((value) => {
-                    this.setValue(params, value);
-                    return value;
-                }),
-                share()
-            );
+        return generateFn().pipe(
+            map((value) => {
+                this.setValue(params, value);
+                return value;
+            }),
+            share()
+        );
     }
 
-    getCachePromise(params: object, generateFn?: () => Observable<T>): Promise<T | undefined> {
+    getCachePromise(
+        params: object,
+        generateFn?: () => Observable<T>
+    ): Promise<T | undefined> {
         return this.getCache(params, generateFn).toPromise();
     }
 
     getCachedValue(params: object): T | undefined {
         let hash = this.generateHash(params);
 
-        return this.cacheExists(params, hash)
-            ? this.cache[hash]
-            : undefined;
+        return this.cacheExists(params, hash) ? this.cache[hash] : undefined;
     }
 
     cacheExists(params: object, baseHash?: string): boolean {
         let hash = baseHash || this.generateHash(params);
 
-        return _.has(this.cache, hash);
+        return has(this.cache, hash);
     }
 
     setValue(params: object, value?: T): T | undefined {
@@ -64,25 +66,27 @@ export class MemoryCache<T> extends CacheAbstract<T> {
     }
 
     toList(): T[] {
-        if (_.isEmpty(this.cache)) {
+        if (isEmpty(this.cache)) {
             return [];
         }
 
-        return _.reduce(this.cache, (acc: T[], cache: T) => {
-            if (cache) {
-                acc.push(cache);
-            }
-            return acc;
-        }, []);
+        return reduce(
+            this.cache,
+            (acc: T[], cache: T) => {
+                if (cache) {
+                    acc.push(cache);
+                }
+                return acc;
+            },
+            []
+        );
     }
 
     getLength(): number {
-        return _.size(this.cache);
+        return size(this.cache);
     }
 
     destroy(): void {
         this.cache = {};
     }
 }
-
-

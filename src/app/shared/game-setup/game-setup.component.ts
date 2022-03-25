@@ -1,4 +1,4 @@
-import * as _ from "lodash";
+import { isUndefined } from "lodash-es";
 import {
     Component,
     ElementRef,
@@ -15,7 +15,6 @@ import { RungGeneratorService } from "../rung-generator/rung-generator.service";
 import { Rung, LegRungMatch } from "../../model/types/rung";
 import { ContentRungModelService } from "../../model/content/content-rung-model.service";
 import { NgbPopover, ModalDismissReasons } from "@ng-bootstrap/ng-bootstrap";
-import { isUndefined } from "lodash";
 
 @Component({
     selector: "app-game-setup",

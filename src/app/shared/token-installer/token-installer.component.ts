@@ -1,5 +1,11 @@
-import * as _ from "lodash";
-import { Component, ElementRef, ViewChild, Output, OnDestroy, EventEmitter } from "@angular/core";
+import {
+    Component,
+    ElementRef,
+    ViewChild,
+    Output,
+    OnDestroy,
+    EventEmitter,
+} from "@angular/core";
 import { NgbModal } from "@ng-bootstrap/ng-bootstrap";
 import { IdentityService } from "../../model/site/identity.service";
 import { Token } from "../../model/types/token";
@@ -9,16 +15,15 @@ import { HttpErrorResponseState } from "../../core/handler/http-error-response-s
 @Component({
     selector: "app-token-installer",
     templateUrl: "./token-installer.component.html",
-    styleUrls: [
-        "./token-installer.component.scss"
-    ]
+    styleUrls: ["./token-installer.component.scss"],
 })
 export class TokenInstallerComponent {
     @Output() onClaimed: EventEmitter<Token> = new EventEmitter<Token>();
-    constructor(private identityService: IdentityService,
-                private tokenInstallerService: TokenInstallerService,
-                private modalService: NgbModal) {
-    }
+    constructor(
+        private identityService: IdentityService,
+        private tokenInstallerService: TokenInstallerService,
+        private modalService: NgbModal
+    ) {}
 
     ngOnDestroy() {
         this.tokenInstallerService.reset();
@@ -31,9 +36,10 @@ export class TokenInstallerComponent {
     claim(): void {
         const params = {
             accountId: this.identityService.getAccountId(),
-            accessCode: "G6fAupi6uB"
+            accessCode: "G6fAupi6uB",
         };
-        this.tokenInstallerService.purchaseAccessCode(params)
+        this.tokenInstallerService
+            .purchaseAccessCode(params)
             .subscribe((token) => {
                 this.onClaimed.emit(token);
             });
@@ -55,6 +61,3 @@ export class TokenInstallerComponent {
         return this.tokenInstallerService.getError();
     }
 }
-
-
-

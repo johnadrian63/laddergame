@@ -1,4 +1,4 @@
-import * as _ from "lodash";
+import { isUndefined, get } from "lodash-es";
 import { Injectable } from "@angular/core";
 import { HttpErrorResponse } from "@angular/common/http";
 import { NOT_FOUND } from "http-status-codes";
@@ -13,29 +13,27 @@ export class TokenListViewerService {
     private initialized: boolean = false;
     private tokens: Token[];
     private error: HttpErrorResponseState;
-    constructor(private contentTokenStateService: ContentTokenStateService) {
-    }
+    constructor(private contentTokenStateService: ContentTokenStateService) {}
 
     initialize(accountId: number): Observable<Token[]> {
         this.setInitalize(false);
         this.setError(undefined);
         const params = {
-            accountId: accountId
+            accountId: accountId,
         };
-        return this.contentTokenStateService.initializeTokenList(params)
-            .pipe(
-                finalize(() => {
-                    this.setInitalize(true);
-                }),
-                catchError((error) => {
-                    this.setError(error);
-                    return throwError(error);
-                }),
-                map((tokens) => {
-                    this.tokens = tokens;
-                    return tokens;
-                })
-            );
+        return this.contentTokenStateService.initializeTokenList(params).pipe(
+            finalize(() => {
+                this.setInitalize(true);
+            }),
+            catchError((error) => {
+                this.setError(error);
+                return throwError(error);
+            }),
+            map((tokens) => {
+                this.tokens = tokens;
+                return tokens;
+            })
+        );
     }
 
     setError(error: HttpErrorResponse): void {
@@ -47,11 +45,11 @@ export class TokenListViewerService {
     }
 
     isNotFoundError(): boolean {
-        return _.get(this.getError(), "status") == NOT_FOUND;
+        return get(this.getError(), "status") == NOT_FOUND;
     }
 
     hasError(): boolean {
-        return !_.isUndefined(this.error);
+        return !isUndefined(this.error);
     }
 
     getTokens(): Token[] {
@@ -59,7 +57,7 @@ export class TokenListViewerService {
     }
 
     hasTokens(): boolean {
-        return !_.isUndefined(this.getTokens());
+        return !isUndefined(this.getTokens());
     }
 
     setInitalize(initialized: boolean): void {
@@ -75,22 +73,4 @@ export class TokenListViewerService {
         this.tokens = [];
         this.error = undefined;
     }
-
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

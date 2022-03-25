@@ -1,4 +1,5 @@
-import * as _ from "lodash";
+import { has, size, get, isUndefined } from "lodash-es";
+
 import {
     Component,
     Input,
@@ -6,7 +7,6 @@ import {
     OnDestroy,
     OnChanges,
     SimpleChanges,
-    ChangeDetectionStrategy,
 } from "@angular/core";
 import { RungCell, RungContainer, MODE_ON } from "./rung-util";
 import { Leg } from "./rung-util";
@@ -41,7 +41,7 @@ export class RungGeneratorComponent
 
     ngOnChanges(changes: SimpleChanges) {
         if (
-            _.has(changes, "rungs") &&
+            has(changes, "rungs") &&
             changes.rungs.currentValue !== changes.rungs.previousValue
         ) {
             console.log("REGENARTE", changes.rungs.currentValue);
@@ -54,8 +54,8 @@ export class RungGeneratorComponent
     }
 
     private initialize(): void {
-        this.totalLegs = _.size(this.getLegs());
-        this.totalRungs = _.size(this.getTotalRungs());
+        this.totalLegs = size(this.getLegs());
+        this.totalRungs = size(this.getTotalRungs());
         console.log("BUILD RUNG CONTAINERS: ", this.getRungs());
 
         // const s1 = new RungState(this.rungs);
@@ -153,7 +153,7 @@ export class RungGeneratorComponent
 
     getLegData(index: number): Leg | undefined {
         const legs = this.getLegs();
-        return !_.isUndefined(legs[index]) ? legs[index] : undefined;
+        return !isUndefined(legs[index]) ? legs[index] : undefined;
     }
 
     shouldShowRung(): boolean {
@@ -167,7 +167,7 @@ export class RungGeneratorComponent
     getStyle(leg: Leg): object {
         let styleObject: { [klass: string]: any } = {};
         if (this.shouldShowLegColor()) {
-            styleObject.color = _.get(leg, "color");
+            styleObject.color = get(leg, "color");
         }
         return styleObject;
     }

@@ -1,4 +1,4 @@
-import * as _ from "lodash";
+import { map, range, reduce, random } from "lodash-es";
 
 export const MODE_OFF = 0;
 export const MODE_ON = 1;
@@ -7,12 +7,12 @@ export const generateRungs = (
     totalPlayer: number,
     totalRows: number
 ): RungContainer[] => {
-    const columnRange = _.range(0, totalPlayer - 1);
+    const columnRange = range(0, totalPlayer - 1);
     const RUNG_THRESHOLD = 3;
     const FIRST_ROW = 0;
     const COUNTER_RESET_VALUE = 0;
 
-    const nullRungs = _.map(_.range(0, totalRows), () => {
+    const nullRungs = map(range(0, totalRows), () => {
         const rung = new RungCell();
         rung.disabled = true;
         return rung;
@@ -21,14 +21,14 @@ export const generateRungs = (
     disableRungContainer.disabled = true;
     disableRungContainer.list = nullRungs;
 
-    const rungList: RungContainer[] = _.reduce(
+    const rungList: RungContainer[] = reduce(
         columnRange,
         (acc: RungContainer[], colKey: number) => {
             let offStateCounter = COUNTER_RESET_VALUE;
             let onStateCounter = COUNTER_RESET_VALUE;
-            const rowRange = _.range(0, totalRows);
+            const rowRange = range(0, totalRows);
             const rungContainer = new RungContainer();
-            const rungs = _.map(rowRange, (rowKey: number) => {
+            const rungs = map(rowRange, (rowKey: number) => {
                 const rungCell = new RungCell();
                 const mode = getRandomMode();
                 rungCell.row = rowKey;
@@ -90,7 +90,7 @@ export const generateRungs = (
 export const getRandomMode = (): number => {
     const MIN_RANGE = 0;
     const MAX_RANGE = 1;
-    return _.random(MIN_RANGE, MAX_RANGE);
+    return random(MIN_RANGE, MAX_RANGE);
 };
 
 export class RungContainer {

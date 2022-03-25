@@ -1,29 +1,31 @@
-import * as _ from "lodash";
-import { 
-  Component, 
-  ElementRef, 
-  ViewChild, 
-  OnInit, 
-  OnDestroy, 
-  Input,
-  Output,
-  EventEmitter,
+import { get, pick } from "lodash-es";
+import {
+    Component,
+    ElementRef,
+    ViewChild,
+    OnInit,
+    OnDestroy,
+    Input,
+    Output,
+    EventEmitter,
 } from "@angular/core";
 import { ActivatedRoute, Router } from "@angular/router";
 import { NgbModal, ModalDismissReasons } from "@ng-bootstrap/ng-bootstrap";
 import { RungListAppService } from "./rung-list-app.service";
 import { Rung } from "../../model/types/rung";
 import { parseNumberFromObject } from "../../core/utilities/parser/parser";
-import { GetRungAccountParams, GetRungAccountCountParams } from "../../model/content/content-rung-model.service";
+import {
+    GetRungAccountParams,
+    GetRungAccountCountParams,
+} from "../../model/content/content-rung-model.service";
 @Component({
     selector: "app-rung-list-app",
     templateUrl: "./rung-list-app.component.html",
-    styleUrls: [
-        "./rung-list-app.component.scss"
-    ],
+    styleUrls: ["./rung-list-app.component.scss"],
 })
 export class RungListAppComponent implements OnInit, OnDestroy {
-    @ViewChild("deleteConfirmModal", {static: false}) deleteConfirmModal: NgbModal;
+    @ViewChild("deleteConfirmModal", { static: false })
+    deleteConfirmModal: NgbModal;
     @Input() accountId: number;
     @Output() onNavigatePlay: EventEmitter<Rung> = new EventEmitter<Rung>();
     @Output() onNavigateDetail: EventEmitter<Rung> = new EventEmitter<Rung>();
@@ -31,22 +33,34 @@ export class RungListAppComponent implements OnInit, OnDestroy {
     search: string = "";
     private pageSize: number = RungListAppService.DEFAULT_PAGE_SIZE;
     private currentRung: Rung;
-    constructor(private route: ActivatedRoute,
-                private router: Router,
-                private rungListAppService: RungListAppService,
-                private modalService: NgbModal) {
-        this.currentPage = parseNumberFromObject(this.route.snapshot.queryParams, "page", this.currentPage);
-        this.pageSize = parseNumberFromObject(this.route.snapshot.queryParams, "pageSize", this.pageSize);
-        this.search = _.get(this.route.snapshot.queryParams, "search", this.search);
+    constructor(
+        private route: ActivatedRoute,
+        private router: Router,
+        private rungListAppService: RungListAppService,
+        private modalService: NgbModal
+    ) {
+        this.currentPage = parseNumberFromObject(
+            this.route.snapshot.queryParams,
+            "page",
+            this.currentPage
+        );
+        this.pageSize = parseNumberFromObject(
+            this.route.snapshot.queryParams,
+            "pageSize",
+            this.pageSize
+        );
+        this.search = get(
+            this.route.snapshot.queryParams,
+            "search",
+            this.search
+        );
     }
 
     ngOnInit() {
         this.initializeSubscribers();
     }
 
-    ngOnDestroy() {
-
-    }
+    ngOnDestroy() {}
 
     navigatePlay(rung: Rung): void {
         this.onNavigatePlay.emit(rung);
@@ -62,27 +76,33 @@ export class RungListAppComponent implements OnInit, OnDestroy {
 
     private initialize(): void {
         const params = this.rungListAppService.getCurentParams();
-        this.rungListAppService.getList(this.getAccountId(), params)
-          .subscribe(() => {
-          });
+        this.rungListAppService
+            .getList(this.getAccountId(), params)
+            .subscribe(() => {});
     }
 
     private initializeSubscribers(): void {
-        this.route
-            .queryParams
-            .subscribe((params) => {
-                this.currentPage = parseNumberFromObject(params, "page", RungListAppService.DEFAULT_PAGE);
-                this.pageSize = parseNumberFromObject(params, "pageSize", this.pageSize);
-                this.search = _.get(params, "search", "");
-                this.rungListAppService.updateParams(this.getCurrentParams());
-                this.initialize();
-            });
+        this.route.queryParams.subscribe((params) => {
+            this.currentPage = parseNumberFromObject(
+                params,
+                "page",
+                RungListAppService.DEFAULT_PAGE
+            );
+            this.pageSize = parseNumberFromObject(
+                params,
+                "pageSize",
+                this.pageSize
+            );
+            this.search = get(params, "search", "");
+            this.rungListAppService.updateParams(this.getCurrentParams());
+            this.initialize();
+        });
 
         this.initializeCount();
     }
 
     private initializeCount(): void {
-        let params = _.pick(this.getCurrentParams(), ["search"]);
+        let params = pick(this.getCurrentParams(), ["search"]);
         this.rungListAppService
             .getListCount(this.getAccountId(), params)
             .subscribe((count) => {
@@ -97,7 +117,9 @@ export class RungListAppComponent implements OnInit, OnDestroy {
     pageChange(page: number): void {
         this.currentPage = page;
         this.router.navigate(["/play/list"], {
-            queryParams: this.rungListAppService.updateParams(this.getCurrentParams())
+            queryParams: this.rungListAppService.updateParams(
+                this.getCurrentParams()
+            ),
         });
     }
 
@@ -105,14 +127,18 @@ export class RungListAppComponent implements OnInit, OnDestroy {
         this.currentPage = RungListAppService.DEFAULT_PAGE;
         this.pageSize = pageSize;
         this.router.navigate(["/play/list"], {
-            queryParams: this.rungListAppService.updateParams(this.getCurrentParams())
+            queryParams: this.rungListAppService.updateParams(
+                this.getCurrentParams()
+            ),
         });
     }
 
     doSearch(): void {
         this.currentPage = RungListAppService.DEFAULT_PAGE;
         this.router.navigate(["/play/list"], {
-            queryParams: this.rungListAppService.updateParams(this.getCurrentParams())
+            queryParams: this.rungListAppService.updateParams(
+                this.getCurrentParams()
+            ),
         });
         this.initializeCount();
     }
@@ -120,7 +146,9 @@ export class RungListAppComponent implements OnInit, OnDestroy {
     doReset(): void {
         this.resetParams();
         this.router.navigate(["/play/list"], {
-            queryParams: this.rungListAppService.updateParams(this.getCurrentParams())
+            queryParams: this.rungListAppService.updateParams(
+                this.getCurrentParams()
+            ),
         });
         this.initializeCount();
     }
@@ -138,7 +166,7 @@ export class RungListAppComponent implements OnInit, OnDestroy {
             search: this.getSearch(),
         };
     }
-    
+
     getPage(): number {
         return this.currentPage;
     }
@@ -150,7 +178,7 @@ export class RungListAppComponent implements OnInit, OnDestroy {
     getCurrentPage(): number {
         return this.currentPage;
     }
-    
+
     getSearch(): string {
         return this.search;
     }
@@ -166,7 +194,7 @@ export class RungListAppComponent implements OnInit, OnDestroy {
     isInitialized(): boolean {
         return this.rungListAppService.isInitialized();
     }
-    
+
     isErrorEmpty(): boolean {
         return this.rungListAppService.isErrorEmpty();
     }
@@ -191,7 +219,7 @@ export class RungListAppComponent implements OnInit, OnDestroy {
         this.currentRung = rung;
         this.modalService.open(this.deleteConfirmModal, {
             centered: true,
-            size: "sm"
+            size: "sm",
         });
         console.log("ring", this.currentRung);
     }
@@ -200,8 +228,9 @@ export class RungListAppComponent implements OnInit, OnDestroy {
         const params = {
             accountId: this.getAccountId(),
         };
-        
-        this.rungListAppService.remove(this.currentRung.rungId, params)
+
+        this.rungListAppService
+            .remove(this.currentRung.rungId, params)
             .subscribe(() => {
                 this.modalService.dismissAll();
                 this.initialize();

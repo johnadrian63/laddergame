@@ -1,29 +1,33 @@
-import * as _ from "lodash";
 import { Injectable } from "@angular/core";
 import { Observable, of, from, throwError } from "rxjs";
 import { map, finalize, catchError } from "rxjs/operators";
-import { ContentProductModelService, GetProductCategory } from "../../../model/content/content-product-model.service";
+import {
+    ContentProductModelService,
+    GetProductCategory,
+} from "../../../model/content/content-product-model.service";
 import { ProductCategory } from "../../../model/types/product-category";
 @Injectable()
 export class ProductFormService {
     private loadingGet: boolean = false;
     private loadingPost: boolean = false;
     private currentList: ProductCategory[];
-    constructor(private contentProductModelService: ContentProductModelService) {
-    }
+    constructor(
+        private contentProductModelService: ContentProductModelService
+    ) {}
 
-    initializeCategoryList(params: GetProductCategory): Observable<ProductCategory[]> {
+    initializeCategoryList(
+        params: GetProductCategory
+    ): Observable<ProductCategory[]> {
         this.setLoadingGet(true);
-        return this.contentProductModelService.getCategoyList(params)
-            .pipe(
-                finalize(() => {
-                    this.setLoadingGet(false);
-                }),
-                map((currentList) => {
-                    this.currentList = currentList;
-                    return currentList;
-                })
-            );
+        return this.contentProductModelService.getCategoyList(params).pipe(
+            finalize(() => {
+                this.setLoadingGet(false);
+            }),
+            map((currentList) => {
+                this.currentList = currentList;
+                return currentList;
+            })
+        );
     }
 
     getList(): ProductCategory[] {
@@ -46,20 +50,3 @@ export class ProductFormService {
         return this.loadingPost;
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

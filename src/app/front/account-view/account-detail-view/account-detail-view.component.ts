@@ -1,26 +1,34 @@
-import * as _ from "lodash";
-import { 
-    Component, 
-    ElementRef, 
+import {
+    Component,
+    ElementRef,
     ViewChild,
     OnInit,
-    OnDestroy 
+    OnDestroy,
 } from "@angular/core";
 import { Router } from "@angular/router";
-import { Validators, FormGroup, FormControl, FormBuilder } from "@angular/forms";
-import { NgbModal, NgbModalRef, NgbModalOptions, ModalDismissReasons } from "@ng-bootstrap/ng-bootstrap";
+import {
+    Validators,
+    FormGroup,
+    FormControl,
+    FormBuilder,
+} from "@angular/forms";
+import {
+    NgbModal,
+    NgbModalRef,
+    NgbModalOptions,
+    ModalDismissReasons,
+} from "@ng-bootstrap/ng-bootstrap";
 import { IdentityService } from "../../../model/site/identity.service";
 import { Account } from "../../../model/types/account";
 import { AccountDetailViewService } from "./account-detail-view.service";
 @Component({
     selector: "app-account-detail-view",
     templateUrl: "./account-detail-view.component.html",
-    styleUrls: [
-        "./account-detail-view.component.scss"
-    ]
+    styleUrls: ["./account-detail-view.component.scss"],
 })
 export class AccountDetailViewComponent implements OnInit, OnDestroy {
-    @ViewChild("changePasswordContent", {static: false}) changePasswordContent: NgbModal;
+    @ViewChild("changePasswordContent", { static: false })
+    changePasswordContent: NgbModal;
 
     currentForm: FormGroup;
     firstName = new FormControl();
@@ -29,12 +37,13 @@ export class AccountDetailViewComponent implements OnInit, OnDestroy {
     password = new FormControl();
     passwordConfirm = new FormControl();
 
-    constructor(private accountDetailViewService: AccountDetailViewService,
-                private identityService: IdentityService,
-                private formBuilder: FormBuilder,
-                private modalService: NgbModal,
-                private router: Router) {
-    }
+    constructor(
+        private accountDetailViewService: AccountDetailViewService,
+        private identityService: IdentityService,
+        private formBuilder: FormBuilder,
+        private modalService: NgbModal,
+        private router: Router
+    ) {}
 
     ngOnInit() {
         this.initialize();
@@ -46,11 +55,14 @@ export class AccountDetailViewComponent implements OnInit, OnDestroy {
     }
 
     private initialize(): void {
-        this.accountDetailViewService.initialize()
-            .subscribe(() => {
-                this.firstName.setValue(this.accountDetailViewService.getIdentity().firstName);
-                this.lastName.setValue(this.accountDetailViewService.getIdentity().lastName);
-            });
+        this.accountDetailViewService.initialize().subscribe(() => {
+            this.firstName.setValue(
+                this.accountDetailViewService.getIdentity().firstName
+            );
+            this.lastName.setValue(
+                this.accountDetailViewService.getIdentity().lastName
+            );
+        });
     }
 
     private initializeForm(): void {
@@ -69,13 +81,13 @@ export class AccountDetailViewComponent implements OnInit, OnDestroy {
         this.currentForm.controls["firstName"].setValidators([
             Validators.required,
             Validators.minLength(MIN_LENGTH_THRESHOLD),
-            Validators.maxLength(MAX_LENGTH_THRESHOLD)
+            Validators.maxLength(MAX_LENGTH_THRESHOLD),
         ]);
 
         this.currentForm.controls["lastName"].setValidators([
             Validators.required,
             Validators.minLength(MIN_LENGTH_THRESHOLD),
-            Validators.maxLength(MAX_LENGTH_THRESHOLD)
+            Validators.maxLength(MAX_LENGTH_THRESHOLD),
         ]);
 
         // this.currentForm.controls["email"].setValidators([
@@ -98,7 +110,6 @@ export class AccountDetailViewComponent implements OnInit, OnDestroy {
         return this.accountDetailViewService.getIdentity();
     }
 
-
     setEdit(): void {
         this.accountDetailViewService.setEdit(true);
     }
@@ -113,7 +124,7 @@ export class AccountDetailViewComponent implements OnInit, OnDestroy {
 
     onSubmit(): void {
         if (!this.currentForm.valid) {
-          this.validateFormFields(this.currentForm);
+            this.validateFormFields(this.currentForm);
             return;
         }
 
@@ -125,10 +136,7 @@ export class AccountDetailViewComponent implements OnInit, OnDestroy {
             firstName: this.firstName.value,
             lastName: this.lastName.value,
         };
-        this.accountDetailViewService.save(params)
-            .subscribe(() => {
-
-            });
+        this.accountDetailViewService.save(params).subscribe(() => {});
     }
 
     openChangePassword(): void {
@@ -140,11 +148,10 @@ export class AccountDetailViewComponent implements OnInit, OnDestroy {
     }
 
     onChangePassword(): void {
-        this.identityService.logout()
-            .subscribe(() => {
-                this.onCloseChangePassword();
-                this.router.navigate(["/welcome"]);
-            });
+        this.identityService.logout().subscribe(() => {
+            this.onCloseChangePassword();
+            this.router.navigate(["/welcome"]);
+        });
     }
 
     getAccountId(): number {
@@ -156,12 +163,12 @@ export class AccountDetailViewComponent implements OnInit, OnDestroy {
     }
 
     private validateFormFields(formGroup: FormGroup): void {
-        Object.keys(formGroup.controls).forEach(field => {
-            const control = formGroup.get(field);            
-            if (control instanceof FormControl) {            
+        Object.keys(formGroup.controls).forEach((field) => {
+            const control = formGroup.get(field);
+            if (control instanceof FormControl) {
                 control.markAsTouched({ onlySelf: true });
-            } else if (control instanceof FormGroup) {       
-                this.validateFormFields(control);           
+            } else if (control instanceof FormGroup) {
+                this.validateFormFields(control);
             }
         });
     }

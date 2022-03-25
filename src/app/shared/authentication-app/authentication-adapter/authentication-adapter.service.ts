@@ -1,4 +1,4 @@
-import * as _ from "lodash";
+import { get } from "lodash-es";
 import { Observable } from "rxjs";
 import { map } from "rxjs/operators";
 import { Injectable } from "@angular/core";
@@ -6,7 +6,10 @@ import { AuthenticationInterface } from "./authentication-interface";
 import { CookieService } from "ngx-cookie-service";
 import { Account, AccountLogin } from "../../../model/types/account";
 import { ConnectionFactoryService } from "../../../core/connection/connection-factory.service";
-import { PostAccount, PostAccountLogin } from "../../../model/identity/identity-account-model.service";
+import {
+    PostAccount,
+    PostAccountLogin,
+} from "../../../model/identity/identity-account-model.service";
 import { EmailAuthenticationService } from "./email-authentication.service";
 import { GoogleAuthenticationService } from "./google-authentication.service";
 import { FacebookAuthenticationService } from "./facebook-authentication.service";
@@ -16,14 +19,15 @@ export class AuthenticationAdapterService {
     static readonly TYPE_EMAIL = "email";
     static readonly TYPE_GOOGLE = "google";
     static readonly TYPE_FACEBOOK = "facebook";
-    constructor(private emailAuthenticationService: EmailAuthenticationService,
-                private googleAuthenticationService: GoogleAuthenticationService,
-                private facebookAuthenticationService: FacebookAuthenticationService,
-                private cookieService: CookieService) {
-    }
+    constructor(
+        private emailAuthenticationService: EmailAuthenticationService,
+        private googleAuthenticationService: GoogleAuthenticationService,
+        private facebookAuthenticationService: FacebookAuthenticationService,
+        private cookieService: CookieService
+    ) {}
 
     getAdapter(type: string): AuthenticationInterface {
-        switch(type) {
+        switch (type) {
             case AuthenticationAdapterService.TYPE_EMAIL:
                 return this.emailAuthenticationService;
             case AuthenticationAdapterService.TYPE_GOOGLE:
@@ -35,17 +39,24 @@ export class AuthenticationAdapterService {
         }
     }
 
-    login(type: string, requestParams?: PostAccountLogin): Observable<AccountLogin> {
+    login(
+        type: string,
+        requestParams?: PostAccountLogin
+    ): Observable<AccountLogin> {
         return this.getAdapter(type)
             .login(requestParams)
-            .pipe(map((response: AccountLogin) => {
-                this.cookieService.set(ConnectionFactoryService.ACCESS_TOKEN_KEY, _.get(response, ConnectionFactoryService.ACCESS_TOKEN_KEY));
-                return response;
-            }));
+            .pipe(
+                map((response: AccountLogin) => {
+                    this.cookieService.set(
+                        ConnectionFactoryService.ACCESS_TOKEN_KEY,
+                        get(response, ConnectionFactoryService.ACCESS_TOKEN_KEY)
+                    );
+                    return response;
+                })
+            );
     }
 
     register(type: string, requestParams?: PostAccount): Observable<Account> {
-        return this.getAdapter(type)
-            .register(requestParams);
+        return this.getAdapter(type).register(requestParams);
     }
 }

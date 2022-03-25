@@ -1,13 +1,17 @@
-import * as _ from "lodash";
-import { 
-    Component, 
-    ElementRef, 
+import {
+    Component,
+    ElementRef,
     ViewChild,
     Input,
     Output,
     EventEmitter,
 } from "@angular/core";
-import { Validators, FormGroup, FormControl, FormBuilder } from "@angular/forms";
+import {
+    Validators,
+    FormGroup,
+    FormControl,
+    FormBuilder,
+} from "@angular/forms";
 import { matchValueValidator } from "../../core/utilities/validator/match-value-validator";
 import { validateFormFields } from "../../core/utilities/validator/validate-form-fields";
 import { ChangePasswordService } from "./change-password.service";
@@ -16,9 +20,7 @@ import { HttpErrorResponseState } from "../../core/handler/http-error-response-s
 @Component({
     selector: "app-change-password",
     templateUrl: "./change-password.component.html",
-    styleUrls: [
-        "./change-password.component.scss"
-    ]
+    styleUrls: ["./change-password.component.scss"],
 })
 export class ChangePasswordComponent {
     @Input() accountId: number = 0;
@@ -29,8 +31,10 @@ export class ChangePasswordComponent {
     passwordNew = new FormControl();
     passwordConfirm = new FormControl();
 
-    constructor(private formBuilder: FormBuilder,
-                private changePasswordService: ChangePasswordService) {
+    constructor(
+        private formBuilder: FormBuilder,
+        private changePasswordService: ChangePasswordService
+    ) {
         this.initializeForm();
     }
 
@@ -47,17 +51,17 @@ export class ChangePasswordComponent {
 
         this.currentForm.controls["passwordCurrent"].setValidators([
             Validators.required,
-            Validators.minLength(MIN_LENGTH_PASSWORD_THRESHOLD)
+            Validators.minLength(MIN_LENGTH_PASSWORD_THRESHOLD),
         ]);
 
         this.currentForm.controls["passwordNew"].setValidators([
             Validators.required,
-            Validators.minLength(MIN_LENGTH_PASSWORD_THRESHOLD)
+            Validators.minLength(MIN_LENGTH_PASSWORD_THRESHOLD),
         ]);
 
         this.currentForm.controls["passwordConfirm"].setValidators([
             Validators.required,
-            matchValueValidator("passwordNew", this.currentForm)
+            matchValueValidator("passwordNew", this.currentForm),
         ]);
     }
 
@@ -71,14 +75,17 @@ export class ChangePasswordComponent {
             return;
         }
 
-        this.changePasswordService.save(this.getAccountId(), {
+        this.changePasswordService
+            .save(this.getAccountId(), {
                 oldPassword: this.passwordCurrent.value,
                 newPassword: this.passwordNew.value,
             })
-            .subscribe(() => {
-                this.onSave.emit(true);
-            }, () => {
-            });
+            .subscribe(
+                () => {
+                    this.onSave.emit(true);
+                },
+                () => {}
+            );
     }
 
     isLoading(): boolean {

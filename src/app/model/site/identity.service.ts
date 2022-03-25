@@ -1,4 +1,4 @@
-import * as _ from "lodash";
+import { get, isUndefined } from "lodash-es";
 import { Injectable } from "@angular/core";
 import { Subscription, Observable, of, throwError } from "rxjs";
 import { finalize, map, flatMap, catchError } from "rxjs/operators";
@@ -12,7 +12,7 @@ import { Emitter } from "../../core/emitter/emitter";
 import { MemoryCache } from "../../core/cache/memory-cache";
 
 @Injectable({
-    providedIn: "root"
+    providedIn: "root",
 })
 export class IdentityService {
     private cache = new MemoryCache<Account>();
@@ -23,49 +23,52 @@ export class IdentityService {
     private emitter: Emitter = new Emitter(Emitter.TYPE_REPLAY);
     static readonly EVENT_IDENTITY_UPDATE = "eventIdentityUpdate";
 
-    constructor(private ConnectionFactoryService: ConnectionFactoryService,
-                private identityAccountModelService: IdentityAccountModelService,
-                private contentTokenStateService: ContentTokenStateService,
-                private contentRungModelService: ContentRungModelService,
-                private cookieService: CookieService) {
-    }
+    constructor(
+        private ConnectionFactoryService: ConnectionFactoryService,
+        private identityAccountModelService: IdentityAccountModelService,
+        private contentTokenStateService: ContentTokenStateService,
+        private contentRungModelService: ContentRungModelService,
+        private cookieService: CookieService
+    ) {}
 
     initialize(): Observable<Account> {
-        return this.getAccount()
-            .pipe(
-                finalize(() => {
-                    this.publish(IdentityService.EVENT_IDENTITY_UPDATE, this.getIdentity());
-                })
-            );
+        return this.getAccount().pipe(
+            finalize(() => {
+                this.publish(
+                    IdentityService.EVENT_IDENTITY_UPDATE,
+                    this.getIdentity()
+                );
+            })
+        );
     }
 
     getAccount(): Observable<Account> {
-        return this.cache.getCache({key: "getAccount"}, () => {
+        return this.cache.getCache({ key: "getAccount" }, () => {
             return this.getRawAccount();
         });
     }
 
     getRawAccount(): Observable<Account> {
         this.setInitialize(false);
-        return this.identityAccountModelService
-            .getAccount()
-            .pipe(
-                finalize(() => {
-                    console.log("Identity checked done.");
-                    this.setInitialize(true);                
-                }),
-                catchError((error) => {
-                    this.cookieService.delete(ConnectionFactoryService.ACCESS_TOKEN_KEY);
-                    return of(this.hasIdentity());
-                }),
-                map((account: Account) => {
-                    if (!account) {
-                        return undefined;
-                    }
-                    this.setAccount(account);
-                    return account;
-                })
-            );
+        return this.identityAccountModelService.getAccount().pipe(
+            finalize(() => {
+                console.log("Identity checked done.");
+                this.setInitialize(true);
+            }),
+            catchError((error) => {
+                this.cookieService.delete(
+                    ConnectionFactoryService.ACCESS_TOKEN_KEY
+                );
+                return of(this.hasIdentity());
+            }),
+            map((account: Account) => {
+                if (!account) {
+                    return undefined;
+                }
+                this.setAccount(account);
+                return account;
+            })
+        );
     }
 
     setAccount(account: Account): void {
@@ -77,19 +80,19 @@ export class IdentityService {
     }
 
     getAccountId(): number {
-        return _.get(this.getIdentity(), "accountId");
+        return get(this.getIdentity(), "accountId");
     }
 
     getFirstName(): string {
-        return _.get(this.getIdentity(), "firstName");
+        return get(this.getIdentity(), "firstName");
     }
 
     getLastName(): string {
-        return _.get(this.getIdentity(), "lastName");
+        return get(this.getIdentity(), "lastName");
     }
 
     hasIdentity(): boolean {
-        return !_.isUndefined(this.account);
+        return !isUndefined(this.account);
     }
 
     isAnonymous(): boolean {
@@ -107,7 +110,7 @@ export class IdentityService {
     setLogoutRedirect(logoutRedirect: string): void {
         this.logoutRedirect = logoutRedirect;
     }
-    
+
     setCms(isCms: boolean): void {
         this.cms = isCms;
     }
@@ -124,16 +127,14 @@ export class IdentityService {
         this.account = undefined;
         this.contentRungModelService.deleteCache();
         this.contentTokenStateService.reset();
-        return this.identityAccountModelService
-            .logout()
-            .pipe(
-                map((response) => {
-                    return response;
-                }),
-                finalize(() => {
-                    this.cookieService.delete("accessToken");
-                })
-            );
+        return this.identityAccountModelService.logout().pipe(
+            map((response) => {
+                return response;
+            }),
+            finalize(() => {
+                this.cookieService.delete("accessToken");
+            })
+        );
     }
 
     deleteCache(): void {
@@ -143,12 +144,16 @@ export class IdentityService {
     getObservable(eventName: string): Observable<any> {
         return this.emitter.getObservable(eventName);
     }
-    
+
     publish(eventName: string, data?: any): void {
         this.emitter.publish(eventName, data);
     }
 
-    subscribe(eventName: string, successFn: (data?) => void, errorFn?: (e?) => void): Subscription {
+    subscribe(
+        eventName: string,
+        successFn: (data?) => void,
+        errorFn?: (e?) => void
+    ): Subscription {
         return this.emitter.subscribe(eventName, successFn, errorFn);
     }
 

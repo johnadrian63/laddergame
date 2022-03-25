@@ -1,6 +1,6 @@
-import * as _ from "lodash";
+import { get } from "lodash-es";
 import { HttpErrorResponse } from "@angular/common/http";
-import { 
+import {
     OK,
     BAD_GATEWAY,
     GATEWAY_TIMEOUT,
@@ -10,21 +10,18 @@ import {
     FORBIDDEN,
     METHOD_NOT_ALLOWED,
     NOT_FOUND,
-    UNAUTHORIZED    
+    UNAUTHORIZED,
 } from "http-status-codes";
 import { ErrorList } from "../../model/types/error-list";
 export class HttpErrorResponseState {
-
-    constructor(private error: HttpErrorResponse) {
-
-    } 
+    constructor(private error: HttpErrorResponse) {}
 
     getErrorInstance(): HttpErrorResponse {
         return this.error;
     }
 
     getStatus(): number {
-        return _.get(this.getErrorInstance(), "status");
+        return get(this.getErrorInstance(), "status");
     }
 
     isErrorNotFound(): boolean {
@@ -56,8 +53,6 @@ export class HttpErrorResponseState {
     }
 
     getErrorList(): ErrorList[] {
-        return _.get(this.getErrorInstance(), "error");
+        return get(this.getErrorInstance(), "error");
     }
-
 }
-

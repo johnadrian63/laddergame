@@ -1,10 +1,5 @@
-import * as _ from "lodash";
 import * as moment from "moment";
-import { 
-    Component, 
-    ElementRef, 
-    ViewChild, OnInit
- } from "@angular/core";
+import { Component, ElementRef, ViewChild, OnInit } from "@angular/core";
 import { IdentityService } from "../../../model/site/identity.service";
 import { Token } from "../../../model/types/token";
 import { AccountPurchaseViewService } from "./account-purchase-view.service";
@@ -13,16 +8,14 @@ import { HttpErrorResponseState } from "../../../core/handler/http-error-respons
 @Component({
     selector: "app-account-purchase-view",
     templateUrl: "./account-purchase-view.component.html",
-    styleUrls: [
-        "./account-purchase-view.component.scss"
-    ]
+    styleUrls: ["./account-purchase-view.component.scss"],
 })
 export class AccountPurchaseViewComponent {
     private tokens: Token[];
-    constructor(private identityService: IdentityService,
-                private accountPurchaseViewService: AccountPurchaseViewService) {
-    }
-
+    constructor(
+        private identityService: IdentityService,
+        private accountPurchaseViewService: AccountPurchaseViewService
+    ) {}
 
     ngOnInit() {
         this.initialize();
@@ -37,9 +30,9 @@ export class AccountPurchaseViewComponent {
     }
 
     private initialize(): void {
-        this.accountPurchaseViewService.initialize()
-            .subscribe((tokens: Token[]) => {
-            });
+        this.accountPurchaseViewService
+            .initialize()
+            .subscribe((tokens: Token[]) => {});
     }
 
     getTokenListHistory(): Token[] {

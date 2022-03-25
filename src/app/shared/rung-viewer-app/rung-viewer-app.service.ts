@@ -1,4 +1,4 @@
-import * as _ from "lodash";
+import { get, isUndefined } from "lodash-es";
 import { Injectable } from "@angular/core";
 import { HttpErrorResponse } from "@angular/common/http";
 import { Observable, of, from, throwError } from "rxjs";
@@ -89,23 +89,23 @@ export class RungViewerAppService {
     }
 
     hasRungLegData(): boolean {
-        return !_.isUndefined(this.rungLegData);
+        return !isUndefined(this.rungLegData);
     }
 
     getRung(): Rung {
-        return _.get(this.getRungLegData(), "rung");
+        return get(this.getRungLegData(), "rung");
     }
 
     getRungId(): number {
-        return _.get(this.getRung(), "rungId");
+        return get(this.getRung(), "rungId");
     }
 
     getRungNodes(): RungContainer[] {
-        return _.get(this.getRung(), "rungNodes");
+        return get(this.getRung(), "rungNodes");
     }
 
     getLegs(): Leg[] {
-        return _.get(this.getRungLegData(), "legs", []);
+        return get(this.getRungLegData(), "legs", []);
     }
 
     getError(): HttpErrorResponseState {
@@ -117,7 +117,7 @@ export class RungViewerAppService {
     }
 
     hasError(): boolean {
-        return !_.isUndefined(this.error);
+        return !isUndefined(this.error);
     }
 
     isEmpty(): boolean {
@@ -130,13 +130,13 @@ export class RungViewerAppService {
 
     isStarted(): boolean {
         return (
-            _.get(this.getRung(), "completed") != STATUS_TRUE &&
-            _.get(this.getRung(), "started") == STATUS_TRUE
+            get(this.getRung(), "completed") != STATUS_TRUE &&
+            get(this.getRung(), "started") == STATUS_TRUE
         );
     }
 
     isCompleted(): boolean {
-        return _.get(this.getRung(), "completed") == STATUS_TRUE;
+        return get(this.getRung(), "completed") == STATUS_TRUE;
     }
 
     play(rungId: number, params: PostProgressRung): Observable<Rung> {
@@ -168,6 +168,6 @@ export class RungViewerAppService {
     }
 
     getErrorStatus(): number {
-        return _.get(this.getError(), "status");
+        return get(this.getError(), "status");
     }
 }

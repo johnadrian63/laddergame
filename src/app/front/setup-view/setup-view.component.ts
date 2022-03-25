@@ -1,4 +1,4 @@
-import * as _ from "lodash";
+import { get } from "lodash-es";
 import { Component, ElementRef, ViewChild, OnInit } from "@angular/core";
 import { ActivatedRoute, Router } from "@angular/router";
 import { GameSetupStateService } from "../../shared/game-setup/game-setup-state.service";
@@ -8,19 +8,19 @@ import { IdentityService } from "../../model/site/identity.service";
 @Component({
     selector: "app-setup-view",
     templateUrl: "./setup-view.component.html",
-    styleUrls: [
-        "./setup-view.component.scss"
-    ]
+    styleUrls: ["./setup-view.component.scss"],
 })
 export class SetupViewComponent implements OnInit {
     color: string;
     private hashKey: string;
-    constructor(private gameSetupStateService: GameSetupStateService,
-                private gameSetupService: GameSetupService,
-                private identityService: IdentityService,
-                private route: ActivatedRoute,
-                private router: Router) {
-        this.hashKey = _.get(this.route.snapshot.params, "hashKey");
+    constructor(
+        private gameSetupStateService: GameSetupStateService,
+        private gameSetupService: GameSetupService,
+        private identityService: IdentityService,
+        private route: ActivatedRoute,
+        private router: Router
+    ) {
+        this.hashKey = get(this.route.snapshot.params, "hashKey");
     }
 
     ngOnInit() {
@@ -28,11 +28,10 @@ export class SetupViewComponent implements OnInit {
     }
 
     private initializeSubscribers(): void {
-        this.route.params
-            .subscribe((params) => {
-                this.hashKey = _.get(this.route.snapshot.params, "hashKey");
-                this.reset();
-            });
+        this.route.params.subscribe((params) => {
+            this.hashKey = get(this.route.snapshot.params, "hashKey");
+            this.reset();
+        });
     }
 
     private reset(): void {
@@ -41,7 +40,7 @@ export class SetupViewComponent implements OnInit {
         }
         this.gameSetupService.reset();
     }
-    
+
     getHashKey(): string {
         return this.hashKey;
     }

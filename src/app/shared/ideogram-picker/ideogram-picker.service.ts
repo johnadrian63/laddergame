@@ -1,4 +1,4 @@
-import * as _ from "lodash";
+import { get } from "lodash-es";
 import { Injectable } from "@angular/core";
 import { HttpErrorResponse } from "@angular/common/http";
 import { Observable, of, from, throwError } from "rxjs";
@@ -178,7 +178,7 @@ export class IdeogramPickerService {
     }
 
     setError(error: HttpErrorResponse): void {
-        if (_.get(error, "status") < INTERNAL_SERVER_ERROR) {
+        if (get(error, "status") < INTERNAL_SERVER_ERROR) {
             this.error = IdeogramPickerService.ERROR_EMPTY;
             return;
         }

@@ -1,6 +1,18 @@
-import * as _ from "lodash";
-import { Component, ElementRef, ViewChild, Input, Output, EventEmitter } from "@angular/core";
-import { Validators, FormGroup, FormControl, FormBuilder } from "@angular/forms";
+import { isUndefined, includes, get, pick } from "lodash-es";
+import {
+    Component,
+    ElementRef,
+    ViewChild,
+    Input,
+    Output,
+    EventEmitter,
+} from "@angular/core";
+import {
+    Validators,
+    FormGroup,
+    FormControl,
+    FormBuilder,
+} from "@angular/forms";
 import { HttpErrorResponse } from "@angular/common/http";
 import { finalize, flatMap } from "rxjs/operators";
 import { AuthenticationAdapterService } from "../authentication-adapter/authentication-adapter.service";
@@ -17,24 +29,27 @@ import { HttpErrorResponseState } from "../../../core/handler/http-error-respons
     templateUrl: "./authentication-register-app.component.html",
     styleUrls: [
         "../authentication-app.component.scss",
-        "./authentication-register-app.component.scss"
-    ]
+        "./authentication-register-app.component.scss",
+    ],
 })
 export class AuthenticationRegisterAppComponent {
     @Input() showCallToAction: boolean = true;
-    @Output() onAuthenticate: EventEmitter<boolean> = new EventEmitter<boolean>();
+    @Output() onAuthenticate: EventEmitter<boolean> =
+        new EventEmitter<boolean>();
     currentForm: FormGroup;
     firstName = new FormControl();
     lastName = new FormControl();
     email = new FormControl();
     password = new FormControl();
     passwordConfirm = new FormControl();
- 
+
     // private error: ErrorList[];
     private error: HttpErrorResponseState;
-    constructor(private authenticationAppService: AuthenticationAppService,
-                private authenticationAdapterService: AuthenticationAdapterService,
-                private formBuilder: FormBuilder) {
+    constructor(
+        private authenticationAppService: AuthenticationAppService,
+        private authenticationAdapterService: AuthenticationAdapterService,
+        private formBuilder: FormBuilder
+    ) {
         this.initializeForm();
     }
 
@@ -54,28 +69,28 @@ export class AuthenticationRegisterAppComponent {
         this.currentForm.controls["firstName"].setValidators([
             Validators.required,
             Validators.minLength(MIN_LENGTH_THRESHOLD),
-            Validators.maxLength(MAX_LENGTH_THRESHOLD)
+            Validators.maxLength(MAX_LENGTH_THRESHOLD),
         ]);
 
         this.currentForm.controls["lastName"].setValidators([
             Validators.required,
             Validators.minLength(MIN_LENGTH_THRESHOLD),
-            Validators.maxLength(MAX_LENGTH_THRESHOLD)
+            Validators.maxLength(MAX_LENGTH_THRESHOLD),
         ]);
 
         this.currentForm.controls["email"].setValidators([
             Validators.required,
-            Validators.email
+            Validators.email,
         ]);
 
         this.currentForm.controls["password"].setValidators([
             Validators.required,
-            Validators.minLength(MIN_LENGTH_PASSWORD_THRESHOLD)
+            Validators.minLength(MIN_LENGTH_PASSWORD_THRESHOLD),
         ]);
 
         this.currentForm.controls["passwordConfirm"].setValidators([
             Validators.required,
-            matchValueValidator("password", this.currentForm)
+            matchValueValidator("password", this.currentForm),
         ]);
     }
 
@@ -112,20 +127,31 @@ export class AuthenticationRegisterAppComponent {
         console.log("AUTHENTICATION DATA: ", registrationData);
         this.authenticationAdapterService
             .register(AuthenticationAdapterService.TYPE_EMAIL, registrationData)
-            .pipe(finalize(() => {
-                this.authenticationAppService.setLoading(false);
-            }), flatMap(() => {
-                const loginData = _.pick(registrationData, ["email", "password"])
-                return this.authenticationAdapterService
-                    .login(AuthenticationAdapterService.TYPE_EMAIL, loginData);
-            }))
-            .subscribe(() => {
-                this.onAuthenticate.emit(true);
-            }, (error) => {
-                this.onAuthenticate.emit(false);
-                this.setError(error);
-                console.log("LOGIN ERROR: ", this.getErrorList());
-            });
+            .pipe(
+                finalize(() => {
+                    this.authenticationAppService.setLoading(false);
+                }),
+                flatMap(() => {
+                    const loginData = pick(registrationData, [
+                        "email",
+                        "password",
+                    ]);
+                    return this.authenticationAdapterService.login(
+                        AuthenticationAdapterService.TYPE_EMAIL,
+                        loginData
+                    );
+                })
+            )
+            .subscribe(
+                () => {
+                    this.onAuthenticate.emit(true);
+                },
+                (error) => {
+                    this.onAuthenticate.emit(false);
+                    this.setError(error);
+                    console.log("LOGIN ERROR: ", this.getErrorList());
+                }
+            );
     }
 
     private setError(error: HttpErrorResponse): void {
@@ -133,7 +159,7 @@ export class AuthenticationRegisterAppComponent {
     }
 
     hasError(): boolean {
-        return !_.isUndefined(this.error);
+        return !isUndefined(this.error);
     }
 
     getError(): HttpErrorResponseState {
@@ -145,15 +171,14 @@ export class AuthenticationRegisterAppComponent {
     }
 
     getEmailErrors(): string[] {
-        return _.get(this.getErrorList(), "email");
+        return get(this.getErrorList(), "email");
     }
 
     isEmailTaken(): boolean {
-        return _.includes(this.getEmailErrors(), EMAIL_EXISTS);
+        return includes(this.getEmailErrors(), EMAIL_EXISTS);
     }
 
     shouldShowCallToAction(): boolean {
         return this.showCallToAction;
     }
-
 }

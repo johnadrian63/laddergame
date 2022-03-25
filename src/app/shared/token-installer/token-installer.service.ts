@@ -1,16 +1,11 @@
-import * as _ from "lodash";
+import { isUndefined } from "lodash-es";
 import { Injectable } from "@angular/core";
 import { HttpErrorResponse } from "@angular/common/http";
 import { Observable, of, from, throwError } from "rxjs";
-import { 
-    finalize, 
-    map, 
-    flatMap,
-    catchError
-} from "rxjs/operators";
-import { 
-    ContentPurchaseAccessCodeModelService, 
-    PostPurchaseAccessCode 
+import { finalize, map, flatMap, catchError } from "rxjs/operators";
+import {
+    ContentPurchaseAccessCodeModelService,
+    PostPurchaseAccessCode,
 } from "../../model/content/content-purchase-access-code-model.service";
 import { HttpErrorResponseState } from "../../core/handler/http-error-response-state";
 
@@ -18,8 +13,9 @@ import { HttpErrorResponseState } from "../../core/handler/http-error-response-s
 export class TokenInstallerService {
     private installing: boolean = false;
     private error: HttpErrorResponseState;
-    constructor(private contentPurchaseAccessCodeModelService: ContentPurchaseAccessCodeModelService) {
-    }
+    constructor(
+        private contentPurchaseAccessCodeModelService: ContentPurchaseAccessCodeModelService
+    ) {}
 
     reset(): void {
         this.installing = false;
@@ -43,7 +39,7 @@ export class TokenInstallerService {
     }
 
     hasError(): boolean {
-        return !_.isUndefined(this.error);
+        return !isUndefined(this.error);
     }
 
     purchaseAccessCode(params: PostPurchaseAccessCode): Observable<any> {
@@ -62,20 +58,3 @@ export class TokenInstallerService {
             );
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

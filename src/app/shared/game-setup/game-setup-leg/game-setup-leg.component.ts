@@ -1,17 +1,15 @@
-import * as _ from "lodash";
 import { Component, ElementRef, ViewChild, OnInit } from "@angular/core";
 import { GameSetupService } from "../game-setup.service";
 import { Leg } from "../../../shared/rung-generator/rung-util";
 
 @Component({
-  selector: "app-game-setup-leg",
-  templateUrl: "./game-setup-leg.component.html",
-  styleUrls: [
-    "./game-setup-leg.component.scss"
-  ]
+    selector: "app-game-setup-leg",
+    templateUrl: "./game-setup-leg.component.html",
+    styleUrls: ["./game-setup-leg.component.scss"],
 })
 export class GameSetupLegComponent implements OnInit {
-    @ViewChild("currentNameInput", {static: false}) currentNameInput: ElementRef;
+    @ViewChild("currentNameInput", { static: false })
+    currentNameInput: ElementRef;
     private currentColor: string = "";
     private currentName: string = "";
     constructor(private gameSetupService: GameSetupService) {
@@ -19,9 +17,7 @@ export class GameSetupLegComponent implements OnInit {
         this.initialize();
     }
 
-    private initialize(): void {
-        
-    }
+    private initialize(): void {}
 
     private initializeDefaultLegs(): void {
         if (this.gameSetupService.hasLegs()) {
@@ -49,19 +45,23 @@ export class GameSetupLegComponent implements OnInit {
     }
 
     addLeg(): void {
-        this.gameSetupService.addLeg({
-            name: this.getCurrentName(),
-            color: this.getCurrentColor()
-        }).subscribe(() => {
-            this.reset();
-        }, error => {
-            console.error("ERROR", error);
-        });
+        this.gameSetupService
+            .addLeg({
+                name: this.getCurrentName(),
+                color: this.getCurrentColor(),
+            })
+            .subscribe(
+                () => {
+                    this.reset();
+                },
+                (error) => {
+                    console.error("ERROR", error);
+                }
+            );
     }
 
     removeLeg(leg: Leg): void {
-        this.gameSetupService.removeLeg(leg)
-        .subscribe();
+        this.gameSetupService.removeLeg(leg).subscribe();
     }
 
     getCurrentColor(): string {

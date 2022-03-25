@@ -1,5 +1,4 @@
-import * as _ from "lodash";
-import { Dictionary } from "lodash";
+import { Dictionary, map } from "lodash-es";
 import { Subscription, Subject, BehaviorSubject, ReplaySubject } from "rxjs";
 
 export class Emitter {
@@ -7,9 +6,10 @@ export class Emitter {
     static readonly TYPE_REPLAY = "replay";
     static readonly TYPE_BEHAVIOR = "behavior";
     protected observables: Dictionary<Subject<any>> = {};
-    constructor(private type = Emitter.TYPE_EMITTER,
-                private replayLength = 1) {
-}
+    constructor(
+        private type = Emitter.TYPE_EMITTER,
+        private replayLength = 1
+    ) {}
     publish(eventName: string, data: any): void {
         this.getObservable(eventName).next(data);
     }
@@ -18,17 +18,19 @@ export class Emitter {
         this.getObservable(eventName).error(error);
     }
 
-    subscribe(eventName: string, 
-        successFunction: (data?) => void, 
-        errorFunction: (error?) => void): Subscription {
-        return this.getObservable(eventName)
-            .subscribe(
+    subscribe(
+        eventName: string,
+        successFunction: (data?) => void,
+        errorFunction: (error?) => void
+    ): Subscription {
+        return this.getObservable(eventName).subscribe(
             (data) => {
                 successFunction(data);
-            }, 
+            },
             (error) => {
                 errorFunction(error);
-            });
+            }
+        );
     }
 
     getObservable(eventName: string): Subject<any> {
@@ -51,7 +53,7 @@ export class Emitter {
     }
 
     destroy(): void {
-        _.map(this.observables, (observable) => {
+        map(this.observables, (observable) => {
             observable.unsubscribe();
         });
         this.observables = {};

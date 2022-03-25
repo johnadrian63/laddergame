@@ -1,17 +1,17 @@
-import * as _ from "lodash";
+import { isUndefined, assign } from "lodash-es";
 import { Injectable } from "@angular/core";
 import { HttpErrorResponse } from "@angular/common/http";
 import { Observable, of, from, throwError } from "rxjs";
 import { map, finalize, catchError } from "rxjs/operators";
 import { INTERNAL_SERVER_ERROR } from "http-status-codes";
-import { 
-    ContentRungModelService, 
-    GetRungAccountParams, 
-    GetRungAccountCountParams 
+import {
+    ContentRungModelService,
+    GetRungAccountParams,
+    GetRungAccountCountParams,
 } from "../../model/content/content-rung-model.service";
-import { 
-    IdentityRungModelService, 
-    DeleteRungParams 
+import {
+    IdentityRungModelService,
+    DeleteRungParams,
 } from "../../model/identity/identity-rung-model.service";
 import { Rung } from "../../model/types/rung";
 import { HttpErrorResponseState } from "../../core/handler/http-error-response-state";
@@ -32,15 +32,20 @@ export class RungListAppService {
     private loadingGet: boolean = true;
     private currentParams: GetRungAccountParams = {};
 
-    constructor(private contentRungModelService: ContentRungModelService,
-                private identityRungModelService: IdentityRungModelService) {
-    }
+    constructor(
+        private contentRungModelService: ContentRungModelService,
+        private identityRungModelService: IdentityRungModelService
+    ) {}
 
-    getList(accountId: number, params: GetRungAccountParams): Observable<Rung[]> {
+    getList(
+        accountId: number,
+        params: GetRungAccountParams
+    ): Observable<Rung[]> {
         this.error = undefined;
         this.loadingGet = true;
         this.updateParams(params);
-        return this.contentRungModelService.getRungAccountList(accountId, params)
+        return this.contentRungModelService
+            .getRungAccountList(accountId, params)
             .pipe(
                 catchError((error: HttpErrorResponse) => {
                     this.currentList = undefined;
@@ -58,20 +63,26 @@ export class RungListAppService {
             );
     }
 
-    getListCount(accountId: number, params: GetRungAccountCountParams): Observable<number> {
-        return this.contentRungModelService.getRungAccountListCount(accountId, params)
-            .pipe(map((count) => {
-                this.currentCount = count;
-                return count;
-            }));
+    getListCount(
+        accountId: number,
+        params: GetRungAccountCountParams
+    ): Observable<number> {
+        return this.contentRungModelService
+            .getRungAccountListCount(accountId, params)
+            .pipe(
+                map((count) => {
+                    this.currentCount = count;
+                    return count;
+                })
+            );
     }
 
     getCurentParams(): GetRungAccountParams {
         return this.currentParams;
     }
-    
+
     updateParams(params: object = {}): GetRungAccountParams {
-        this.currentParams = _.assign({}, this.currentParams, params);
+        this.currentParams = assign({}, this.currentParams, params);
         return this.currentParams;
     }
 
@@ -86,13 +97,13 @@ export class RungListAppService {
     getCurrentCount(): number {
         return this.currentCount;
     }
-    
+
     getPageSizes(): number[] {
         return RungListAppService.PAGE_SIZES;
     }
-    
+
     hasError(): boolean {
-        return !_.isUndefined(this.error);
+        return !isUndefined(this.error);
     }
 
     isErrorEmpty(): boolean {
@@ -127,31 +138,13 @@ export class RungListAppService {
         this.setLoadingDelete(true);
         this.contentRungModelService.deleteCache();
         this.error = undefined;
-        return this.identityRungModelService.remove(rungId, params)
-            .pipe(
-                map((response) => {
-                    return response;
-                }),
-                finalize(() => {
-                    this.setLoadingDelete(false);
-                })
-            );
+        return this.identityRungModelService.remove(rungId, params).pipe(
+            map((response) => {
+                return response;
+            }),
+            finalize(() => {
+                this.setLoadingDelete(false);
+            })
+        );
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
