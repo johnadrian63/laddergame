@@ -4,11 +4,11 @@ import { HttpErrorResponse } from "@angular/common/http";
 import { Observable, of, from, throwError } from "rxjs";
 import { map, finalize, catchError, tap } from "rxjs/operators";
 import { NOT_FOUND } from "http-status-codes";
-import { ContentRungModelService } from "../../model/content/content-rung-model.service.ts";
+import { ContentRungModelService } from "../../model/content/content-rung-model.service";
 import {
     ProgressRungModelService,
     PostProgressRung,
-} from "../../model/progress/progress-rung-model.service.ts";
+} from "../../model/progress/progress-rung-model.service";
 import { Leg, RungContainer } from "../../shared/rung-generator/rung-util";
 import { RungGeneratorService } from "../../shared/rung-generator/rung-generator.service";
 import { LegRungMatch, Rung, RungLegData } from "../../model/types/rung";

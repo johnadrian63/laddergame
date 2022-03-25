@@ -59,7 +59,7 @@ export class IdentityService {
                 this.cookieService.delete(
                     ConnectionFactoryService.ACCESS_TOKEN_KEY
                 );
-                return of(this.hasIdentity());
+                return of(undefined);
             }),
             map((account: Account) => {
                 if (!account) {
