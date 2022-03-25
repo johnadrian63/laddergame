@@ -1,60 +1,89 @@
 <div class="d-flex flex-column h-100">
     <h4 class="mb-3 p-0">
-        <span [ngClass]="{'d-none': !isStepLeg()}">1. Enter Legs:</span>
-        <span [ngClass]="{'d-none': !isStepBet()}">2. Enter Bets:</span>
-        <span [ngClass]="{'d-none': !isStepGenerateRungs()}" class="align-middle">
+        <span [ngClass]="{ 'd-none': !isStepLeg() }">1. Enter Legs:</span>
+        <span [ngClass]="{ 'd-none': !isStepBet() }">2. Enter Bets:</span>
+        <span
+            [ngClass]="{ 'd-none': !isStepGenerateRungs() }"
+            class="align-middle"
+        >
             <span class="mr-2">3. Randomize Entries: </span>
             <span (click)="randomize()" class="btn btn-app btn-sm rounded-0">
                 <span class="fas fa-pencil-alt mr-2"></span>
                 <span>Randomize</span>
             </span>
         </span>
-        <span [ngClass]="{'d-none': !isStepPreviewDetails()}">4. Preview Details:</span>
+        <span [ngClass]="{ 'd-none': !isStepPreviewDetails() }"
+            >4. Preview Details:</span
+        >
     </h4>
-    
+
     <div class="p-2 h-100">
-        <app-game-setup-leg [ngClass]="{'d-none': !isStepLeg()}"></app-game-setup-leg>
-        <app-game-setup-bet [ngClass]="{'d-none': !isStepBet()}"></app-game-setup-bet>
-        <app-game-setup-rung [ngClass]="{'d-none': !isStepGenerateRungs()}"></app-game-setup-rung>
-        <app-game-setup-preview-details [ngClass]="{'d-none': !isStepPreviewDetails()}"></app-game-setup-preview-details>
-        <div class="form-group bg-light text-right mt-2 mb-0 fixed-bottom py-3 setup-action">
+        <app-game-setup-leg
+            [ngClass]="{ 'd-none': !isStepLeg() }"
+        ></app-game-setup-leg>
+        <app-game-setup-bet
+            [ngClass]="{ 'd-none': !isStepBet() }"
+        ></app-game-setup-bet>
+        <app-game-setup-rung
+            [ngClass]="{ 'd-none': !isStepGenerateRungs() }"
+        ></app-game-setup-rung>
+        <app-game-setup-preview-details
+            [ngClass]="{ 'd-none': !isStepPreviewDetails() }"
+        ></app-game-setup-preview-details>
+        <div
+            class="form-group bg-light text-right mt-2 mb-0 fixed-bottom py-3 setup-action"
+        >
             <div class="container text-center">
-                <button *ngIf="getCurrentStep() > 0"
-                    (click)="goBack()" 
-                    type="button" 
-                    class="btn btn-app px-3 m-2 rounded-0">Back</button>
-                <button *ngIf="getCurrentStep() <= 2" 
-                    (click)="goNext()" 
-                    type="button" 
+                <button
+                    *ngIf="getCurrentStep() > 0"
+                    (click)="goBack()"
+                    type="button"
+                    class="btn btn-app px-3 m-2 rounded-0"
+                >
+                    Back
+                </button>
+                <button
+                    *ngIf="getCurrentStep() <= 2"
+                    (click)="goNext()"
+                    type="button"
                     class="btn btn-app px-3 rounded-0"
                     triggers="manual"
                     #proceedConfirmPopover="ngbPopover"
                     [ngbPopover]="proceedConfirmPopupContent"
                     container="body"
-                    [disabled]="getTotalLegs() < 2">Next</button>
-                <button  *ngIf="isStepPreviewDetails()" 
-                     (click)="save()" 
-                    type="button" 
+                    [disabled]="getTotalLegs() < 2"
+                >
+                    Next
+                </button>
+                <button
+                    *ngIf="isStepPreviewDetails()"
+                    (click)="save()"
+                    type="button"
                     class="btn btn-app px-3 rounded-0"
                     triggers="manual"
                     #saveConfirmPopover="ngbPopover"
                     [ngbPopover]="proceedConfirmPopupContent"
-                    [disabled]="isLoading()">
+                    [disabled]="isLoading()"
+                >
                     <ng-template [ngIf]="!isLoading()">
                         <span>Save</span>
                     </ng-template>
                     <ng-template [ngIf]="isLoading()">
-                        <span class="spinner-border spinner-border-sm mr-2"></span>
+                        <span
+                            class="spinner-border spinner-border-sm mr-2"
+                        ></span>
                         <span>Loading...</span>
                     </ng-template>
                 </button>
             </div>
         </div>
         <app-game-setup-debug *ngIf="isDebugMode()"></app-game-setup-debug>
-    </div>    
+    </div>
 </div>
 
 <ng-template #proceedConfirmPopupContent>
-    <span *ngIf="isStepGenerateRungs()">Please the click "Draw" button to proceed</span>
+    <span *ngIf="isStepGenerateRungs()"
+        >Please click the "Draw" button to proceed</span
+    >
     <span *ngIf="isStepPreviewDetails()">Please enter description</span>
 </ng-template>

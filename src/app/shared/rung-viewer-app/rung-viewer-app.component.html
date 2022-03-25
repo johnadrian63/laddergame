@@ -1,26 +1,34 @@
-<div class="play-menu text-center d-flex justify-content-center flex-row">
+<div
+    style="z-index: 999999"
+    class="play-menu text-center d-flex justify-content-center flex-row"
+>
     <span (click)="goBack()" class="go-back-button rounded-circle mr-2">
         <i class="fas fa-arrow-alt-circle-left"></i>
     </span>
-    <span class="icon-wrapper rounded-circle d-flex justify-content-center"
+    <span
+        class="icon-wrapper rounded-circle d-flex justify-content-center"
         [ngbPopover]="playMenuContent"
         [popoverClass]="'play-menu-tooltip'"
         placement="right"
-        container="body">
+        container="body"
+    >
         <i class="fa fa-ellipsis-v"></i>
     </span>
 </div>
 
 <div class="d-flex flex-column justify-contdent-center h-100 w-100 pt-3">
     <ng-template [ngIf]="isInitialized() && hasRungLegData()">
-        <app-rung-generator 
+        <app-rung-generator
             [showRung]="isPlayed()"
             [legs]="getLegs()"
-            [rungs]="getRungNodes()"></app-rung-generator>
+            [rungs]="getRungNodes()"
+        ></app-rung-generator>
     </ng-template>
 
     <ng-template [ngIf]="isInitialized() && isEmpty()">
-        <div class="d-flex flex-column justify-content-center align-items-center w-100 h-100">
+        <div
+            class="d-flex flex-column justify-content-center align-items-center w-100 h-100"
+        >
             <span class="mr-2">This game is no longer available.</span>
             <ng-template [ngIf]="hasAccountId()">
                 <a routerLink="/play/list">Go back</a>
@@ -29,7 +37,9 @@
     </ng-template>
 
     <ng-template [ngIf]="isInitialized() && isUnvailable()">
-        <div class="d-flex flex-column justify-content-center align-items-center w-100 h-100">
+        <div
+            class="d-flex flex-column justify-content-center align-items-center w-100 h-100"
+        >
             <span>Failed to generate data. Please try again later.</span>
         </div>
     </ng-template>
@@ -45,13 +55,14 @@
             <li class="list-group-item">Morbi leo risus</li>
             <li class="list-group-item">Porta ac consectetur ac</li>
             <li class="list-group-item">Vestibulum at eros</li>
-          </ul>
+        </ul>
     </div>
     <div class="modal-footer">
-        <button class="btn btn-info btn-sm" (click)="gameResultModal.close()">Close</button>
+        <button class="btn btn-info btn-sm" (click)="gameResultModal.close()">
+            Close
+        </button>
     </div>
 </ng-template>
-
 
 <ng-template #playMenuContent>
     <div class="play-menu-content">
@@ -59,12 +70,18 @@
             <i class="fas fa-play"></i>
         </span>
         <ng-template [ngIf]="!isStarted()">
-            <span routerLink="/setup/edit/{{getHashKey()}}" class="result-button rounded-circle p-2 mx-1">
+            <span
+                routerLink="/setup/edit/{{ getHashKey() }}"
+                class="result-button rounded-circle p-2 mx-1"
+            >
                 <i class="fas fa-pen-square"></i>
-            </span>    
+            </span>
         </ng-template>
         <ng-template [ngIf]="isCompleted()">
-            <span (click)="openResult()" class="result-button rounded-circle p-2 mx-1">
+            <span
+                (click)="openResult()"
+                class="result-button rounded-circle p-2 mx-1"
+            >
                 <i class="fas fa-table"></i>
             </span>
         </ng-template>
@@ -77,19 +94,21 @@
     </div>
     <div class="modal-body px-1">
         <div class="p-1 mb-2 mx-2 p-2 play-note">
-            <span class="font-weight-bold">Note:</span> Once you click the Play button, you cannot not be able to edit this game anymore.
+            <span class="font-weight-bold">Note:</span> Once you click the Play
+            button, you cannot not be able to edit this game anymore.
         </div>
-        <app-token-list-viewer 
-            [accountId]="getAccountId()" 
+        <app-token-list-viewer
+            [accountId]="getAccountId()"
             [showSelector]="true"
-            (onSelect)="onSelectToken($event)"></app-token-list-viewer>
+            (onSelect)="onSelectToken($event)"
+        ></app-token-list-viewer>
     </div>
     <div class="modal-footer d-flex justify-content-center">
         <button (click)="play()" class="btn btn-app btn-play font-weight-bold">
-            <i class="fas fa-play"></i> Play</button>
+            <i class="fas fa-play"></i> Play
+        </button>
     </div>
 </ng-template>
-
 
 <ng-template #buyWallContent>
     <div class="modal-body pt-5 pb-4">
@@ -98,15 +117,16 @@
 </ng-template>
 
 <ng-template #loadingMessage>
-    <app-loading 
+    <app-loading
         *ngIf="!isInitialized()"
         [text]="'Building ladder..'"
-        [type]="'overlay'" 
-        [size]="'lg'"></app-loading>
-    <app-loading 
+        [type]="'overlay'"
+        [size]="'lg'"
+    ></app-loading>
+    <app-loading
         *ngIf="isStarting()"
         [text]="'Starting game..'"
-        [type]="'overlay'" 
-        [size]="'lg'"></app-loading>
+        [type]="'overlay'"
+        [size]="'lg'"
+    ></app-loading>
 </ng-template>
-

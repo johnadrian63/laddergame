@@ -9,15 +9,13 @@ import {
     Output,
     EventEmitter,
 } from "@angular/core";
-import { throwError } from "rxjs";
-import { flatMap, finalize, catchError } from "rxjs/operators";
 import { GameSetupService } from "./game-setup.service";
 import { GameSetupStateService } from "./game-setup-state.service";
 import { RungGeneratorService } from "../rung-generator/rung-generator.service";
-import { Leg } from "../rung-generator/rung-util";
 import { Rung, LegRungMatch } from "../../model/types/rung";
 import { ContentRungModelService } from "../../model/content/content-rung-model.service";
 import { NgbPopover, ModalDismissReasons } from "@ng-bootstrap/ng-bootstrap";
+import { isUndefined } from "lodash";
 
 @Component({
     selector: "app-game-setup",
@@ -26,8 +24,9 @@ import { NgbPopover, ModalDismissReasons } from "@ng-bootstrap/ng-bootstrap";
 })
 export class GameSetupComponent implements OnInit, OnDestroy {
     @ViewChild("proceedConfirmPopover", { static: false })
-    @ViewChild("saveConfirmPopover", { static: false })
     proceedConfirmPopover: NgbPopover;
+
+    @ViewChild("saveConfirmPopover", { static: false })
     saveConfirmPopover: NgbPopover;
     @Input() accountId: number;
     @Input() hashKey: string;
@@ -135,12 +134,16 @@ export class GameSetupComponent implements OnInit, OnDestroy {
         return this.accountId;
     }
 
+    hasAccountId(): boolean {
+        return !isUndefined(this.getAccountId());
+    }
+
     getHashKey(): string {
         return this.hashKey;
     }
 
     hasHashKey(): boolean {
-        return !_.isUndefined(this.hashKey);
+        return !isUndefined(this.hashKey);
     }
 
     closeSavePopover(): void {
@@ -159,9 +162,19 @@ export class GameSetupComponent implements OnInit, OnDestroy {
         popover.open();
     }
 
+    hasDescription(): boolean {
+        return this.gameSetupService.hasDescription();
+    }
+
     save(): void {
         this.closeSavePopover();
-        if (!this.gameSetupService.hasDescription()) {
+
+        if (!this.hasAccountId()) {
+            this.onSaved.emit(undefined);
+            return;
+        }
+
+        if (!this.hasDescription()) {
             this.openSavePopover();
             return;
         }

@@ -24,15 +24,15 @@ export class RungState {
         this.totalRows = _.size(_.get(_.head(rungs), "list"));
     }
 
-    getRungs(): RungContainer[] {
+    getRungs(): RungContainer[] | undefined {
         return this.rungs;
     }
 
-    getTotalColumns(): number {
+    getTotalColumns(): number | undefined {
         return this.totalColumns;
     }
 
-    getTotalRows(): number {
+    getTotalRows(): number | undefined {
         return this.totalRows;
     }
 
@@ -46,21 +46,21 @@ export class RungState {
         this.color = color;
     }
 
-    getColor(): string {
+    getColor(): string | undefined {
         return this.color;
     }
 
-    getStartingIndex(): number {
+    getStartingIndex(): number | undefined {
         return this.startingIndex;
     }
 
-    getRungDirectionInstance(): RungDirection {
+    getRungDirectionInstance(): RungDirection | undefined {
         return _.find(this.indexList, (rungDirection: RungDirection) => {
             return this.getStartingIndex() === rungDirection.getRungIndex();
         });
     }
 
-     moveLeft(): Observable<any> {
+    moveLeft(): Observable<any> {
         let lengthCounter = 0;
         const currentCell = this.getCurrentCell();
         if (!currentCell) {
@@ -68,8 +68,8 @@ export class RungState {
         }
         currentCell.borderColorRight = this.getColor();
         const currentObservable = Observable.create((observable) => {
-            const timeInterval = interval(RungState.MOVE_INTERVAL)
-                .subscribe(() => {
+            const timeInterval = interval(RungState.MOVE_INTERVAL).subscribe(
+                () => {
                     if (lengthCounter <= RungState.MAX_WIDTH_HEIGHT) {
                         currentCell.right = lengthCounter;
                         lengthCounter += RungState.COUNTER_OFFSET;
@@ -78,7 +78,8 @@ export class RungState {
                     timeInterval.unsubscribe();
                     observable.next(true);
                     observable.complete();
-                });
+                }
+            );
         });
 
         return currentObservable;
@@ -92,8 +93,8 @@ export class RungState {
         }
         currentCell.borderColorLeft = this.getColor();
         const currentObservable = Observable.create((observable) => {
-            const timeInterval = interval(RungState.MOVE_INTERVAL)
-                .subscribe(() => {
+            const timeInterval = interval(RungState.MOVE_INTERVAL).subscribe(
+                () => {
                     if (lengthCounter <= RungState.MAX_WIDTH_HEIGHT) {
                         currentCell.left = lengthCounter;
                         lengthCounter += RungState.COUNTER_OFFSET;
@@ -102,7 +103,8 @@ export class RungState {
                     timeInterval.unsubscribe();
                     observable.next(true);
                     observable.complete();
-                });
+                }
+            );
         });
         return currentObservable;
     }
@@ -116,8 +118,8 @@ export class RungState {
         currentCell.borderColorLeftBottom = this.getColor();
 
         const currentObservable = Observable.create((observable) => {
-            const timeInterval = interval(RungState.MOVE_INTERVAL)
-                .subscribe(() => {
+            const timeInterval = interval(RungState.MOVE_INTERVAL).subscribe(
+                () => {
                     if (lengthCounter <= RungState.MAX_WIDTH_HEIGHT) {
                         currentCell.leftBottom = lengthCounter;
                         lengthCounter += RungState.COUNTER_OFFSET;
@@ -126,7 +128,8 @@ export class RungState {
                     timeInterval.unsubscribe();
                     observable.next(true);
                     observable.complete();
-                });
+                }
+            );
         });
         return currentObservable;
     }
@@ -139,8 +142,8 @@ export class RungState {
         }
         currentCell.borderColorRightBottom = this.getColor();
         const currentObservable = Observable.create((observable) => {
-            const timeInterval = interval(RungState.MOVE_INTERVAL)
-                .subscribe(() => {
+            const timeInterval = interval(RungState.MOVE_INTERVAL).subscribe(
+                () => {
                     if (lengthCounter <= RungState.MAX_WIDTH_HEIGHT) {
                         currentCell.rightBottom = lengthCounter;
                         lengthCounter += RungState.COUNTER_OFFSET;
@@ -149,7 +152,8 @@ export class RungState {
                     timeInterval.unsubscribe();
                     observable.next(true);
                     observable.complete();
-                });
+                }
+            );
         });
         return currentObservable;
     }
@@ -163,9 +167,11 @@ export class RungState {
             this.decrementColumnIndex();
             if (this.isCurrentCellOn()) {
                 this.moveRightDown()
-                    .pipe(flatMap(() => {
-                        return this.moveLeft();
-                    }))
+                    .pipe(
+                        flatMap(() => {
+                            return this.moveLeft();
+                        })
+                    )
                     .subscribe(() => {
                         this.incrementRowIndex();
                         this.determineDirection();
@@ -174,20 +180,21 @@ export class RungState {
                 return;
             }
 
-            this.moveRightDown()
-                .subscribe(() => {
-                    this.incrementColumnIndex();
-                    this.incrementRowIndex();
-                    this.determineDirection();
-                });
+            this.moveRightDown().subscribe(() => {
+                this.incrementColumnIndex();
+                this.incrementRowIndex();
+                this.determineDirection();
+            });
             return;
         }
 
         if (!this.hasLeftCell() && this.isCurrentCellOn()) {
             this.moveLeftDown()
-                .pipe(flatMap(() => {
-                    return this.moveRight();
-                }))
+                .pipe(
+                    flatMap(() => {
+                        return this.moveRight();
+                    })
+                )
                 .subscribe(() => {
                     this.incrementColumnIndex();
                     this.incrementRowIndex();
@@ -197,19 +204,20 @@ export class RungState {
         }
 
         if (!this.isLeftCellOn() && !this.isCurrentCellOn()) {
-            this.moveLeftDown()
-                .subscribe(() => {
-                    this.incrementRowIndex();
-                    this.determineDirection();
-                });
+            this.moveLeftDown().subscribe(() => {
+                this.incrementRowIndex();
+                this.determineDirection();
+            });
             return;
         }
 
         if (!this.isLeftCellOn() && this.isCurrentCellOn()) {
             this.moveLeftDown()
-                .pipe(flatMap(() => {
-                    return this.moveRight();
-                }))
+                .pipe(
+                    flatMap(() => {
+                        return this.moveRight();
+                    })
+                )
                 .subscribe(() => {
                     this.incrementColumnIndex();
                     this.incrementRowIndex();
@@ -221,43 +229,58 @@ export class RungState {
         if (this.isLeftCellOn() && !this.isCurrentCellOn()) {
             this.decrementColumnIndex();
             this.moveRightDown()
-                .pipe(flatMap(() => {
-                    return this.moveLeft();
-                }))
-                .subscribe(() => {
-                    this.incrementRowIndex();
-                    this.determineDirection();
-                })
-            return;
-        }
-
-        if (!this.hasRightCell()) {
-            this.moveRightDown()
+                .pipe(
+                    flatMap(() => {
+                        return this.moveLeft();
+                    })
+                )
                 .subscribe(() => {
                     this.incrementRowIndex();
                     this.determineDirection();
                 });
+            return;
+        }
+
+        if (!this.hasRightCell()) {
+            this.moveRightDown().subscribe(() => {
+                this.incrementRowIndex();
+                this.determineDirection();
+            });
         }
     }
 
-    getCurrentCell(): RungCell {
-        const currentColumns = this.getCurrentColumnsByIndex(this.getCurrentColumnIndex());
-        return !_.isUndefined(currentColumns) ? currentColumns[this.getCurrentRowIndex()] : undefined;
+    getCurrentCell(): RungCell | undefined {
+        const currentColumns = this.getCurrentColumnsByIndex(
+            this.getCurrentColumnIndex()
+        );
+        return !_.isUndefined(currentColumns)
+            ? currentColumns[this.getCurrentRowIndex()]
+            : undefined;
     }
 
-    getLeftCell(): RungCell {
-        const currentColumns = this.getCurrentColumnsByIndex(this.getCurrentColumnIndex() - 1);
-        return !_.isUndefined(currentColumns) ? currentColumns[this.getCurrentRowIndex()] : undefined;
+    getLeftCell(): RungCell | undefined {
+        const currentColumns = this.getCurrentColumnsByIndex(
+            this.getCurrentColumnIndex() - 1
+        );
+        return !_.isUndefined(currentColumns)
+            ? currentColumns[this.getCurrentRowIndex()]
+            : undefined;
     }
 
-    getRightCell(): RungCell {
-        const currentColumns = this.getCurrentColumnsByIndex(this.getCurrentColumnIndex() + 1);
-        return !_.isUndefined(currentColumns) ? currentColumns[this.getCurrentRowIndex()] : undefined;
+    getRightCell(): RungCell | undefined {
+        const currentColumns = this.getCurrentColumnsByIndex(
+            this.getCurrentColumnIndex() + 1
+        );
+        return !_.isUndefined(currentColumns)
+            ? currentColumns[this.getCurrentRowIndex()]
+            : undefined;
     }
 
     getCurrentColumnsByIndex(index: number): RungCell[] {
         const currentColumns = this.getRungs()[index];
-        return !_.isUndefined(currentColumns) ? _.get(currentColumns, "list") : undefined;
+        return !_.isUndefined(currentColumns)
+            ? _.get(currentColumns, "list")
+            : undefined;
     }
 
     hasCurrentCell(): boolean {
@@ -277,18 +300,23 @@ export class RungState {
     }
 
     isLeftCellOn(): boolean {
-        return this.hasLeftCell() && _.get(this.getLeftCell(), "mode") === MODE_ON;
+        return (
+            this.hasLeftCell() && _.get(this.getLeftCell(), "mode") === MODE_ON
+        );
     }
 
     isRigtCellOn(): boolean {
-        return this.hasRightCell() && _.get(this.getRightCell(), "mode") === MODE_ON;
+        return (
+            this.hasRightCell() &&
+            _.get(this.getRightCell(), "mode") === MODE_ON
+        );
     }
 
-    getCurrentRowIndex(): number {
+    getCurrentRowIndex(): number | undefined {
         return this.currentRowIndex;
     }
 
-    getCurrentColumnIndex(): number {
+    getCurrentColumnIndex(): number | undefined {
         return this.currentColumnIndex;
     }
 
@@ -307,13 +335,4 @@ export class RungState {
     decrementColumnIndex(): void {
         this.currentColumnIndex -= 1;
     }
-
-    reset(): void {
-    }
 }
-
-
-
-
-
-

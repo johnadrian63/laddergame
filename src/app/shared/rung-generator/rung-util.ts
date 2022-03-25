@@ -3,7 +3,10 @@ import * as _ from "lodash";
 export const MODE_OFF = 0;
 export const MODE_ON = 1;
 
-export const generateRungs = (totalPlayer: number, totalRows: number): RungContainer[] => {
+export const generateRungs = (
+    totalPlayer: number,
+    totalRows: number
+): RungContainer[] => {
     const columnRange = _.range(0, totalPlayer - 1);
     const RUNG_THRESHOLD = 3;
     const FIRST_ROW = 0;
@@ -18,63 +21,67 @@ export const generateRungs = (totalPlayer: number, totalRows: number): RungConta
     disableRungContainer.disabled = true;
     disableRungContainer.list = nullRungs;
 
-    const rungList: RungContainer[] = _.reduce(columnRange, (acc: RungContainer[], colKey: number) => {
-        let offStateCounter = COUNTER_RESET_VALUE;
-        let onStateCounter = COUNTER_RESET_VALUE;
-        const rowRange = _.range(0, totalRows);
-        const rungContainer = new RungContainer();
-        const rungs = _.map(rowRange, (rowKey: number) => {
-            const rungCell = new RungCell();
-            const mode = getRandomMode();
-            rungCell.row = rowKey;
-            rungCell.column = colKey;
+    const rungList: RungContainer[] = _.reduce(
+        columnRange,
+        (acc: RungContainer[], colKey: number) => {
+            let offStateCounter = COUNTER_RESET_VALUE;
+            let onStateCounter = COUNTER_RESET_VALUE;
+            const rowRange = _.range(0, totalRows);
+            const rungContainer = new RungContainer();
+            const rungs = _.map(rowRange, (rowKey: number) => {
+                const rungCell = new RungCell();
+                const mode = getRandomMode();
+                rungCell.row = rowKey;
+                rungCell.column = colKey;
 
-            rungCell.borderColorLeft = undefined;
-            rungCell.borderColorRight = undefined;
-            rungCell.borderColorLeftBottom = undefined;
-            rungCell.borderColorRightBottom = undefined;
+                rungCell.borderColorLeft = undefined;
+                rungCell.borderColorRight = undefined;
+                rungCell.borderColorLeftBottom = undefined;
+                rungCell.borderColorRightBottom = undefined;
 
-            if ((totalRows - 1) === rowKey) {
-                rungCell.mode = MODE_OFF;
-                return rungCell;
-            }
-            if (mode === MODE_OFF) {
-                offStateCounter += 1;
-            }
+                if (totalRows - 1 === rowKey) {
+                    rungCell.mode = MODE_OFF;
+                    return rungCell;
+                }
+                if (mode === MODE_OFF) {
+                    offStateCounter += 1;
+                }
 
-            if (mode === MODE_ON) {
-                onStateCounter += 1;
-            }
+                if (mode === MODE_ON) {
+                    onStateCounter += 1;
+                }
 
-            if (onStateCounter === RUNG_THRESHOLD) {
-                onStateCounter = COUNTER_RESET_VALUE;
-                rungCell.mode = MODE_OFF;
-                return rungCell;
-            }
+                if (onStateCounter === RUNG_THRESHOLD) {
+                    onStateCounter = COUNTER_RESET_VALUE;
+                    rungCell.mode = MODE_OFF;
+                    return rungCell;
+                }
 
-            if (colKey === FIRST_ROW) {
+                if (colKey === FIRST_ROW) {
+                    rungCell.mode = mode;
+                    return rungCell;
+                }
+
+                if (acc[colKey - 1].list[rowKey].mode === MODE_ON) {
+                    rungCell.mode = MODE_OFF;
+                    return rungCell;
+                }
+
+                if (offStateCounter === RUNG_THRESHOLD) {
+                    offStateCounter = COUNTER_RESET_VALUE;
+                    rungCell.mode = MODE_ON;
+                    return rungCell;
+                }
                 rungCell.mode = mode;
                 return rungCell;
-            }
+            });
 
-            if (acc[colKey - 1].list[rowKey].mode === MODE_ON) {
-                rungCell.mode = MODE_OFF;
-                return rungCell;
-            }
-
-            if (offStateCounter === RUNG_THRESHOLD) {
-                offStateCounter = COUNTER_RESET_VALUE;
-                rungCell.mode = MODE_ON;
-                return rungCell;
-            }
-            rungCell.mode = mode;
-            return rungCell;
-        });
-
-        rungContainer.list = rungs;
-        acc.push(rungContainer);
-        return acc;
-    }, []);
+            rungContainer.list = rungs;
+            acc.push(rungContainer);
+            return acc;
+        },
+        []
+    );
 
     rungList.push(disableRungContainer);
     return rungList;
@@ -89,7 +96,7 @@ export const getRandomMode = (): number => {
 export class RungContainer {
     disabled?: boolean = false;
     list?: RungCell[];
-};
+}
 
 export class RungCell {
     mode?: number = 0;
@@ -113,10 +120,4 @@ export class Leg {
     bet?: string = "";
     color?: string = "";
     ideogramId?: number;
-  }
-  
-  
-  
-
-
-
+}

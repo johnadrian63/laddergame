@@ -2,13 +2,16 @@ import * as _ from "lodash";
 import { Injectable } from "@angular/core";
 import { HttpErrorResponse } from "@angular/common/http";
 import { Observable, of, from, throwError } from "rxjs";
-import { map, finalize, catchError } from "rxjs/operators";
+import { map, finalize, catchError, tap } from "rxjs/operators";
 import { NOT_FOUND } from "http-status-codes";
 import { ContentRungModelService } from "../../model/content/content-rung-model.service.ts";
-import { ProgressRungModelService, PostProgressRung } from "../../model/progress/progress-rung-model.service.ts";
+import {
+    ProgressRungModelService,
+    PostProgressRung,
+} from "../../model/progress/progress-rung-model.service.ts";
 import { Leg, RungContainer } from "../../shared/rung-generator/rung-util";
 import { RungGeneratorService } from "../../shared/rung-generator/rung-generator.service";
-import { Rung, RungLegData } from "../../model/types/rung";
+import { LegRungMatch, Rung, RungLegData } from "../../model/types/rung";
 import { STATUS_TRUE } from "../../model/types/flag";
 import { HttpErrorResponseState } from "../../core/handler/http-error-response-state";
 
@@ -20,11 +23,11 @@ export class RungViewerAppService {
     private played: boolean = false;
     private error: HttpErrorResponseState;
 
-    constructor(private contentRungModelService: ContentRungModelService,
-                private progressRungModelService: ProgressRungModelService,
-                private rungGeneratorService: RungGeneratorService) {
-
-    }
+    constructor(
+        private contentRungModelService: ContentRungModelService,
+        private progressRungModelService: ProgressRungModelService,
+        private rungGeneratorService: RungGeneratorService
+    ) {}
 
     isInitialized(): boolean {
         return this.initialized;
@@ -42,11 +45,25 @@ export class RungViewerAppService {
         return this.starting;
     }
 
+    initializeByRungs(legs: Leg[], rungs: RungContainer[]): Observable<any> {
+        this.rungLegData = new RungLegData();
+        this.rungLegData.rung = new Rung();
+        this.rungLegData.rung.rungNodes = rungs;
+        this.rungLegData.legs = legs as LegRungMatch[];
+        return of(undefined).pipe(
+            tap(() => {
+                this.setInitialize(true);
+                this.setPlayed(false);
+            })
+        );
+    }
+
     getData(hashKey: string): Observable<RungLegData> {
         this.setInitialize(false);
         this.setError(undefined);
         this.setRungLegData(undefined);
-        return this.contentRungModelService.getRungLegsDataByHashKey(hashKey)
+        return this.contentRungModelService
+            .getRungLegsDataByHashKey(hashKey)
             .pipe(
                 catchError((error) => {
                     this.setError(error);
@@ -86,7 +103,7 @@ export class RungViewerAppService {
     getRungNodes(): RungContainer[] {
         return _.get(this.getRung(), "rungNodes");
     }
-    
+
     getLegs(): Leg[] {
         return _.get(this.getRungLegData(), "legs", []);
     }
@@ -112,8 +129,10 @@ export class RungViewerAppService {
     }
 
     isStarted(): boolean {
-        return _.get(this.getRung(), "completed") != STATUS_TRUE 
-            && _.get(this.getRung(), "started") == STATUS_TRUE;
+        return (
+            _.get(this.getRung(), "completed") != STATUS_TRUE &&
+            _.get(this.getRung(), "started") == STATUS_TRUE
+        );
     }
 
     isCompleted(): boolean {
@@ -121,20 +140,23 @@ export class RungViewerAppService {
     }
 
     play(rungId: number, params: PostProgressRung): Observable<Rung> {
-        if (this.isPlayed()) {
+        this.rungGeneratorService.play();
+        return of(undefined);
+        /*         if (this.isPlayed()) {
             this.rungGeneratorService.play();
-            return of(this.getRung())
+            return of(this.getRung());
         }
         this.setStarting(true);
-        return this.progressRungModelService.postStarted(rungId, params)
-            .pipe(
-                finalize(() => {
-                    this.setPlayed(true);
-                    this.rungGeneratorService.play();
-                    this.contentRungModelService.deleteCache();
-                    this.setStarting(false);
-                })
-            );
+        this.rungGeneratorService.play();
+        return this.progressRungModelService.postStarted(rungId, params).pipe(
+            finalize(() => {
+                this.setPlayed(true);
+                this.rungGeneratorService.play();
+                this.contentRungModelService.deleteCache();
+                this.setStarting(false);
+            })
+        );
+ */
     }
 
     setPlayed(played: boolean): void {
@@ -149,20 +171,3 @@ export class RungViewerAppService {
         return _.get(this.getError(), "status");
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

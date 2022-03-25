@@ -63,6 +63,12 @@ export class RungViewerAppComponent implements OnInit, OnDestroy {
     ngOnDestroy() {}
 
     private initialize(): void {
+        if (this.legs && this.rungs) {
+            this.rungViewerAppService
+                .initializeByRungs(this.legs, this.rungs)
+                .subscribe();
+            return;
+        }
         this.rungViewerAppService
             .getData(this.getHashKey())
             .subscribe(() => {});
@@ -170,7 +176,7 @@ export class RungViewerAppComponent implements OnInit, OnDestroy {
     }
 
     onPlay(): void {
-        if (
+        /*         if (
             !this.contentTokenStateService.hasAvailableTokens() &&
             !this.isPlayed()
         ) {
@@ -181,7 +187,7 @@ export class RungViewerAppComponent implements OnInit, OnDestroy {
         if (!this.isPlayed()) {
             this.openTokenListViewer();
             return;
-        }
+        } */
         this.play();
     }
 

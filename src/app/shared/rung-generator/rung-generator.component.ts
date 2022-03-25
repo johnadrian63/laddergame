@@ -1,18 +1,14 @@
 import * as _ from "lodash";
-import { 
-    Component, 
-    Input, 
-    OnInit, 
-    OnDestroy, 
-    OnChanges, 
-    SimpleChanges,
-    ChangeDetectionStrategy 
-} from "@angular/core";
 import {
-    RungCell, 
-    RungContainer, 
-    MODE_ON
-} from "./rung-util";
+    Component,
+    Input,
+    OnInit,
+    OnDestroy,
+    OnChanges,
+    SimpleChanges,
+    ChangeDetectionStrategy,
+} from "@angular/core";
+import { RungCell, RungContainer, MODE_ON } from "./rung-util";
 import { Leg } from "./rung-util";
 import { RungGeneratorService } from "./rung-generator.service";
 import { RungState } from "./rung-state";
@@ -22,11 +18,12 @@ import { SubscriptionAbstract } from "../../core/subscription-abstract";
 @Component({
     selector: "app-rung-generator",
     templateUrl: "./rung-generator.component.html",
-    styleUrls: [
-        "./rung-generator.component.scss"
-    ],
+    styleUrls: ["./rung-generator.component.scss"],
 })
-export class RungGeneratorComponent extends SubscriptionAbstract implements OnInit, OnChanges, OnDestroy {
+export class RungGeneratorComponent
+    extends SubscriptionAbstract
+    implements OnInit, OnChanges, OnDestroy
+{
     @Input() legs: Leg[] = [];
     @Input() rungs: RungContainer[];
     @Input() showRung: boolean = true;
@@ -43,8 +40,10 @@ export class RungGeneratorComponent extends SubscriptionAbstract implements OnIn
     }
 
     ngOnChanges(changes: SimpleChanges) {
-        if (_.has(changes, "rungs")
-            && changes.rungs.currentValue !== changes.rungs.previousValue) {
+        if (
+            _.has(changes, "rungs") &&
+            changes.rungs.currentValue !== changes.rungs.previousValue
+        ) {
             console.log("REGENARTE", changes.rungs.currentValue);
             this.initialize();
         }
@@ -121,40 +120,38 @@ export class RungGeneratorComponent extends SubscriptionAbstract implements OnIn
         const s1 = new RungState(this.getRungs());
         s1.setColor("#ce26b4");
         s1.go(0);
-
     }
 
     private initializeSubscribers(): void {
-        this.rungGeneratorService.getObservable(RungGeneratorService.EVENT_PLAY)
-            .pipe(
-                takeUntil(this.destroyInterceptor$)
-            )
+        this.rungGeneratorService
+            .getObservable(RungGeneratorService.EVENT_PLAY)
+            .pipe(takeUntil(this.destroyInterceptor$))
             .subscribe(() => {
                 this.onPlay();
-            });        
+            });
     }
 
     isOn(row: number): boolean {
         return row === MODE_ON;
     }
 
-    getRungs(): RungContainer[] {
+    getRungs(): RungContainer[] | undefined {
         return this.rungs;
     }
 
-    getTotalRungs(): number {
+    getTotalRungs(): number | undefined {
         return this.totalRungs;
     }
 
-    getLegs(): Leg[] {
+    getLegs(): Leg[] | undefined {
         return this.legs;
     }
 
-    getTotalLegs(): number {
+    getTotalLegs(): number | undefined {
         return this.totalLegs;
     }
 
-    getLegData(index: number): Leg {
+    getLegData(index: number): Leg | undefined {
         const legs = this.getLegs();
         return !_.isUndefined(legs[index]) ? legs[index] : undefined;
     }
@@ -168,15 +165,10 @@ export class RungGeneratorComponent extends SubscriptionAbstract implements OnIn
     }
 
     getStyle(leg: Leg): object {
-        let styleObject: { [klass: string]: any; } = {};
+        let styleObject: { [klass: string]: any } = {};
         if (this.shouldShowLegColor()) {
             styleObject.color = _.get(leg, "color");
         }
         return styleObject;
     }
 }
-
-
-
-
-
