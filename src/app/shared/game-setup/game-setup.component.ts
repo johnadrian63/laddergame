@@ -11,10 +11,8 @@ import {
 } from "@angular/core";
 import { GameSetupService } from "./game-setup.service";
 import { GameSetupStateService } from "./game-setup-state.service";
-import { RungGeneratorService } from "../rung-generator/rung-generator.service";
-import { Rung, LegRungMatch } from "../../model/types/rung";
-import { ContentRungModelService } from "../../model/content/content-rung-model.service";
-import { NgbPopover, ModalDismissReasons } from "@ng-bootstrap/ng-bootstrap";
+import { Rung } from "../../model/types/rung";
+import { NgbPopover } from "@ng-bootstrap/ng-bootstrap";
 
 @Component({
     selector: "app-game-setup",
@@ -31,10 +29,8 @@ export class GameSetupComponent implements OnInit, OnDestroy {
     @Input() hashKey: string;
     @Output() onSaved: EventEmitter<Rung> = new EventEmitter<Rung>();
     constructor(
-        private contentRungModelService: ContentRungModelService,
         private gameSetupStateService: GameSetupStateService,
-        private gameSetupService: GameSetupService,
-        private rungGeneratorService: RungGeneratorService
+        private gameSetupService: GameSetupService
     ) {}
 
     ngOnInit() {
