@@ -1,18 +1,22 @@
-<span *ngIf="isShowLabel()"
-    class="d-block text-center cell-label">{{"C" + getColumn()}}/{{"R" + getRow()}}</span>
-<div class="cell-inner cell-default"
-    [class.runged]="isOn()"></div>
+<span *ngIf="isShowLabel()" class="d-block text-center cell-label"
+    >{{ "C" + getColumn() }}/{{ "R" + getRow() }}</span
+>
+<div class="cell-inner cell-default" [class.runged]="isOn()"></div>
 
-
-<div *ngIf="showLeft()"
-    class="cell-inner cell-left cell-left-{{getRow()}}"
+<div
+    *ngIf="showLeft()"
+    class="cell-inner cell-left cell-left-{{ getRow() }}"
+    [style.z-index]="getRightCounter()"
     [style.width]="getLeftWidth()"
     [style.height]="getLeftHeight()"
-    [style.border-color]="borderLeftColor()"></div>
+    [style.border-color]="borderLeftColor()"
+></div>
 
-
-<div *ngIf="showRight()"
-    class="cell-inner cell-right cell-right-{{getRow()}}"
+<div
+    *ngIf="showRight()"
+    class="cell-inner cell-right cell-right-{{ getRow() }}"
+    [style.z-index]="getLeftCounter()"
     [style.width]="getRightWidth()"
     [style.height]="getRightHeight()"
-    [style.border-color]="borderRightColor()"></div>
+    [style.border-color]="borderRightColor()"
+></div>

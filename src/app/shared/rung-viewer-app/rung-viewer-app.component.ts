@@ -1,5 +1,5 @@
 import "../../../assets/scss/global/rung-viewer-app.scss";
-import * as _ from "lodash";
+import { isUndefined, get } from "lodash-es";
 import {
     Component,
     ElementRef,
@@ -8,6 +8,8 @@ import {
     OnInit,
     OnDestroy,
     TemplateRef,
+    Output,
+    EventEmitter,
 } from "@angular/core";
 import { Router } from "@angular/router";
 import {
@@ -16,14 +18,16 @@ import {
     NgbModalOptions,
     ModalDismissReasons,
 } from "@ng-bootstrap/ng-bootstrap";
-import { ContentRungModelService } from "../../model/content/content-rung-model.service.ts";
-import { ContentTokenStateService } from "../../model/content/content-token-state.service.ts";
-import { ProgressRungModelService } from "../../model/progress/progress-rung-model.service.ts";
+import { ContentRungModelService } from "../../model/content/content-rung-model.service";
+import { ContentTokenStateService } from "../../model/content/content-token-state.service";
+import { ProgressRungModelService } from "../../model/progress/progress-rung-model.service";
 import { Leg, RungContainer } from "../../shared/rung-generator/rung-util";
 import { Rung, RungLegData } from "../../model/types/rung";
 import { Token } from "../../model/types/token";
 import { STATUS_TRUE } from "../../model/types/flag";
 import { RungViewerAppService } from "./rung-viewer-app.service";
+import { finalize } from "rxjs/operators";
+import { RungGeneratorService } from "./../rung-generator/rung-generator.service";
 
 @Component({
     selector: "app-rung-viewer-app",
@@ -42,16 +46,19 @@ export class RungViewerAppComponent implements OnInit, OnDestroy {
     @Input() accountId: number;
     @Input() legs: Leg[] = [];
     @Input() rungs: RungContainer[];
+    @Output() onBack = new EventEmitter();
     private rungLegData: RungLegData;
     private showRung: boolean = true;
     private tokenListViewerModalRef: NgbModalRef;
     private buyWallModalRef: NgbModalRef;
     private currentToken: Token;
+    private initialized: boolean = false;
     constructor(
         private rungViewerAppService: RungViewerAppService,
         private progressRungModelService: ProgressRungModelService,
         private contentRungModelService: ContentRungModelService,
         private contentTokenStateService: ContentTokenStateService,
+        private rungGeneratorService: RungGeneratorService,
         private router: Router,
         private modalService: NgbModal
     ) {}
@@ -66,16 +73,30 @@ export class RungViewerAppComponent implements OnInit, OnDestroy {
         if (this.legs && this.rungs) {
             this.rungViewerAppService
                 .initializeByRungs(this.legs, this.rungs)
+                .pipe(
+                    finalize(() => {
+                        this.setInitialized(true);
+                    })
+                )
                 .subscribe();
             return;
         }
         this.rungViewerAppService
             .getData(this.getHashKey())
-            .subscribe(() => {});
+            .pipe(
+                finalize(() => {
+                    this.setInitialized(true);
+                })
+            )
+            .subscribe();
+    }
+
+    setInitialized(initialized: boolean): void {
+        this.initialized = initialized;
     }
 
     isInitialized(): boolean {
-        return this.rungViewerAppService.isInitialized();
+        return this.initialized;
     }
 
     isStarting(): boolean {
@@ -135,7 +156,7 @@ export class RungViewerAppComponent implements OnInit, OnDestroy {
     }
 
     hasAccountId(): boolean {
-        return !_.isUndefined(this.accountId);
+        return !isUndefined(this.accountId);
     }
 
     isPlayed(): boolean {
@@ -143,7 +164,7 @@ export class RungViewerAppComponent implements OnInit, OnDestroy {
     }
 
     goBack(): void {
-        this.router.navigate(["/play/list"]);
+        this.onBack.emit(undefined);
     }
 
     openResult(): void {
@@ -172,7 +193,7 @@ export class RungViewerAppComponent implements OnInit, OnDestroy {
     }
 
     getCurrentTokenId(): number {
-        return _.get(this.getCurrentToken(), "tokenId");
+        return get(this.getCurrentToken(), "tokenId");
     }
 
     onPlay(): void {
@@ -192,6 +213,10 @@ export class RungViewerAppComponent implements OnInit, OnDestroy {
     }
 
     play(): void {
+        this.rungGeneratorService.play();
+        this.rungViewerAppService.setPlayed(true);
+    }
+    /*     play(): void {
         const params = {
             accountId: this.getAccountId(),
             tokenId: this.getCurrentTokenId(),
@@ -207,5 +232,5 @@ export class RungViewerAppComponent implements OnInit, OnDestroy {
                     })
                     .subscribe();
             });
-    }
+    } */
 }

@@ -11,7 +11,7 @@ import {
 } from "../../model/progress/progress-rung-model.service";
 import { Leg, RungContainer } from "../../shared/rung-generator/rung-util";
 import { RungGeneratorService } from "../../shared/rung-generator/rung-generator.service";
-import { LegRungMatch, Rung, RungLegData } from "../../model/types/rung";
+import { Rung, RungLegData } from "../../model/types/rung";
 import { STATUS_TRUE } from "../../model/types/flag";
 import { HttpErrorResponseState } from "../../core/handler/http-error-response-state";
 
@@ -49,9 +49,9 @@ export class RungViewerAppService {
         this.rungLegData = new RungLegData();
         this.rungLegData.rung = new Rung();
         this.rungLegData.rung.rungNodes = rungs;
-        this.rungLegData.legs = legs as LegRungMatch[];
+        this.rungLegData.legs = legs;
         return of(undefined).pipe(
-            tap(() => {
+            finalize(() => {
                 this.setInitialize(true);
                 this.setPlayed(false);
             })
@@ -69,9 +69,8 @@ export class RungViewerAppService {
                     this.setError(error);
                     return throwError(error);
                 }),
-                map((data) => {
+                tap((data) => {
                     this.setRungLegData(data);
-                    return data;
                 }),
                 finalize(() => {
                     this.setInitialize(true);

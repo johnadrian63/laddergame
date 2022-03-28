@@ -1,14 +1,14 @@
 import { Injectable } from "@angular/core";
 import { Observable, of } from "rxjs";
-import { Rung, LegRungMatch } from "../types/rung";
+import { Rung } from "../types/rung";
 import { ConnectionFactoryService } from "../../core/connection/connection-factory.service";
+import { Leg } from "../../shared/rung-generator/rung-util";
 
 @Injectable({
-    providedIn: "root"
+    providedIn: "root",
 })
 export class IdentityRungModelService {
-    constructor(private connectionFactoryService: ConnectionFactoryService) {
-    }
+    constructor(private connectionFactoryService: ConnectionFactoryService) {}
 
     post(params: PostRungParams): Observable<Rung> {
         return this.connectionFactoryService
@@ -16,7 +16,7 @@ export class IdentityRungModelService {
             .setPath("rung")
             .post({}, params);
     }
-    
+
     put(rungId: number, params: PutRungParams): Observable<Rung> {
         return this.connectionFactoryService
             .service("identity")
@@ -30,7 +30,7 @@ export class IdentityRungModelService {
             .setPath(`rung/${rungId}/leg`)
             .post({}, params);
     }
-    
+
     remove(rungId: number, params: DeleteRungParams = {}): Observable<Rung> {
         return this.connectionFactoryService
             .service("identity")
@@ -44,7 +44,7 @@ export class IdentityRungModelService {
             .setPath(`rung/${rungId}/leg`)
             .put({}, params);
     }
-    
+
     removeLegs(rungId: number, params: DeleteRungLegParams): Observable<Rung> {
         return this.connectionFactoryService
             .service("identity")
@@ -66,16 +66,14 @@ export class PostRungParams {
     rungNodes: any[];
 }
 
-export class PutRungParams extends PostRungParams {
-}
+export class PutRungParams extends PostRungParams {}
 
 export class PostRungLegParams {
     accountId?: number;
-    legs?: LegRungMatch[];
+    legs?: Leg[];
 }
 
-export class PutRungLegParams extends PostRungLegParams {
-}
+export class PutRungLegParams extends PostRungLegParams {}
 
 export class DeleteRungLegParams {
     accountId?: number;
@@ -85,4 +83,3 @@ export class DeleteRungLegParams {
 export class DeleteRungParams {
     accountId?: number;
 }
-

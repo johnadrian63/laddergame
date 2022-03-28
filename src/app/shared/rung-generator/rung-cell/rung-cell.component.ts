@@ -64,6 +64,14 @@ export class RungCellComponent implements OnInit {
         );
     }
 
+    getLeftCounter(): number {
+        return get(this.getCell(), "leftCounter");
+    }
+
+    getRightCounter(): number {
+        return get(this.getCell(), "rightCounter");
+    }
+
     getLeftHeight(): string {
         return this.cell.leftBottom + "%";
     }

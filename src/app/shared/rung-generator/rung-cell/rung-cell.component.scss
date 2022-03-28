@@ -1,3 +1,7 @@
+:host {
+    display: block;
+    text-align: center;
+}
 .cell-inner.runged {
     border-bottom: solid 7px #505763;
 }
@@ -21,7 +25,7 @@
     border-top: 0;
     border-right: 0;
     z-index: 5;
-    box-shadow: 0 0.225rem .25rem rgba(0,0,0,.075);
+    // box-shadow: 0 0.225rem 0.25rem rgba(0, 0, 0, 0.075);
     transition: linear 0.5s;
 }
 
@@ -32,7 +36,7 @@
     border-top: 0;
     border-left: 0;
     z-index: 5;
-    box-shadow: 0 0.225rem .25rem rgba(0,0,0,.075);
+    // box-shadow: 0 0.225rem 0.25rem rgba(0, 0, 0, 0.075);
     transition: linear 0.5s;
 }
 

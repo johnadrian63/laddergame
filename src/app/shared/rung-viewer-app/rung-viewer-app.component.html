@@ -1,11 +1,16 @@
 <div
-    style="z-index: 999999"
-    class="play-menu text-center d-flex justify-content-center flex-row"
+    *ngIf="!isPlayed()"
+    class="play-overlay d-flex justify-content-center align-items-center"
 >
+    <div class="play-overlay-bg"></div>
+    <i (click)="play()" class="fas fa-play-circle btn-play"></i>
+</div>
+<div class="play-menu text-center d-flex justify-content-center flex-row">
     <span (click)="goBack()" class="go-back-button rounded-circle mr-2">
         <i class="fas fa-arrow-alt-circle-left"></i>
     </span>
     <span
+        *ngIf="false"
         class="icon-wrapper rounded-circle d-flex justify-content-center"
         [ngbPopover]="playMenuContent"
         [popoverClass]="'play-menu-tooltip'"

@@ -117,9 +117,18 @@ export class RungGeneratorComponent
     }
 
     private onPlay(): void {
-        const s1 = new RungState(this.getRungs());
-        s1.setColor("#ce26b4");
-        s1.go(0);
+        this.start(0);
+    }
+
+    private start(counter: number): void {
+        const rungState = new RungState(this.getRungs());
+        const legs = this.getLegs();
+        rungState.setColor(legs[counter].color || "#ce26b4");
+        rungState.go(counter);
+        rungState.onComplete(() => {
+            this.start(counter + 1);
+            console.log("DDD >>>>", rungState.getCurrentColumnIndex());
+        });
     }
 
     private initializeSubscribers(): void {

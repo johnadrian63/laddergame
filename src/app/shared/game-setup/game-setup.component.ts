@@ -174,7 +174,9 @@ export class GameSetupComponent implements OnInit, OnDestroy {
             return;
         }
 
-        const rungParams = {
+        this.onSaved.emit(undefined);
+
+        /*         const rungParams = {
             accountId: this.getAccountId(),
             description: this.gameSetupService.getDescription(),
             rungNodes: this.gameSetupService.getGeneratedRungs(),
@@ -183,7 +185,7 @@ export class GameSetupComponent implements OnInit, OnDestroy {
         this.gameSetupService.save(rungParams).subscribe((rung) => {
             this.onSaved.emit(undefined);
             this.gameSetupService.reset();
-        });
+        }); */
     }
 
     isLoading(): boolean {

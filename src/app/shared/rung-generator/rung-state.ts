@@ -5,7 +5,7 @@ import { Observable, interval, Subject, of } from "rxjs";
 import { map, takeUntil, flatMap } from "rxjs/operators";
 
 export class RungState {
-    static readonly MOVE_INTERVAL = 300;
+    static readonly MOVE_INTERVAL = 190;
     static readonly MAX_WIDTH_HEIGHT = 100;
     static readonly COUNTER_OFFSET = 50;
 
@@ -16,7 +16,9 @@ export class RungState {
     private startingIndex = 0;
     private currentColumnIndex = 0;
     private currentRowIndex = 0;
+    private static columnNumber = 0;
     private color: string;
+    private completeFunc: Function;
 
     constructor(rungs: RungContainer[]) {
         this.rungs = rungs;
@@ -37,7 +39,10 @@ export class RungState {
     }
 
     go(index: number): void {
+        const COUNTER_SEPARATOR = 100;
         this.currentColumnIndex = index;
+        RungState.columnNumber = COUNTER_SEPARATOR * (index + 1);
+        console.log(">>>", RungState.columnNumber);
         this.currentRowIndex = 0;
         this.determineDirection();
     }
@@ -66,7 +71,9 @@ export class RungState {
         if (!currentCell) {
             return of(undefined);
         }
+        this.setColumnNumber();
         currentCell.borderColorRight = this.getColor();
+        currentCell.leftCounter = this.getColumnNumber();
         const currentObservable = Observable.create((observable) => {
             const timeInterval = interval(RungState.MOVE_INTERVAL).subscribe(
                 () => {
@@ -91,7 +98,9 @@ export class RungState {
         if (!currentCell) {
             return of(undefined);
         }
+        this.setColumnNumber();
         currentCell.borderColorLeft = this.getColor();
+        currentCell.rightCounter = this.getColumnNumber();
         const currentObservable = Observable.create((observable) => {
             const timeInterval = interval(RungState.MOVE_INTERVAL).subscribe(
                 () => {
@@ -116,13 +125,12 @@ export class RungState {
             return of(undefined);
         }
         currentCell.borderColorLeftBottom = this.getColor();
-
         const currentObservable = Observable.create((observable) => {
             const timeInterval = interval(RungState.MOVE_INTERVAL).subscribe(
                 () => {
                     if (lengthCounter <= RungState.MAX_WIDTH_HEIGHT) {
                         currentCell.leftBottom = lengthCounter;
-                        lengthCounter += RungState.COUNTER_OFFSET;
+                        lengthCounter += RungState.COUNTER_OFFSET + 50;
                         return;
                     }
                     timeInterval.unsubscribe();
@@ -146,7 +154,7 @@ export class RungState {
                 () => {
                     if (lengthCounter <= RungState.MAX_WIDTH_HEIGHT) {
                         currentCell.rightBottom = lengthCounter;
-                        lengthCounter += RungState.COUNTER_OFFSET;
+                        lengthCounter += RungState.COUNTER_OFFSET + 50;
                         return;
                     }
                     timeInterval.unsubscribe();
@@ -160,6 +168,7 @@ export class RungState {
 
     private determineDirection(): void {
         if (this.currentRowIndex === this.getTotalRows()) {
+            this.completeFunc();
             console.log("END GAME: ");
             return;
         }
@@ -319,6 +328,15 @@ export class RungState {
         return this.currentColumnIndex;
     }
 
+    setColumnNumber(): void {
+        RungState.columnNumber += 1;
+        console.log("DDDD, col", RungState.columnNumber);
+    }
+
+    getColumnNumber(): number | undefined {
+        return RungState.columnNumber;
+    }
+
     incrementRowIndex(): void {
         this.currentRowIndex += 1;
     }
@@ -333,5 +351,9 @@ export class RungState {
 
     decrementColumnIndex(): void {
         this.currentColumnIndex -= 1;
+    }
+
+    onComplete(func: Function): void {
+        this.completeFunc = func;
     }
 }

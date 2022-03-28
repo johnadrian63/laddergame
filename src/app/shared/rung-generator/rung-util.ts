@@ -111,6 +111,10 @@ export class RungCell {
     borderColorRight?: string = undefined;
     borderColorRightBottom?: string = undefined;
     borderColorLeftBottom?: string = undefined;
+    leftCounter?: number = 0;
+    rightCounter?: number = 0;
+    leftBottomCounter?: number = 0;
+    rightBottomCounter?: number = 0;
 }
 
 export class Leg {

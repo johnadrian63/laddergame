@@ -24,7 +24,7 @@ import { Observable, forkJoin, of, throwError } from "rxjs";
 import { flatMap, finalize, catchError } from "rxjs/operators";
 import { RungGeneratorService } from "../rung-generator/rung-generator.service";
 import { Leg, RungContainer } from "../../shared/rung-generator/rung-util";
-import { Rung, LegRungMatch } from "../../model/types/rung";
+import { Rung } from "../../model/types/rung";
 import {
     IdentityRungModelService,
     PostRungParams,
@@ -205,16 +205,18 @@ export class GameSetupService {
     }
 
     draw(): void {
+        // const TOTAL_ROWS = this.getTotalLegs() * 2;
+        const TOTAL_ROWS = 25;
         this.rungGeneratorService
-            .draw(this.getLegs(), this.getTotalLegs() * 2)
+            .draw(this.getLegs(), TOTAL_ROWS)
             .subscribe((rungNodes) => {
                 this.rungNodes = rungNodes;
             });
     }
 
-    getParsedLegs(): LegRungMatch[] {
+    getParsedLegs(): Leg[] {
         return map(this.getLegs(), (leg: Leg) => {
-            let legRungMatch = new LegRungMatch();
+            let legRungMatch = new Leg();
             legRungMatch = pick(leg, [
                 "name",
                 "bet",
@@ -384,7 +386,7 @@ export class GameSetupService {
 }
 
 export class LegChangesList {
-    deleted?: LegRungMatch[];
-    modified?: LegRungMatch[];
-    added?: LegRungMatch[];
+    deleted?: Leg[];
+    modified?: Leg[];
+    added?: Leg[];
 }

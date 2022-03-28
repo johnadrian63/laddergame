@@ -1,4 +1,4 @@
-import { RungContainer } from "../../shared/rung-generator/rung-util";
+import { Leg, RungContainer } from "../../shared/rung-generator/rung-util";
 export class Rung {
     rungId: number;
     accountId: number;
@@ -11,20 +11,7 @@ export class Rung {
     dateUpdated: string;
 }
 
-export class LegRungMatch {
-    legRungMatchId?: number;
-    rungId: number;
-    name: string;
-    bet: string;
-    ideogramId: number;
-    color: string;
-}
-
 export class RungLegData {
     rung?: Rung;
-    legs?: LegRungMatch[];
+    legs?: Leg[];
 }
-
-
-
-

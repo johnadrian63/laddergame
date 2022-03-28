@@ -2,9 +2,10 @@ import { assign } from "lodash-es";
 import { Injectable } from "@angular/core";
 import { Observable, of, forkJoin } from "rxjs";
 import { flatMap, map } from "rxjs/operators";
-import { Rung, LegRungMatch, RungLegData } from "../types/rung";
+import { Rung, RungLegData } from "../types/rung";
 import { ConnectionFactoryService } from "../../core/connection/connection-factory.service";
 import { StorageCache } from "../../core/cache/storage-cache";
+import { Leg } from "../../shared/rung-generator/rung-util";
 
 @Injectable({
     providedIn: "root",
@@ -17,7 +18,7 @@ export class ContentRungModelService {
     private rungAccountListCountCache = new StorageCache<number>(
         "ContentRungModelService"
     );
-    private rungLegRungMatchCache = new StorageCache<LegRungMatch[]>(
+    private rungLegRungMatchCache = new StorageCache<Leg[]>(
         "ContentRungModelService"
     );
     private rungByHashKeyCache = new StorageCache<Rung>(
@@ -79,7 +80,7 @@ export class ContentRungModelService {
         rungId: number,
         refresh: boolean = false,
         expiration: number = ConnectionFactoryService.CACHE_LIFETIME.content
-    ): Observable<LegRungMatch[]> {
+    ): Observable<Leg[]> {
         let cacheKey = {
             rungId: rungId,
         };
@@ -93,7 +94,7 @@ export class ContentRungModelService {
         );
     }
 
-    getRawLegRungMatch(rungId: number): Observable<LegRungMatch[]> {
+    getRawLegRungMatch(rungId: number): Observable<Leg[]> {
         return this.connectionFactoryService
             .service("content")
             .setPath(`rung/${rungId}/leg`)
@@ -191,7 +192,7 @@ export class ContentRungModelService {
                 rungLegData.rung = rung;
                 return this.getLegRungMatch(rung.rungId);
             }),
-            map((legs: LegRungMatch[]) => {
+            map((legs: Leg[]) => {
                 rungLegData.legs = legs;
                 return rungLegData;
             })
@@ -215,7 +216,7 @@ export class PostRungParams {
 
 export class PostRungLegParams {
     rungId: number;
-    legs: LegRungMatch[];
+    legs: Leg[];
 }
 
 export class GetRungAccountParams {

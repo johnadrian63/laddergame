@@ -1,13 +1,7 @@
 <div class="container h-100">
     <div class="row h-100">
-        <div *ngIf="!isPlayed()" class="pt-3 col-sm-12 mt-2 pb-5 mb-5">
-            <app-game-setup (onSaved)="onPlay()"></app-game-setup>
-        </div>
-        <div *ngIf="isPlayed()">
-            <app-rung-viewer-app
-                [legs]="getLegs()"
-                [rungs]="getRungContainers()"
-            ></app-rung-viewer-app>
+        <div class="pt-3 col-sm-12 mt-2 pb-5 mb-5">
+            <app-game-setup (onSaved)="onSaved()"></app-game-setup>
         </div>
     </div>
 </div>
