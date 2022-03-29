@@ -19,14 +19,10 @@ export class DemoViewComponent implements OnInit {
         private route: ActivatedRoute
     ) {}
 
-    ngOnInit() {
-        console.log("DDDDDASD SDASd");
-    }
+    ngOnInit() {}
 
     /*     onPlay(): void {
         this.played = true;
-        console.log("ASDASDASD", this.gameSetupService.getLegs());
-        console.log("ASDASDASD", this.gameSetupService.getGeneratedRungs());
         setTimeout(() => {
             this.played = true;
         }, 2500);

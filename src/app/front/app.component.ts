@@ -8,7 +8,12 @@ import {
     RouterEvent,
 } from "@angular/router";
 import { AppService } from "./app.service";
-import { PLAY_VIEW_ROUTE, isRoute, PLAY_START_VIEW_ROUTE } from "./route";
+import {
+    PLAY_VIEW_ROUTE,
+    isRoute,
+    PLAY_START_VIEW_ROUTE,
+    PLAY_ROOT_VIEW_ROUTE,
+} from "./route";
 import { IdentityService } from "../model/site/identity.service";
 @Component({
     selector: "app-root",
@@ -72,11 +77,11 @@ export class AppComponent implements OnInit, AfterViewInit {
     }
 
     isHeaderVisible(): boolean {
-        return !this.isPlayRootViewRoute() && !this.isPlayStartViewRoute();
+        return !this.isPlayStartViewRoute();
     }
 
     isPlayRootViewRoute(): boolean {
-        return isRoute(this.router.url, PLAY_START_VIEW_ROUTE);
+        return isRoute(this.router.url, PLAY_ROOT_VIEW_ROUTE);
     }
 
     isPlayStartViewRoute(): boolean {

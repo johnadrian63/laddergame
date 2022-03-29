@@ -111,7 +111,6 @@ export class GameSetupService {
     }
 
     setLegs(legs: Leg[]): void {
-        console.log("update legs: ", legs);
         this.legs = legs;
     }
 
@@ -206,7 +205,7 @@ export class GameSetupService {
 
     draw(): void {
         // const TOTAL_ROWS = this.getTotalLegs() * 2;
-        const TOTAL_ROWS = 25;
+        const TOTAL_ROWS = 22;
         this.rungGeneratorService
             .draw(this.getLegs(), TOTAL_ROWS)
             .subscribe((rungNodes) => {

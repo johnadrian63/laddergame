@@ -1,5 +1,6 @@
 import { OnDestroy } from "@angular/core";
 import { Observable, Subject } from "rxjs";
+import { tap } from "rxjs/operators";
 
 export abstract class SubscriptionAbstract implements OnDestroy {
     protected destroyInterceptor$: Subject<boolean> = new Subject();
@@ -11,6 +12,7 @@ export abstract class SubscriptionAbstract implements OnDestroy {
 
     destroySubscriptions(): void {
         this.destroyInterceptor$.next(true);
+        this.destroyInterceptor$.unsubscribe();
     }
 
     ngOnDestroy(): void {

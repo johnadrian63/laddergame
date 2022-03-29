@@ -25,6 +25,13 @@
             font-size: 1.2em;
         }
     }
+
+    &.menu-prominent {
+        z-index: 99999;
+        .go-back-button {
+            color: #fff;
+        }
+    }
 }
 
 .play-note {

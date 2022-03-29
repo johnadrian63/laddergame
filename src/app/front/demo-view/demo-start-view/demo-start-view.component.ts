@@ -5,6 +5,8 @@ import { GameSetupService } from "./../../../shared/game-setup/game-setup.servic
 import { Leg, RungContainer } from "./../../../shared/rung-generator/rung-util";
 import { ActivatedRoute, Router, NavigationEnd } from "@angular/router";
 import { isRoute } from "../../route";
+import { RungViewerAppService } from "../../../shared/rung-viewer-app/rung-viewer-app.service";
+import { NgbModal } from "@ng-bootstrap/ng-bootstrap";
 
 @Component({
     selector: "app-demo-start-view",
@@ -12,9 +14,13 @@ import { isRoute } from "../../route";
     styleUrls: ["./demo-start-view.component.scss"],
 })
 export class DemoStartViewComponent implements OnInit {
+    @ViewChild("confirmExitContent", { static: false })
+    confirmExitContent: NgbModal;
     played: boolean = false;
     constructor(
         private gameSetupService: GameSetupService,
+        private rungViewerAppService: RungViewerAppService,
+        private modalService: NgbModal,
         private router: Router,
         private route: ActivatedRoute
     ) {}
@@ -38,6 +44,30 @@ export class DemoStartViewComponent implements OnInit {
     }
 
     back(): void {
+        if (this.rungViewerAppService.isCompleted()) {
+            this.exit();
+            return;
+        }
+        if (this.rungViewerAppService.isPlaying()) {
+            this.modalService.open(this.confirmExitContent, {
+                centered: true,
+            });
+            return;
+        }
         this.router.navigate(["/play"]);
+    }
+
+    exit(): void {
+        if (
+            this.rungViewerAppService.isPlaying() ||
+            this.rungViewerAppService.isCompleted()
+        ) {
+            this.gameSetupService.reset();
+        }
+        this.router.navigate(["/play"]);
+    }
+
+    completed(): void {
+        // alert("DALERT");
     }
 }

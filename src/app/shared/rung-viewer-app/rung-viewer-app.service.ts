@@ -20,7 +20,8 @@ export class RungViewerAppService {
     private rungLegData: RungLegData;
     private initialized: boolean = false;
     private starting: boolean = false;
-    private played: boolean = false;
+    private playing: boolean = false;
+    private completed: boolean = false;
     private error: HttpErrorResponseState;
 
     constructor(
@@ -53,7 +54,7 @@ export class RungViewerAppService {
         return of(undefined).pipe(
             finalize(() => {
                 this.setInitialize(true);
-                this.setPlayed(false);
+                this.setPlaying(false);
             })
         );
     }
@@ -74,7 +75,7 @@ export class RungViewerAppService {
                 }),
                 finalize(() => {
                     this.setInitialize(true);
-                    this.setPlayed(this.isCompleted() || this.isStarted());
+                    this.setPlaying(this.isCompleted() || this.isStarted());
                 })
             );
     }
@@ -134,9 +135,9 @@ export class RungViewerAppService {
         );
     }
 
-    isCompleted(): boolean {
+    /*     isCompleted(): boolean {
         return get(this.getRung(), "completed") == STATUS_TRUE;
-    }
+    } */
 
     play(rungId: number, params: PostProgressRung): Observable<Rung> {
         this.rungGeneratorService.play();
@@ -158,12 +159,20 @@ export class RungViewerAppService {
  */
     }
 
-    setPlayed(played: boolean): void {
-        this.played = played;
+    setPlaying(playing: boolean): void {
+        this.playing = playing;
     }
 
-    isPlayed(): boolean {
-        return this.played;
+    isPlaying(): boolean {
+        return this.playing;
+    }
+
+    setCompleted(completed: boolean): void {
+        this.completed = completed;
+    }
+
+    isCompleted(): boolean {
+        return this.completed;
     }
 
     getErrorStatus(): number {

@@ -1,6 +1,6 @@
 <nav class="navbar navbar-expand-lg bg-white py-0 px-2 fixed-top shadow-sm">
     <span class="navbar-brand mr-2" routerLink="/">
-        <i class="fas fa-border-none"></i>
+        <!-- <i class="fas fa-border-none"></i> -->
         LadderGame
     </span>
     <span (click)="toggle()" class="navbar-toggler p-0 border-0">
@@ -96,12 +96,12 @@
             -->
         </ul>
         <ng-template [ngIf]="isInitialized() && !hasIdentity()">
-            <span
+            <!--             <span
                 routerLink=""
                 (click)="openLogin()"
                 class="text-dark auth-link cursor-pointer my-2 my-sm-0 mr-2"
                 >Login</span
-            >
+            > -->
         </ng-template>
 
         <ng-template [ngIf]="isInitialized() && hasIdentity()">

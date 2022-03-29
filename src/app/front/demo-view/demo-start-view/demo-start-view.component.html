@@ -1,7 +1,28 @@
-<div class="h-100 d-flex justify-content-center align-items-center">
+<div class="h-100 d-flex justify-content-center align-items-center demo-start">
     <app-rung-viewer-app
         [legs]="getLegs()"
         [rungs]="getRungContainers()"
         (onBack)="back()"
+        (onCompleted)="completed()"
     ></app-rung-viewer-app>
 </div>
+
+<ng-template #confirmExitContent let-modal>
+    <div class="modal-header">
+        <h4 class="modal-title" id="modal-basic-title">Are you sure?</h4>
+        <i (click)="modal.dismiss('Cross click')" class="far fa-times"></i>
+    </div>
+    <div class="modal-bodypt-0 p-2">
+        <div class="mb-2 py-2 text-center">
+            Are you sure you want to exit the game?
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button (click)="exit(); modal.dismiss()" class="btn border px-3 mx-1">
+            Ok
+        </button>
+        <button (click)="modal.dismiss()" class="btn border mx-1">
+            Cancel
+        </button>
+    </div>
+</ng-template>

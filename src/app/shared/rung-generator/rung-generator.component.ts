@@ -1,5 +1,4 @@
 import { has, size, get, isUndefined } from "lodash-es";
-
 import {
     Component,
     Input,
@@ -7,6 +6,8 @@ import {
     OnDestroy,
     OnChanges,
     SimpleChanges,
+    EventEmitter,
+    Output,
 } from "@angular/core";
 import { RungCell, RungContainer, MODE_ON } from "./rung-util";
 import { Leg } from "./rung-util";
@@ -28,9 +29,13 @@ export class RungGeneratorComponent
     @Input() rungs: RungContainer[];
     @Input() showRung: boolean = true;
     @Input() showLegColor: boolean = true;
+    @Output() onCompleted: EventEmitter<undefined> =
+        new EventEmitter<undefined>();
     private totalLegs: number;
     private totalRungs: number;
     private currentList: RungContainer[];
+    private rungState: RungState;
+
     constructor(private rungGeneratorService: RungGeneratorService) {
         super();
     }
@@ -44,19 +49,27 @@ export class RungGeneratorComponent
             has(changes, "rungs") &&
             changes.rungs.currentValue !== changes.rungs.previousValue
         ) {
-            console.log("REGENARTE", changes.rungs.currentValue);
+            // console.log("REGENARTE", changes.rungs.currentValue);
             this.initialize();
         }
     }
 
     ngOnDestroy() {
         this.destroySubscriptions();
+        // this.destroyTimer();
+    }
+
+    private destroyTimer(): void {
+        if (!this.rungState) {
+            return;
+        }
+        this.rungState.destroy();
     }
 
     private initialize(): void {
         this.totalLegs = size(this.getLegs());
         this.totalRungs = size(this.getTotalRungs());
-        console.log("BUILD RUNG CONTAINERS: ", this.getRungs());
+        // console.log("BUILD RUNG CONTAINERS: ", this.getRungs());
 
         // const s1 = new RungState(this.rungs);
         // s1.setColor("#ce26b4");
@@ -121,20 +134,64 @@ export class RungGeneratorComponent
     }
 
     private start(counter: number): void {
-        const rungState = new RungState(this.getRungs());
+        if (counter >= this.getTotalLegs()) {
+            this.onCompleted.emit(undefined);
+            return;
+        }
+        this.rungState = new RungState(this.getRungs());
         const legs = this.getLegs();
-        rungState.setColor(legs[counter].color || "#ce26b4");
-        rungState.go(counter);
-        rungState.onComplete(() => {
+        const color = this.getRandomColor();
+        this.rungState.setColor(legs[counter].color || color);
+        this.rungState.go(counter);
+        this.rungState.onComplete(() => {
             this.start(counter + 1);
-            console.log("DDD >>>>", rungState.getCurrentColumnIndex());
         });
+    }
+
+    private getRandomColor(): string {
+        const MIN_COLOR_LENGTH = 5;
+        // const color = Math.floor(Math.random() * 16777215).toString(16);
+
+        const letters = "0123456789ABCDEF";
+        let color = "#";
+        for (var i = 0; i < 6; i++) {
+            color += letters[Math.floor(Math.random() * 16)];
+        }
+
+        if (
+            [
+                "000000",
+                "333333",
+                "bb05ef",
+                "394f68",
+                "10061e",
+                "270307",
+                "982ae",
+                "56d14",
+                "ac4fe",
+                "6606f",
+                "daceb",
+                "c73d0",
+                "6fe749",
+                "29364e",
+                "1d0d36",
+                "5444c",
+                "d3170",
+                "95b4e",
+                "9acf5",
+            ].includes(color)
+        ) {
+            console.log("generate new color");
+            return this.getRandomColor();
+        }
+
+        return color;
     }
 
     private initializeSubscribers(): void {
         this.rungGeneratorService
             .getObservable(RungGeneratorService.EVENT_PLAY)
-            .pipe(takeUntil(this.destroyInterceptor$))
+            .pipe(takeUntil(this.getDestroyInterceptor()))
             .subscribe(() => {
                 this.onPlay();
             });

@@ -27,6 +27,5 @@ export class AccountDetailViewComponent implements OnInit, OnDestroy {
 
     private initialize(): void {
         this.accountId = get(this.route.snapshot.params, "accountId");
-        console.log("SADASD", this.accountId);
     }
 }

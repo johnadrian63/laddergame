@@ -1,11 +1,14 @@
 <div
-    *ngIf="!isPlayed()"
+    *ngIf="!isPlaying() && !isCompleted()"
     class="play-overlay d-flex justify-content-center align-items-center"
 >
     <div class="play-overlay-bg"></div>
     <i (click)="play()" class="fas fa-play-circle btn-play"></i>
 </div>
-<div class="play-menu text-center d-flex justify-content-center flex-row">
+<div
+    [class.menu-prominent]="!isPlaying() && !isCompleted()"
+    class="play-menu text-center d-flex justify-content-center flex-row"
+>
     <span (click)="goBack()" class="go-back-button rounded-circle mr-2">
         <i class="fas fa-arrow-alt-circle-left"></i>
     </span>
@@ -24,9 +27,10 @@
 <div class="d-flex flex-column justify-contdent-center h-100 w-100 pt-3">
     <ng-template [ngIf]="isInitialized() && hasRungLegData()">
         <app-rung-generator
-            [showRung]="isPlayed()"
+            [showRung]="isPlaying() || isCompleted()"
             [legs]="getLegs()"
             [rungs]="getRungNodes()"
+            (onCompleted)="completed()"
         ></app-rung-generator>
     </ng-template>
 

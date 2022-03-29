@@ -40,13 +40,15 @@ export class RungViewerAppComponent implements OnInit, OnDestroy {
     @ViewChild("buyWallContent", { static: false })
     buyWallContent: NgbModal;
     tokenListViewerContent: NgbModal;
-    gameResultModal: NgbModal;
+    gameResultContent: NgbModal;
     @Input() rungId: number;
     @Input() hashKey: string;
     @Input() accountId: number;
     @Input() legs: Leg[] = [];
     @Input() rungs: RungContainer[];
     @Output() onBack = new EventEmitter();
+    @Output() onCompleted: EventEmitter<undefined> =
+        new EventEmitter<undefined>();
     private rungLegData: RungLegData;
     private showRung: boolean = true;
     private tokenListViewerModalRef: NgbModalRef;
@@ -67,7 +69,10 @@ export class RungViewerAppComponent implements OnInit, OnDestroy {
         this.initialize();
     }
 
-    ngOnDestroy() {}
+    ngOnDestroy() {
+        this.rungViewerAppService.setPlaying(false);
+        this.rungViewerAppService.setCompleted(false);
+    }
 
     private initialize(): void {
         if (this.legs && this.rungs) {
@@ -159,8 +164,8 @@ export class RungViewerAppComponent implements OnInit, OnDestroy {
         return !isUndefined(this.accountId);
     }
 
-    isPlayed(): boolean {
-        return this.rungViewerAppService.isPlayed();
+    isPlaying(): boolean {
+        return this.rungViewerAppService.isPlaying();
     }
 
     goBack(): void {
@@ -168,7 +173,8 @@ export class RungViewerAppComponent implements OnInit, OnDestroy {
     }
 
     openResult(): void {
-        this.modalService.open(this.gameResultModal);
+        this.modalService.open(this.gameResultContent);
+        alert(123123);
     }
 
     openTokenListViewer(): void {
@@ -196,6 +202,13 @@ export class RungViewerAppComponent implements OnInit, OnDestroy {
         return get(this.getCurrentToken(), "tokenId");
     }
 
+    completed(): void {
+        // this.openResult();
+        this.onCompleted.emit();
+        this.rungViewerAppService.setPlaying(false);
+        this.rungViewerAppService.setCompleted(true);
+    }
+
     onPlay(): void {
         /*         if (
             !this.contentTokenStateService.hasAvailableTokens() &&
@@ -214,7 +227,8 @@ export class RungViewerAppComponent implements OnInit, OnDestroy {
 
     play(): void {
         this.rungGeneratorService.play();
-        this.rungViewerAppService.setPlayed(true);
+        this.rungViewerAppService.setPlaying(true);
+        this.rungViewerAppService.setCompleted(false);
     }
     /*     play(): void {
         const params = {

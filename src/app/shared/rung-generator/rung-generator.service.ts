@@ -5,12 +5,14 @@ import { map } from "rxjs/operators";
 import { Leg, RungContainer, generateRungs } from "./rung-util";
 import { Emitter } from "../../core/emitter/emitter";
 
-@Injectable()
+@Injectable({
+    providedIn: "root",
+})
 export class RungGeneratorService {
     static readonly TOTAL_ROWS = 50;
     static readonly EVENT_PLAY = "eventOnPlay";
     private currentList: RungContainer[];
-    private emitter: Emitter = new Emitter(Emitter.TYPE_REPLAY);
+    private emitter: Emitter = new Emitter(Emitter.TYPE_EMITTER);
     constructor() {}
 
     getRungs(): RungContainer[] {

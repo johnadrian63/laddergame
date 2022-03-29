@@ -14,7 +14,6 @@ export class AuthenticationViewComponent {
     ) {}
 
     onAuthenticate(authenticated: boolean): void {
-        console.log("DEDEDE", authenticated);
         if (!authenticated) {
             return;
         }

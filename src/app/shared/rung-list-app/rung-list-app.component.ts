@@ -105,9 +105,7 @@ export class RungListAppComponent implements OnInit, OnDestroy {
         let params = pick(this.getCurrentParams(), ["search"]);
         this.rungListAppService
             .getListCount(this.getAccountId(), params)
-            .subscribe((count) => {
-                console.log("count: ", count);
-            });
+            .subscribe();
     }
 
     isPaginationVisible(): boolean {
@@ -221,7 +219,6 @@ export class RungListAppComponent implements OnInit, OnDestroy {
             centered: true,
             size: "sm",
         });
-        console.log("ring", this.currentRung);
     }
 
     confirmDelete(): void {
