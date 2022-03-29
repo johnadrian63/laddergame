@@ -6,6 +6,7 @@ const BrotliPlugin = require("brotli-webpack-plugin");
 const TerserPlugin = require("terser-webpack-plugin");
 const UglifyJsPlugin = require("uglifyjs-webpack-plugin");
 const HtmlWebpackPlugin = require("html-webpack-plugin");
+const { BaseHrefWebpackPlugin } = require("base-href-webpack-plugin");
 module.exports = merge(common, {
     mode: "production",
     entry: {
@@ -25,6 +26,9 @@ module.exports = merge(common, {
         // }),
         new HtmlWebpackPlugin({
             template: "./src/front.html",
+        }),
+        new BaseHrefWebpackPlugin({
+            baseHref: "/laddergame/",
         }),
     ],
     optimization: {
