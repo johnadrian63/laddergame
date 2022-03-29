@@ -1,16 +1,19 @@
 export {};
 const path = require("path");
-const common = require("./webpack.common");
+const common = require("../webpack.common");
 const merge = require("webpack-merge");
 const BrotliPlugin = require("brotli-webpack-plugin");
 const TerserPlugin = require("terser-webpack-plugin");
-const UglifyJsPlugin = require('uglifyjs-webpack-plugin');
-
-
+const UglifyJsPlugin = require("uglifyjs-webpack-plugin");
+const HtmlWebpackPlugin = require("html-webpack-plugin");
 module.exports = merge(common, {
     mode: "production",
+    entry: {
+        front: "./src/front.ts",
+    },
     output: {
-        path: path.resolve(__dirname, "../../../laddergame.johnsikstri.com/public_html"),
+        path: path.resolve(__dirname, "../../src/dist/front"),
+        publicPath: "/laddergame/",
     },
     devtool: "",
     plugins: [
@@ -20,11 +23,14 @@ module.exports = merge(common, {
         //     threshold: 10240,
         //     minRatio: 0.8
         // }),
+        new HtmlWebpackPlugin({
+            template: "./src/front.html",
+        }),
     ],
     optimization: {
         minimizer: [
             // new TerserPlugin(),
-            new UglifyJsPlugin()
+            new UglifyJsPlugin(),
         ],
-    }
+    },
 });
