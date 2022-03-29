@@ -22,21 +22,18 @@
                     <span>Play</span>
                 </span>
             </li> -->
-            <li class="nav-item">
-                <span
-                    class="nav-link"
-                    routerLink="/play"
-                    routerLinkActive="active"
-                >
+            <li class="nav-item px-2" routerLinkActive="active">
+                <span class="nav-link" routerLink="/play" (click)="toggle()">
                     <i class="far fa-play-circle mr-1"></i>
                     <span>Play</span>
                 </span>
             </li>
-            <li class="nav-item">
+            <li class="nav-item px-2" routerLinkActive="active">
                 <span
                     class="nav-link"
                     routerLink="/about"
                     routerLinkActive="active"
+                    (click)="toggle()"
                 >
                     <i class="far fa-question-circle mr-2"></i>
                     <span>How to play</span>
