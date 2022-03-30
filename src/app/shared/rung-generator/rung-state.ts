@@ -4,6 +4,7 @@ import { RungDirection } from "./rung-direction";
 import { Observable, interval, Subject, of } from "rxjs";
 import { map, takeUntil, flatMap } from "rxjs/operators";
 import { SubscriptionAbstract } from "../../core/subscription-abstract";
+import { isFunction } from "util";
 
 export class RungState extends SubscriptionAbstract {
     static readonly MOVE_INTERVAL = 50;
@@ -170,7 +171,9 @@ export class RungState extends SubscriptionAbstract {
 
     private determineDirection(): void {
         if (this.currentRowIndex === this.getTotalRows()) {
-            this.completeFunc();
+            if (isFunction(this.completeFunc)) {
+                this.completeFunc();
+            }
             // console.log("END GAME: ");
             return;
         }

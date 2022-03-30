@@ -10,16 +10,16 @@ import { Leg, RungContainer } from "../../../shared/rung-generator/rung-util";
 export class GameSetupRungComponent {
     constructor(private gameSetupService: GameSetupService) {}
 
-    getLegs(): Leg[] {
+    getLegs(): Leg[] | undefined {
         return this.gameSetupService.getLegs();
     }
 
-    getRungs(): RungContainer[] {
-        console.log(
-            "this.gameSetupService.getGeneratedRungs()",
-            this.gameSetupService.getGeneratedRungs()
+    getRungs(): RungContainer[] | undefined {
+        const DISPLAY_LIMIT = 10;
+        return this.gameSetupService.limitRungs(
+            this.gameSetupService.getGeneratedRungs(),
+            DISPLAY_LIMIT
         );
-        return this.gameSetupService.getGeneratedRungs();
     }
 
     hasRungs(): boolean {
