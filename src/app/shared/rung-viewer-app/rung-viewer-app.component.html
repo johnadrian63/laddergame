@@ -7,11 +7,19 @@
 </div>
 <div
     [class.menu-prominent]="!isPlaying() && !isCompleted()"
-    class="play-menu text-center d-flex justify-content-center flex-row"
+    [class.completed]="isCompleted() && hasAvailableLegs()"
+    class="play-menu text-center d-flex justify-content-center align-items-center flex-row"
 >
     <span (click)="goBack()" class="go-back-button rounded-circle mr-2">
         <i class="fas fa-arrow-alt-circle-left"></i>
     </span>
+    <button
+        *ngIf="isCompleted() && hasAvailableLegs()"
+        (click)="openResult()"
+        class="btn btn-sm mr-2 border bg-white"
+    >
+        Result
+    </button>
     <span
         *ngIf="false"
         class="icon-wrapper rounded-circle d-flex justify-content-center"
@@ -55,21 +63,39 @@
     <ng-container [ngTemplateOutlet]="loadingMessage"></ng-container>
 </div>
 
-<ng-template #gameResultContent>
-    <div class="modal-body bg-info pt-0 p-2">
-        <h4 class="text-center text-white">Game Results!</h4>
+<ng-template #gameResultContent let-modal>
+    <div class="modal-header">
+        <h4 class="modal-title" id="modal-basic-title">Game Results!</h4>
+        <i (click)="modal.dismiss('Cross click')" class="fas fa-times"></i>
+    </div>
+    <div class="modal-body pt-0 p-2">
         <ul class="list-group list-group-flush">
-            <li class="list-group-item">Cras justo odio</li>
-            <li class="list-group-item">Dapibus ac facilisis in</li>
-            <li class="list-group-item">Morbi leo risus</li>
-            <li class="list-group-item">Porta ac consectetur ac</li>
-            <li class="list-group-item">Vestibulum at eros</li>
+            <li
+                *ngFor="let leg of getLegs()"
+                class="list-group-item d-flex justify-content-between font-weight-bold result-list"
+            >
+                <span
+                    [ngStyle]="{ color: leg?.color }"
+                    class="col text-center"
+                    >{{ leg?.name || "N/A" }}</span
+                >
+                <span
+                    ><i
+                        [ngStyle]="{ color: leg?.color }"
+                        class="fas fa-arrow-right"
+                    ></i
+                ></span>
+                <span [ngStyle]="{ color: leg?.color }" class="col text-center">
+                    <app-ideogram-display
+                        [ideogramId]="leg?.finalIdeogramId"
+                    ></app-ideogram-display>
+                    {{ leg?.finalBet || "N/A" }}
+                </span>
+            </li>
         </ul>
     </div>
     <div class="modal-footer">
-        <button class="btn btn-info btn-sm" (click)="gameResultModal.close()">
-            Close
-        </button>
+        <button class="btn btn-sm border" (click)="modal.close()">Close</button>
     </div>
 </ng-template>
 

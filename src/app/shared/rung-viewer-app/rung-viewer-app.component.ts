@@ -26,7 +26,7 @@ import { Rung, RungLegData } from "../../model/types/rung";
 import { Token } from "../../model/types/token";
 import { STATUS_TRUE } from "../../model/types/flag";
 import { RungViewerAppService } from "./rung-viewer-app.service";
-import { finalize } from "rxjs/operators";
+import { filter, finalize } from "rxjs/operators";
 import { RungGeneratorService } from "./../rung-generator/rung-generator.service";
 
 @Component({
@@ -36,10 +36,10 @@ import { RungGeneratorService } from "./../rung-generator/rung-generator.service
 })
 export class RungViewerAppComponent implements OnInit, OnDestroy {
     @ViewChild("tokenListViewerContent", { static: false })
-    @ViewChild("gameResultContent", { static: false })
+    tokenListViewerContent: NgbModal;
     @ViewChild("buyWallContent", { static: false })
     buyWallContent: NgbModal;
-    tokenListViewerContent: NgbModal;
+    @ViewChild("gameResultContent", { static: false })
     gameResultContent: NgbModal;
     @Input() rungId: number;
     @Input() hashKey: string;
@@ -136,8 +136,18 @@ export class RungViewerAppComponent implements OnInit, OnDestroy {
         return this.rungViewerAppService.getRungNodes();
     }
 
-    getLegs(): Leg[] {
+    getLegs(): Leg[] | undefined {
         return this.rungViewerAppService.getLegs();
+    }
+
+    getFilteredLegs(): Leg[] | undefined {
+        return this.getLegs()?.filter((leg) => {
+            return leg?.name || leg?.bet;
+        });
+    }
+
+    hasAvailableLegs(): boolean {
+        return this.getFilteredLegs()?.length > 0;
     }
 
     isStarted(): boolean {
@@ -173,8 +183,9 @@ export class RungViewerAppComponent implements OnInit, OnDestroy {
     }
 
     openResult(): void {
-        this.modalService.open(this.gameResultContent);
-        alert(123123);
+        this.modalService.open(this.gameResultContent, {
+            centered: true,
+        });
     }
 
     openTokenListViewer(): void {
@@ -207,6 +218,9 @@ export class RungViewerAppComponent implements OnInit, OnDestroy {
         this.onCompleted.emit();
         this.rungViewerAppService.setPlaying(false);
         this.rungViewerAppService.setCompleted(true);
+        if (this.hasAvailableLegs()) {
+            this.openResult();
+        }
     }
 
     onPlay(): void {

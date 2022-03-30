@@ -135,15 +135,22 @@ export class RungGeneratorComponent
 
     private start(counter: number): void {
         if (counter >= this.getTotalLegs()) {
+            console.log("ASDASD", this.getLegs());
             this.onCompleted.emit(undefined);
             return;
         }
         this.rungState = new RungState(this.getRungs());
         const legs = this.getLegs();
-        const color = this.getRandomColor();
-        this.rungState.setColor(legs[counter].color || color);
+        if (!legs[counter]?.color) {
+            legs[counter].color = this.getRandomColor();
+        }
+        this.rungState.setColor(legs[counter]?.color);
         this.rungState.go(counter);
         this.rungState.onComplete(() => {
+            this.legs[counter].finalBet =
+                this.legs[this.rungState.getCurrentColumnIndex()]?.bet;
+            this.legs[counter].finalIdeogramId =
+                this.legs[this.rungState.getCurrentColumnIndex()]?.ideogramId;
             this.start(counter + 1);
         });
     }
@@ -179,6 +186,8 @@ export class RungGeneratorComponent
                 "d3170",
                 "95b4e",
                 "9acf5",
+                "262A3E",
+                "39253A",
             ].includes(color)
         ) {
             console.log("generate new color");

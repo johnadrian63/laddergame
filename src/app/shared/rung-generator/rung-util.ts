@@ -124,4 +124,6 @@ export class Leg {
     bet?: string = "";
     color?: string = "";
     ideogramId?: number;
+    finalBet?: string = "";
+    finalIdeogramId?: number;
 }

@@ -10,4 +10,10 @@
         #ffffff 100%
     );
     background-size: 42.43px 42.43px;
+    overflow-x: auto;
+}
+
+app-rung-viewer-app {
+    display: flex;
+    width: 100%;
 }

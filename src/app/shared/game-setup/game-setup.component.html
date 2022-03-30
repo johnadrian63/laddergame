@@ -1,4 +1,4 @@
-<div class="d-flex flex-column h-100">
+<div class="d-flex flex-column h-100 pb-5">
     <h4 class="mb-3 p-0">
         <span [ngClass]="{ 'd-none': !isStepLeg() }">1. Enter Legs:</span>
         <span [ngClass]="{ 'd-none': !isStepBet() }">2. Enter Bets:</span>
@@ -61,6 +61,7 @@
                     type="button"
                     class="btn btn-app px-3 rounded-0"
                     triggers="manual"
+                    placement="top-left"
                     #saveConfirmPopover="ngbPopover"
                     [ngbPopover]="proceedConfirmPopupContent"
                     [disabled]="isLoading()"

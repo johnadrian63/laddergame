@@ -6,6 +6,10 @@
     width: 2.4em;
     padding: 0em;
     z-index: 2;
+
+    &.completed {
+        left: 2.3em;
+    }
     .icon-wrapper {
         @include cursor-pointer();
         i {
@@ -70,4 +74,14 @@
         background-color: #000;
         opacity: 0.6;
     }
+}
+
+.result-list {
+    span {
+        word-break: break-word;
+    }
+}
+
+.fa-times {
+    cursor: pointer;
 }

@@ -9,26 +9,22 @@ import { BuyWallModule } from "../buy-wall/buy-wall.module";
 import { LoadingModule } from "../loading/loading.module";
 import { RungViewerAppComponent } from "./rung-viewer-app.component";
 import { RungViewerAppService } from "./rung-viewer-app.service";
+import { IdeogramPickerModule } from "../ideogram-picker/ideogram-picker.module";
 
 @NgModule({
-  imports: [
-      NgbModule,
-      FormsModule,
-      CommonModule,
-      RouterModule,
-      RungGeneratorModule,
-      LoadingModule,
-      TokenListViewerModule,
-      BuyWallModule,
-  ],
-  declarations: [
-      RungViewerAppComponent
-  ],
-  exports: [
-      RungViewerAppComponent
-  ],
-  providers: [
-      RungViewerAppService
-  ],
+    imports: [
+        NgbModule,
+        FormsModule,
+        CommonModule,
+        RouterModule,
+        RungGeneratorModule,
+        LoadingModule,
+        TokenListViewerModule,
+        BuyWallModule,
+        IdeogramPickerModule,
+    ],
+    declarations: [RungViewerAppComponent],
+    exports: [RungViewerAppComponent],
+    providers: [RungViewerAppService],
 })
 export class RungViewerAppModule {}
