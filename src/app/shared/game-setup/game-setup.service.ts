@@ -157,6 +157,12 @@ export class GameSetupService {
         return this.rungNodes;
     }
 
+    limitRungs(rungs: RungContainer[], limit: number): RungContainer[] {
+        return rungs?.map((rung) => {
+            return { ...rung, list: rung?.list?.slice(0, limit) };
+        });
+    }
+
     setRungNodes(rungNodes: RungContainer[]): void {
         this.rungNodes = rungNodes;
     }

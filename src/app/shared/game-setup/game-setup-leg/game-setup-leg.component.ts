@@ -14,7 +14,11 @@ export class GameSetupLegComponent implements OnInit {
     private currentName: string = "";
     constructor(private gameSetupService: GameSetupService) {
         this.gameSetupService.setDebugMode(false);
+    }
+
+    ngOnInit() {
         this.initialize();
+        this.initializeDefaultLegs();
     }
 
     private initialize(): void {}
@@ -82,9 +86,5 @@ export class GameSetupLegComponent implements OnInit {
 
     getDataToString(): string {
         return this.gameSetupService.getDataToString();
-    }
-
-    ngOnInit() {
-        this.initializeDefaultLegs();
     }
 }

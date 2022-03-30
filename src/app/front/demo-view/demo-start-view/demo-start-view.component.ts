@@ -7,6 +7,7 @@ import { ActivatedRoute, Router, NavigationEnd } from "@angular/router";
 import { isRoute } from "../../route";
 import { RungViewerAppService } from "../../../shared/rung-viewer-app/rung-viewer-app.service";
 import { NgbModal } from "@ng-bootstrap/ng-bootstrap";
+import { LocationStrategy } from "@angular/common";
 
 @Component({
     selector: "app-demo-start-view",
@@ -22,10 +23,17 @@ export class DemoStartViewComponent implements OnInit {
         private rungViewerAppService: RungViewerAppService,
         private modalService: NgbModal,
         private router: Router,
-        private route: ActivatedRoute
+        private route: ActivatedRoute,
+        private location: LocationStrategy
     ) {}
 
     ngOnInit(): void {
+        this.location.onPopState(() => {
+            // set isBackButtonClicked to true.
+            alert(12312312);
+            history.pushState(null, null, window.location.href);
+        });
+
         if (!this.hasLegs()) {
             this.router.navigate(["/play"]);
         }
