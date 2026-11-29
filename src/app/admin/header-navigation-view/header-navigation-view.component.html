@@ -1,0 +1,61 @@
+<nav class="navbar navbar-expand-md navbar-dark fixed-top bg-info py-0 px-2">
+    <a class="navbar-brand" href="#"><i class="fa fa-user" aria-hidden="true"></i> CMS LG</a>
+    <button class="navbar-toggler" type="button">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarCollapse">
+        <ng-template [ngIf]="hasIdentity()">
+            <ul class="navbar-nav mr-auto">
+                <li class="nav-item">
+                <a routerLink="/dashboard" 
+                    routerLinkActive="active" 
+                    class="nav-link">
+                    <i class="fas fa-home mr-1"></i>
+                    <span>Dashboard</span>
+                </a>
+                </li>
+                <li class="nav-item">
+                    <a routerLink="/account" 
+                        routerLinkActive="active" 
+                        class="nav-link">
+                        <i class="fas fa-users mr-1"></i>
+                        <span>Accounts</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a routerLink="/rung-generator" 
+                        routerLinkActive="active" 
+                        class="nav-link">
+                        <i class="fas fa-users mr-1"></i>
+                        <span>Rung Generator</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a routerLink="/products" 
+                        routerLinkActive="active" 
+                        class="nav-link">
+                        <i class="fas fa-users mr-1"></i>
+                        <span>Products</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a routerLink="/settings" 
+                        routerLinkActive="active" 
+                        class="nav-link">
+                        <i class="fas fa-cog mr-1"></i>
+                        <span>Settings</span>
+                    </a>
+                </li>
+            </ul>
+            <span class="mr-2 account-link text-white">
+                <i class="fas fa-user mr-2"></i><span>{{getFirstName()}}</span>
+            </span>
+            <span
+                routerLink="" (click)="logout()" 
+                class="text-white auth-link my-2 my-sm-0 mr-2">
+                <i class="fas fa-power-off mr-2"></i>
+                <span>Logout</span>
+            </span>
+        </ng-template>
+    </div>
+  </nav>

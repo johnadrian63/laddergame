@@ -1,0 +1,87 @@
+@import "../../../assets/scss/common/mixin.scss";
+.play-menu {
+    position: absolute;
+    left: 0.3em;
+    top: 0.7em;
+    width: 2.4em;
+    padding: 0em;
+    z-index: 2;
+
+    &.completed {
+        left: 2.3em;
+    }
+    .icon-wrapper {
+        @include cursor-pointer();
+        i {
+            font-size: 1.2em;
+        }
+    }
+
+    .play-wrapper {
+        @include elem-box-shadow();
+    }
+
+    .go-back-button {
+        @include cursor-pointer();
+        display: flex;
+        justify-content: center;
+        i {
+            font-size: 1.2em;
+        }
+    }
+
+    &.menu-prominent {
+        z-index: 99999;
+        .go-back-button {
+            color: #fff;
+        }
+    }
+}
+
+.play-note {
+    border: dashed 1px #ddd;
+    font-size: 0.8em;
+}
+
+.btn-play {
+    color: #505763;
+}
+
+.token-list-viewer-header {
+    @include elem-box-shadow();
+}
+
+.play-overlay {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 999;
+    width: 100%;
+    height: 100%;
+
+    .btn-play {
+        font-size: 6em;
+        color: #fff;
+        position: absolute;
+        z-index: 8;
+        cursor: pointer;
+    }
+
+    .play-overlay-bg {
+        position: absolute;
+        height: 100%;
+        width: 100%;
+        background-color: #000;
+        opacity: 0.6;
+    }
+}
+
+.result-list {
+    span {
+        word-break: break-word;
+    }
+}
+
+.fa-times {
+    cursor: pointer;
+}

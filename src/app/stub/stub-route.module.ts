@@ -1,15 +1,15 @@
 import { NgModule } from "@angular/core";
 import { RouterModule, Routes } from "@angular/router";
-import { StubComponent } from "./stub.component";
+import { ParticipantViewComponent } from "./participant-view.component";
 const routes: Routes = [
-  {
-    path: "",
-    component: StubComponent
-  }
+    {
+        path: "",
+        component: ParticipantViewComponent
+    }
 ];
 @NgModule({
-  imports: [
-    RouterModule.forChild(routes)
-  ],
+    imports: [
+        RouterModule.forChild(routes)
+    ],
 })
-export class StubRouteModule {}
+export class ParticipantViewRouteModule {}

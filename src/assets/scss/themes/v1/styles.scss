@@ -1,0 +1,18 @@
+@import "../../common/mixin.scss";
+
+.btn-app {
+    @include elem-box-shadow();
+    border: none;
+    outline: 0;
+    &:disabled {
+        cursor: default;
+        color: red;
+    }
+}
+
+
+
+.input-default {
+    @include elem-box-shadow();
+    border: 0;
+}

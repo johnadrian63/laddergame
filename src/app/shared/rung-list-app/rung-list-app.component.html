@@ -1,0 +1,131 @@
+<div class="d-flex flex-column h-100">
+    <h4 class="sticky-top bg-white mb-3"><i class="fas fa-table"></i> Game List</h4>
+    <div *ngIf="!isInitialized() || isLoadingGet()" class="loader-wrapper">
+        <div class="d-flex justify-content-center align-items-center w-100 h-100">
+            <app-loading [type]="'simple'" [size]="'sm'"></app-loading>
+        </div>
+    </div>
+    <ng-template [ngIf]="isInitialized() && getCurrentList()">
+        <nav class="navbar navbar-expand-lg navbar-light bg-light mb-2 p-1 border">      
+            <div class="d-flex flex-row justify-content-between w-100">
+                <div>
+                    <div class="input-group input-group-sm">
+                        <input type="text" 
+                            [(ngModel)]="search" 
+                            class="form-control rounded-0">
+                        <div class="input-group-append">
+                          <button (click)="doSearch()" 
+                            class="btn bg-white border rounded-0" 
+                            type="button">
+                            <i class="fas fa-search"></i>
+                          </button>
+                        </div>
+                      </div>
+                </div>
+                <div>
+                    <div ngbDropdown class="d-inline-block mr-1">
+                        <button class="btn btn-sm btn-app bg-white rounded-0" ngbDropdownToggle>Rows: {{getPageSize()}}</button>
+                        <div class="dropdown-menu rounded-0 py-0" ngbDropdownMenu>
+                            <ng-container *ngFor="let pageSizeCount of getPageSizes()">
+                                <span [class.active]="pageSizeCount == getPageSize()" (click)="selectPageSize(pageSizeCount)" class="dropdown-item cursor-pointer">{{ pageSizeCount }}</span>
+                            </ng-container>
+                          </div>
+                    </div>
+                    <button (click)="doReset()"
+                            class="btn btn-sm bg-white btn-app rounded-0" 
+                            type="button"><i class="fas fa-sync"></i></button>
+                </div>
+            </div>
+          </nav>
+
+
+        <!-- <div class="search-form">
+            <div class="input-group input-group-sm mb-3 rounded-0">
+                <input type="text" [(ngModel)]="search" class="form-control rounded-0">
+                <div class="input-group-append" ngbDropdown placement="bottom-right">
+                  <button (click)="doSearch()" type="button" class="btn btn-outline-secondary">Search</button>
+                  <button type="button" 
+                      class="btn btn-outline-secondary dropdown-toggle dropdown-toggle-split rounded-0" ngbDropdownToggle></button>
+                  <button (click)="doReset()" type="button" class="btn btn-outline-secondary"><i class="fas fa-times"></i></button>
+                  <div class="dropdown-menu rounded-0 py-0" ngbDropdownMenu>
+                    <h6 class="dropdown-header pt-2 pb-0">Items per page</h6>
+                    <div role="separator" class="dropdown-divider"></div>
+                    <ng-container *ngFor="let pageSizeCount of getPageSizes()">
+                        <span [class.active]="pageSizeCount == getPageSize()" (click)="selectPageSize(pageSizeCount)" class="dropdown-item cursor-pointer">{{ pageSizeCount }}</span>
+                    </ng-container>
+                  </div>
+                </div>
+            </div>
+        </div> -->
+        <div class="d-flex flex-column w-100 h-100">
+            <ng-container *ngFor="let item of getCurrentList(); let i = index">
+                <div class="row-item border-bottom-0 border-left-0 border-right-0 py-2 d-flex justify-content-between align-items-center" 
+                    [class.border-top-0]="i == 0">
+                    <div>
+                        <span class="row-num mr-2">{{ getItemNumber(i + 1) }}</span>
+                        <span routerLink="/play/view/{{item?.hashKey}}" class="item-description font-weight-bold">{{item?.description}}</span>
+                    </div>
+                    <div class="ml-auto mx-3">
+                        <app-game-status-badge [rung]="item"></app-game-status-badge>
+                    </div>
+                    <span (click)="openDelete(item)" class="cursor-pointer px-2 cta-link">
+                        <i class="fas fa-trash-alt"></i>
+                    </span>
+                    <span (click)="navigateDetail(item)" class="cursor-pointer px-2 cta-link">
+                        <i class="fas fa-pen-square"></i>
+                    </span>
+                    <span (click)="navigatePlay(item)" class="cursor-pointer px-2  cta-link">
+                        <i class="far fa-play-circle"></i>
+                    </span>
+                </div>
+            </ng-container>    
+        </div>
+        <ng-template [ngIf]="isPaginationVisible()">
+            <div class="d-flex justify-content-center">
+                <ngb-pagination 
+                    (pageChange)="pageChange($event)" 
+                    [collectionSize]="getCurrentCount()" 
+                    [(page)]="currentPage" 
+                    [pageSize]="getPageSize()"
+                    [size]="'sm'"></ngb-pagination>
+            </div>    
+        </ng-template>
+    </ng-template>
+    
+    <ng-template [ngIf]="isInitialized() && isErrorEmpty()">
+        <div class="d-flex flex-column justify-content-center align-items-center w-100 py-2 h-100">
+            <div class="d-flex justify-content-center flex-row">
+                <span class="mx-1">No records found.</span>
+                <a routerLink="/setup/new" class="mx-1">Create new game?</a>
+            </div>
+            <a routerLink="/play/list">Go back</a>
+        </div>
+    </ng-template> 
+    <ng-template [ngIf]="isInitialized() && isErrorUnvailable()">
+        <div class="d-flex flex-column justify-content-center align-items-center w-100 py-2 h-100">
+            <span class="d-block">Service unvailable at the moment. Please try again later</span>
+        </div>
+    </ng-template> 
+</div>
+    
+<ng-template #deleteConfirmModal let-modal>
+    <div class="modal-body py-4 position-relative">
+        <ng-template [ngIf]="isLoadingDelete()">
+            <div class="loading-overlay">
+                <div class="loading-overlay-bg"></div>
+                <div class="d-flex justify-content-center align-items-center w-100 h-100">
+                    <span class="spinner-border spinner-border-sm mr-2 md-spinner"></span>
+                </div>
+            </div>    
+        </ng-template>    
+        <div class="text-center mb-3">
+            Are you want to delete this?
+        </div>
+        <div class="text-center w-100">
+            <span (click)="confirmDelete()" 
+                class="btn btn-sm btn-app rounded-0 mx-1 px-3">Yes</span>
+            <span (click)="modal.dismiss('Cross click')"
+                 class="btn btn-sm btn-app rounded-0 mx-1 px-3">No</span>
+        </div>
+    </div>
+</ng-template>

@@ -1,0 +1,58 @@
+<div class="p-2">
+    <nav class="navbar navbar-expand-lg navbar-light bg-light mb-2 p-1 border">      
+        <div class="collapse navbar-collapse">
+            <form class="form-inline my-2 my-lg-0  mr-auto">
+                <input class="form-control mr-sm-2 rounded-0" type="search" placeholder="Search" aria-label="Search">
+                <button class="btn btn-sm btn-app my-2 my-sm-0 rounded-0" type="submit">Search</button>
+            </form>
+            <form class="form-inline">
+                <button (click)="openNewProduct()"
+                        class="btn btn-sm btn-app mr-2 rounded-0" 
+                        type="button">New Product</button>
+                <button class="btn btn-sm btn-app mr-2 rounded-0" 
+                        type="button">Refresh</button>
+              </form>
+        </div>
+      </nav>
+    <table class="table table-sm">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Product Category ID</th>
+            <th>Name</th>
+            <th>Description</th>
+            <th>Is Custom Quantity</th>
+            <th class="text-center">Active</th>
+            <th>Date Created</th>
+          </tr>
+        </thead>
+        <tbody>
+            <ng-container *ngFor="let product of getList()">
+                <tr>
+                    <th>{{product?.productId}}</th>
+                    <td>{{product?.productCategoryId}}</td>
+                    <td>{{product?.name}}</td>
+                    <td>{{product?.description}}</td>
+                    <td>{{product?.defaultQuantity}}</td>
+                    <td>{{product?.isCustomQuantity}}</td>
+                    <td class="text-center">
+                        <i *ngIf="account?.active == 1" 
+                            class="fas fa-check text-success"></i>
+                        <i *ngIf="account?.active == 0" 
+                            class="fas fa-times text-danger"></i>
+                    </td>
+                    <td>{{product?.dateCreated}}</td>
+                </tr>      
+            </ng-container>
+        </tbody>
+      </table>
+</div>
+
+<ng-template #newProductContent>
+    <div class="modal-header pt-3 pb-0 border-0">
+        <h5 class="mb-0 py-0">New Product</h5>
+    </div>    
+    <div class="modal-body px-4">
+        <app-product-form></app-product-form>
+    </div>
+</ng-template>

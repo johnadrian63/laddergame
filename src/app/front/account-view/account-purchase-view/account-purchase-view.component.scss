@@ -1,0 +1,14 @@
+@import "../../../../assets/scss/common/mixin.scss";
+
+.loading-wrapper {
+    z-index: 2;
+}
+
+.card {
+    @include elem-box-shadow(); 
+}
+
+.download-receipt {
+    @include cursor-pointer(); 
+    font-size: 0.9em;
+}

@@ -1,40 +1,43 @@
-import * as _ from "lodash";
-import { Component, Input, OnInit } from "@angular/core";
+import { get } from "lodash-es";
+import {
+    Component,
+    Input,
+    OnInit,
+    ChangeDetectionStrategy,
+} from "@angular/core";
 import { RungCell } from "../rung-util";
-
 
 @Component({
     selector: "app-rung-cell",
     templateUrl: "./rung-cell.component.html",
     styleUrls: [
-        "./rung-cell.component.scss"
-    ]
+        "./rung-cell.component.scss",
+        "./rung-cell-animation.component.scss",
+    ],
+    // changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class RungCellComponent implements OnInit {
     @Input() cell: RungCell;
     @Input() showLabel: boolean = false;
-    constructor() {
+    @Input() showRung: boolean = true;
+    constructor() {}
 
-    }
-
-    private initialize(): void {
-
-    }
+    private initialize(): void {}
 
     getCell(): RungCell {
         return this.cell;
     }
 
     isOn(): boolean {
-        return _.get(this.getCell(), "mode");
+        return get(this.getCell(), "mode") && this.isShowRung();
     }
 
     getRow(): number {
-        return _.get(this.getCell(), "row");
+        return get(this.getCell(), "row");
     }
 
     getColumn(): number {
-        return _.get(this.getCell(), "column");
+        return get(this.getCell(), "column");
     }
 
     getLeftWidth(): string {
@@ -46,11 +49,27 @@ export class RungCellComponent implements OnInit {
     }
 
     borderRightColor(): string {
-        return _.get(this.getCell(), "borderColorRight",  _.get(this.getCell(), "borderColorRightBottom"));
+        return get(
+            this.getCell(),
+            "borderColorRight",
+            get(this.getCell(), "borderColorRightBottom")
+        );
     }
 
     borderLeftColor(): string {
-        return _.get(this.getCell(), "borderColorLeft", _.get(this.getCell(), "borderColorLeftBottom"));
+        return get(
+            this.getCell(),
+            "borderColorLeft",
+            get(this.getCell(), "borderColorLeftBottom")
+        );
+    }
+
+    getLeftCounter(): number {
+        return get(this.getCell(), "leftCounter");
+    }
+
+    getRightCounter(): number {
+        return get(this.getCell(), "rightCounter");
     }
 
     getLeftHeight(): string {
@@ -73,12 +92,11 @@ export class RungCellComponent implements OnInit {
         return this.showLabel;
     }
 
+    isShowRung(): boolean {
+        return this.showRung;
+    }
+
     ngOnInit() {
         this.initialize();
     }
 }
-
-
-
-
-

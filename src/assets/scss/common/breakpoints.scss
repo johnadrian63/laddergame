@@ -1,0 +1,43 @@
+$grid-breakpoints: (
+    xs: 0,
+    sm: 576px,
+    md: 768px,
+    lg: 992px,
+    xl: 1200px
+) !default;
+
+@mixin media-breakpoint-up($name, $breakpoints: $grid-breakpoints) {
+    $breakpoint: map-get($breakpoints, $name);
+    @if $breakpoint {
+        @media (min-width: $breakpoint) {
+            @content;
+        }
+    } @else {
+        @content;
+    }
+}
+
+@mixin media-breakpoint-down($name, $breakpoints: $grid-breakpoints) {
+    $breakpoint: map-get($breakpoints, $name);
+    @if $breakpoint {
+        @media (max-width: $breakpoint) {
+            @content;
+        }
+    } @else {
+        @content;
+    }
+}
+
+@mixin media-breakpoint-between($lower, $upper, $breakpoints: $grid-breakpoints) {
+    $min: map-get($breakpoints, $lower);
+    $max: map-get($breakpoints, $upper);
+
+    @media (min-width: $min) and (max-width: $max) {
+        @content;
+    }
+
+}
+
+@function strip-units($number) {
+    @return $number / ($number * 0 + 1);
+}

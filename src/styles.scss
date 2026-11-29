@@ -8,17 +8,25 @@ app-root {
 
 html,
 body {
-  overflow-x: hidden; /* Prevent scroll on narrow devices */
+  color: #505763;
+  margin: 0;
 }
 
 body {
-    padding-top: 2.5em;
+    min-height:100vh;
 }
 
 .cursor-pointer {
     cursor: pointer;
 }
 
+.modal-content {
+  border-radius: 0;
+}
+
+main {
+  padding-top: 2.5em;
+}
 
 @media (max-width: 991.98px) {
   .offcanvas-collapse {

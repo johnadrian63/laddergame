@@ -1,0 +1,125 @@
+<div>
+    <div *ngIf="hasAccountId()" class="input-group mb-3">
+        <input
+            type="text"
+            class="form-control rounded-0 input-default"
+            [(ngModel)]="description"
+            (keyup)="onKeyUp($event)"
+            [value]="getDescription()"
+            placeholder="Enter Description"
+        />
+    </div>
+
+    <div class="panel-wrap">
+        <div class="card mb-2 rounded-0 border-0 mx-1">
+            <div class="card-header bg-white px-2 p-1 rounded-0">
+                <span class="font-weight-bold">
+                    <i class="fas fa-table mr-2"></i>
+                    <span>Legs</span>
+                </span>
+            </div>
+            <div class="card-body p-3 rounded-0">
+                <div class="d-flex flex-column">
+                    <ng-container *ngFor="let leg of getList(); let i = index">
+                        <div
+                            class="border border-left-0 border-right-0 border-bottom-0 d-flex w-100 justify-content-between"
+                            [class.border-top-0]="i == 0"
+                        >
+                            <div>
+                                <i
+                                    class="fas fa-grip-lines-vertical mr-2 font-weight-bold"
+                                    [style.color]="leg?.color"
+                                ></i>
+                                <span>{{ leg?.name ? leg.name : "-" }}</span>
+                            </div>
+                        </div>
+                    </ng-container>
+                </div>
+            </div>
+        </div>
+        <div class="card mb-2 rounded-0 border-0 mx-1">
+            <div class="card-header bg-white px-2 p-1 rounded-0">
+                <span class="font-weight-bold">
+                    <i class="fas fa-table mr-2"></i>
+                    <span>Bets</span>
+                </span>
+            </div>
+            <div class="card-body p-3 rounded-0">
+                <div class="d-flex flex-column">
+                    <ng-container *ngFor="let leg of getList(); let i = index">
+                        <div
+                            class="border border-left-0 border-right-0 border-bottom-0 d-flex w-100 justify-content-between"
+                            [class.border-top-0]="i == 0"
+                        >
+                            <div>
+                                <app-ideogram-display
+                                    [ideogramId]="leg?.ideogramId"
+                                ></app-ideogram-display>
+                                <span>{{ leg?.bet ? leg.bet : "-" }}</span>
+                            </div>
+                            <div></div>
+                        </div>
+                    </ng-container>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- <div class="card mb-3 rounded-0 border-0">
+        <div class="card-header px-2 p-1 rounded-0">
+            <span>
+                <i class="fas fa-table mr-2"></i>
+                <span>Legs</span>
+            </span>
+        </div>
+        <div class="card-body p-3 rounded-0">
+            <div class="d-flex flex-column">
+                <ng-container  *ngFor="let leg of getList(); let i = index">
+                    <div class="border border-left-0 border-right-0 border-bottom-0 d-flex w-100 justify-content-between"
+                        [class.border-top-0]="i == 0">
+                        <div>
+                            <i class="fas fa-grip-lines-vertical mr-2 font-weight-bold" [style.color]="leg?.color"></i>
+                            <span>{{leg?.name ? leg.name : "-"}}</span>
+                        </div>
+                    </div>
+                </ng-container>
+            </div>
+        </div>
+    </div>
+    <div class="card mb-2 rounded-0 border-0">
+        <div class="card-header px-2 p-1 rounded-0">
+            <span>
+                <i class="fas fa-table mr-2"></i>
+                <span>Bets</span>
+            </span>
+        </div>
+        <div class="card-body p-3 rounded-0">
+            <div class="d-flex flex-column">
+                <ng-container  *ngFor="let leg of getList(); let i = index">
+                    <div class="border border-left-0 border-right-0 border-bottom-0 d-flex w-100 justify-content-between"
+                        [class.border-top-0]="i == 0">
+                        <div>
+                            <i class="fas fa-award mr-2 text-warning"></i>
+                            <span>{{leg?.bet ? leg.bet : "-"}}</span>
+                        </div>
+                        <div>
+
+                        </div>
+                    </div>
+                </ng-container>
+            </div>
+        </div>
+    </div> -->
+    <!-- <div class="form-check">
+        <input class="form-check-input" type="checkbox" value="" id="defaultCheck1">
+        <label class="form-check-label" for="defaultCheck1">
+            Display results immediately
+        </label>
+      </div>
+    <div class="form-check">
+        <input class="form-check-input" type="checkbox" value="" id="defaultCheck2">
+        <label class="form-check-label" for="defaultCheck2">
+            Display Emoji
+        </label>
+    </div> -->
+</div>

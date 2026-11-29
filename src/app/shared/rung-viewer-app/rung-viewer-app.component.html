@@ -1,0 +1,167 @@
+<div
+    *ngIf="!isPlaying() && !isCompleted()"
+    class="play-overlay d-flex justify-content-center align-items-center"
+>
+    <div class="play-overlay-bg"></div>
+    <i (click)="play()" class="fas fa-play-circle btn-play"></i>
+</div>
+<div
+    [class.menu-prominent]="!isPlaying() && !isCompleted()"
+    [class.completed]="isCompleted() && hasAvailableLegs()"
+    class="play-menu text-center d-flex justify-content-center align-items-center flex-row"
+>
+    <span (click)="goBack()" class="go-back-button rounded-circle mr-2">
+        <i class="fas fa-arrow-alt-circle-left"></i>
+    </span>
+    <button
+        *ngIf="isCompleted() && hasAvailableLegs()"
+        (click)="openResult()"
+        class="btn btn-sm mr-2 border bg-white"
+    >
+        Result
+    </button>
+    <span
+        *ngIf="false"
+        class="icon-wrapper rounded-circle d-flex justify-content-center"
+        [ngbPopover]="playMenuContent"
+        [popoverClass]="'play-menu-tooltip'"
+        placement="right"
+        container="body"
+    >
+        <i class="fa fa-ellipsis-v"></i>
+    </span>
+</div>
+
+<div class="d-flex flex-column justify-contdent-center h-100 w-100 pt-3">
+    <ng-template [ngIf]="isInitialized() && hasRungLegData()">
+        <app-rung-generator
+            [showRung]="isPlaying() || isCompleted()"
+            [legs]="getLegs()"
+            [rungs]="getRungNodes()"
+            (onCompleted)="completed()"
+        ></app-rung-generator>
+    </ng-template>
+
+    <ng-template [ngIf]="isInitialized() && isEmpty()">
+        <div
+            class="d-flex flex-column justify-content-center align-items-center w-100 h-100"
+        >
+            <span class="mr-2">This game is no longer available.</span>
+            <ng-template [ngIf]="hasAccountId()">
+                <a routerLink="/play/list">Go back</a>
+            </ng-template>
+        </div>
+    </ng-template>
+
+    <ng-template [ngIf]="isInitialized() && isUnvailable()">
+        <div
+            class="d-flex flex-column justify-content-center align-items-center w-100 h-100"
+        >
+            <span>Failed to generate data. Please try again later.</span>
+        </div>
+    </ng-template>
+    <ng-container [ngTemplateOutlet]="loadingMessage"></ng-container>
+</div>
+
+<ng-template #gameResultContent let-modal>
+    <div class="modal-header">
+        <h4 class="modal-title" id="modal-basic-title">Game Results!</h4>
+        <i (click)="modal.dismiss('Cross click')" class="fas fa-times"></i>
+    </div>
+    <div class="modal-body pt-0 p-2">
+        <ul class="list-group list-group-flush">
+            <li
+                *ngFor="let leg of getLegs()"
+                class="list-group-item d-flex justify-content-between font-weight-bold result-list"
+            >
+                <span
+                    [ngStyle]="{ color: leg?.color }"
+                    class="col text-center"
+                    >{{ leg?.name || "N/A" }}</span
+                >
+                <span
+                    ><i
+                        [ngStyle]="{ color: leg?.color }"
+                        class="fas fa-arrow-right"
+                    ></i
+                ></span>
+                <span [ngStyle]="{ color: leg?.color }" class="col text-center">
+                    <app-ideogram-display
+                        [ideogramId]="leg?.finalIdeogramId"
+                    ></app-ideogram-display>
+                    {{ leg?.finalBet || "N/A" }}
+                </span>
+            </li>
+        </ul>
+    </div>
+    <div class="modal-footer">
+        <button class="btn btn-sm border" (click)="modal.close()">Close</button>
+    </div>
+</ng-template>
+
+<ng-template #playMenuContent>
+    <div class="play-menu-content">
+        <span (click)="onPlay()" class="play-button rounded-circle p-2 mx-1">
+            <i class="fas fa-play"></i>
+        </span>
+        <ng-template [ngIf]="!isStarted()">
+            <span
+                routerLink="/setup/edit/{{ getHashKey() }}"
+                class="result-button rounded-circle p-2 mx-1"
+            >
+                <i class="fas fa-pen-square"></i>
+            </span>
+        </ng-template>
+        <ng-template [ngIf]="isCompleted()">
+            <span
+                (click)="openResult()"
+                class="result-button rounded-circle p-2 mx-1"
+            >
+                <i class="fas fa-table"></i>
+            </span>
+        </ng-template>
+    </div>
+</ng-template>
+
+<ng-template #tokenListViewerContent>
+    <div class="modal-header py-3 border-0 token-list-viewer-header">
+        <h5 class="mb-0 py-0">Select token you want to use:</h5>
+    </div>
+    <div class="modal-body px-1">
+        <div class="p-1 mb-2 mx-2 p-2 play-note">
+            <span class="font-weight-bold">Note:</span> Once you click the Play
+            button, you cannot not be able to edit this game anymore.
+        </div>
+        <app-token-list-viewer
+            [accountId]="getAccountId()"
+            [showSelector]="true"
+            (onSelect)="onSelectToken($event)"
+        ></app-token-list-viewer>
+    </div>
+    <div class="modal-footer d-flex justify-content-center">
+        <button (click)="play()" class="btn btn-app btn-play font-weight-bold">
+            <i class="fas fa-play"></i> Play
+        </button>
+    </div>
+</ng-template>
+
+<ng-template #buyWallContent>
+    <div class="modal-body pt-5 pb-4">
+        <app-buy-wall></app-buy-wall>
+    </div>
+</ng-template>
+
+<ng-template #loadingMessage>
+    <app-loading
+        *ngIf="!isInitialized()"
+        [text]="'Building ladder..'"
+        [type]="'overlay'"
+        [size]="'lg'"
+    ></app-loading>
+    <app-loading
+        *ngIf="isStarting()"
+        [text]="'Starting game..'"
+        [type]="'overlay'"
+        [size]="'lg'"
+    ></app-loading>
+</ng-template>

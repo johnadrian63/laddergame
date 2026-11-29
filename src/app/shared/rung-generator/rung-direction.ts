@@ -1,5 +1,3 @@
-import { RungContainer } from "./rung-util";
-
 export class RungDirection {
     private rungIndex: number;
     private currentColumnIndex = 0;
@@ -37,4 +35,3 @@ export class RungDirection {
         return this.rungIndex;
     }
 }
-

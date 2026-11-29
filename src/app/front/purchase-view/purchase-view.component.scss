@@ -1,0 +1,10 @@
+@import "../../../assets/scss/common/mixin.scss";
+
+.card {
+    @include elem-box-shadow();
+    border: 0;
+
+    &.active {
+        border: solid 3px #dc3545;
+    }
+}

@@ -1,0 +1,12 @@
+<div class="container">
+    <div class="row">
+        <div class="col-lg-4 offset-lg-4 py-3 col-sm-12">
+            <div classs="p-2">
+                <app-authentication-app
+                     [authType]="'login'" 
+                     [showCallToAction]="false"
+                     (onAuthenticate)="onAuthenticate($event)"></app-authentication-app>
+            </div>
+        </div>
+    </div>
+</div>

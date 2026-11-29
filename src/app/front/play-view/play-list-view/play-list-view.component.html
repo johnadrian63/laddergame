@@ -1,0 +1,10 @@
+<div class="container d-flex flex-column h-100">
+    <div class="row h-100">
+        <div class="col-lg-8 offset-lg-2 col-sm-12 py-3">
+            <app-rung-list-app
+                [accountId]="getAccountId()" 
+                (onNavigatePlay)="onNavigatePlay($event)"
+                (onNavigateDetail)="onNavigateDetail($event)"></app-rung-list-app>
+        </div>
+    </div>
+</div>

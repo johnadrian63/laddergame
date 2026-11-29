@@ -1,0 +1,17 @@
+import { Leg, RungContainer } from "../../shared/rung-generator/rung-util";
+export class Rung {
+    rungId: number;
+    accountId: number;
+    hashKey: string;
+    rungNodes: RungContainer[];
+    modified: number;
+    started: number;
+    completed: number;
+    dateCreated: string;
+    dateUpdated: string;
+}
+
+export class RungLegData {
+    rung?: Rung;
+    legs?: Leg[];
+}

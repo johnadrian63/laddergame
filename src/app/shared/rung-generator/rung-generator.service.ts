@@ -1,52 +1,65 @@
-import * as _ from "lodash";
+import { size } from "lodash-es";
 import { Injectable } from "@angular/core";
-import { Observable, of, from } from "rxjs";
+import { Observable, of, from, Subscription } from "rxjs";
 import { map } from "rxjs/operators";
-import { RungContainer, generateRungs } from "./rung-util";
-@Injectable()
+import { Leg, RungContainer, generateRungs } from "./rung-util";
+import { Emitter } from "../../core/emitter/emitter";
+
+@Injectable({
+    providedIn: "root",
+})
 export class RungGeneratorService {
-    static readonly TOTAL_ROWS = 20;
+    static readonly TOTAL_ROWS = 50;
+    static readonly EVENT_PLAY = "eventOnPlay";
     private currentList: RungContainer[];
-    private totalPlayers: number = 2;
-    constructor() {
-    }
+    private emitter: Emitter = new Emitter(Emitter.TYPE_EMITTER);
+    constructor() {}
 
     getRungs(): RungContainer[] {
         return this.currentList;
     }
 
-    getTotalPlayers(): number {
-        return this.totalPlayers;
-    }
-
-    generateRungs(totalPlayers: number, totalRows: number = RungGeneratorService.TOTAL_ROWS): Observable<RungContainer[]> {
-        this.totalPlayers = totalPlayers;
-        return of(generateRungs(this.getTotalPlayers(), totalRows))
-            .pipe(map((list) => {
+    generateRungs(
+        totalPlayers: number,
+        totalRows: number = RungGeneratorService.TOTAL_ROWS
+    ): Observable<RungContainer[]> {
+        return of(generateRungs(totalPlayers, totalRows)).pipe(
+            map((list) => {
                 this.currentList = list;
                 return list;
-            }));
+            })
+        );
     }
 
-    draw(): void {
-        this.generateRungs(this.getTotalPlayers()).subscribe();
+    draw(
+        legs: Leg[],
+        rows: number = RungGeneratorService.TOTAL_ROWS
+    ): Observable<RungContainer[]> {
+        const totalLegs = size(legs);
+        return this.generateRungs(totalLegs, rows);
     }
 
+    play(): void {
+        this.publish(RungGeneratorService.EVENT_PLAY);
+    }
+
+    getObservable(eventName: string): Observable<any> {
+        return this.emitter.getObservable(eventName);
+    }
+
+    publish(eventName: string, data?: any): void {
+        this.emitter.publish(eventName, data);
+    }
+
+    subscribe(
+        eventName: string,
+        successFn: (data?) => void,
+        errorFn?: (e?) => void
+    ): Subscription {
+        return this.emitter.subscribe(eventName, successFn, errorFn);
+    }
+
+    destroy(): void {
+        this.emitter.destroy();
+    }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

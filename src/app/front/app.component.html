@@ -1,0 +1,11 @@
+<app-header-navigation-view
+    [class.d-none]="!isHeaderVisible()"
+></app-header-navigation-view>
+<main role="main" [class.p-0]="!isHeaderVisible()">
+    <ng-template [ngIf]="isLoading()">
+        <div class="loading-wrapper">
+            <app-loading [type]="'overlay'" [size]="'lg'"></app-loading>
+        </div>
+    </ng-template>
+    <router-outlet></router-outlet>
+</main>
