@@ -1,39 +1,37 @@
 import {
     Component,
-    ElementRef,
     ViewChild,
     OnInit,
     OnDestroy,
 } from "@angular/core";
-import { RungGeneratorService } from "./../../../shared/rung-generator/rung-generator.service";
-import { GameSetupService } from "./../../../shared/game-setup/game-setup.service";
-import { Leg, RungContainer } from "../../../shared/rung-generator/rung-util";
-import { SubscriptionAbstract } from "../../../core/subscription-abstract";
-import { ActivatedRoute, Router } from "@angular/router";
-import { isRoute } from "../../route";
-import { RungViewerAppService } from "../../../shared/rung-viewer-app/rung-viewer-app.service";
+import { Router } from "@angular/router";
 import { NgbModal } from "@ng-bootstrap/ng-bootstrap";
 import { fromEvent } from "rxjs";
 import { takeUntil } from "rxjs/operators";
+
+import { SubscriptionAbstract } from "../../../core/subscription-abstract";
+import { Leg, RungContainer } from "../../../shared/rung-generator/rung-util";
+import { GameSetupService } from "./../../../shared/game-setup/game-setup.service";
+import { RungViewerAppService } from "../../../shared/rung-viewer-app/rung-viewer-app.service";
 
 @Component({
     selector: "app-demo-start-view",
     templateUrl: "./demo-start-view.component.html",
     styleUrls: ["./demo-start-view.component.scss"],
+    providers: [RungViewerAppService]
 })
 export class DemoStartViewComponent
     extends SubscriptionAbstract
-    implements OnInit, OnDestroy
-{
+    implements OnInit, OnDestroy {
     @ViewChild("confirmExitContent", { static: false })
-    confirmExitContent: NgbModal;
+    confirmExitContent!: NgbModal;
     played: boolean = false;
+
     constructor(
         private gameSetupService: GameSetupService,
         private rungViewerAppService: RungViewerAppService,
         private modalService: NgbModal,
-        private router: Router,
-        private route: ActivatedRoute
+        private router: Router
     ) {
         super();
     }
@@ -51,7 +49,8 @@ export class DemoStartViewComponent
     }
 
     private initializeSubscribers(): void {
-        history.pushState(null, null, location.href);
+        history.pushState(null, "", location.href);
+
         fromEvent(window, "popstate")
             .pipe(takeUntil(this.getDestroyInterceptor()))
             .subscribe(() => {
@@ -89,12 +88,14 @@ export class DemoStartViewComponent
             return;
         }
         if (this.isPlaying()) {
-            history.pushState(null, null, location.href);
+            history.pushState(null, "", location.href);
             this.modalService.open(this.confirmExitContent, {
                 centered: true,
             });
+
             return;
         }
+
         this.router.navigate(["/play"]);
     }
 
@@ -104,6 +105,4 @@ export class DemoStartViewComponent
         }
         this.router.navigate(["/play"]);
     }
-
-    completed(): void {}
 }

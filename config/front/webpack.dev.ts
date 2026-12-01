@@ -8,7 +8,7 @@ const HtmlWebpackPlugin = require("html-webpack-plugin");
 const { BaseHrefWebpackPlugin } = require("base-href-webpack-plugin");
 module.exports = merge(common, {
     mode: "development",
-    watch: false,
+    watch: true,
     entry: {
         front: "./src/front.ts",
     },
@@ -16,7 +16,7 @@ module.exports = merge(common, {
         port: 9000,
         compress: true,
         historyApiFallback: true,
-        liveReload: false,
+        liveReload: true,
     },
     plugins: [
         new HtmlWebpackPlugin({

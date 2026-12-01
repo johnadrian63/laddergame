@@ -1,10 +1,5 @@
 import { get } from "lodash-es";
-import {
-    Component,
-    Input,
-    OnInit,
-    ChangeDetectionStrategy,
-} from "@angular/core";
+import { Component, Input } from "@angular/core";
 import { RungCell } from "../rung-util";
 
 @Component({
@@ -13,16 +8,12 @@ import { RungCell } from "../rung-util";
     styleUrls: [
         "./rung-cell.component.scss",
         "./rung-cell-animation.component.scss",
-    ],
-    // changeDetection: ChangeDetectionStrategy.OnPush,
+    ]
 })
-export class RungCellComponent implements OnInit {
-    @Input() cell: RungCell;
+export class RungCellComponent {
+    @Input() cell!: RungCell;
     @Input() showLabel: boolean = false;
     @Input() showRung: boolean = true;
-    constructor() {}
-
-    private initialize(): void {}
 
     getCell(): RungCell {
         return this.cell;
@@ -81,11 +72,11 @@ export class RungCellComponent implements OnInit {
     }
 
     showLeft(): boolean {
-        return this.cell.leftBottom > 0;
+        return this.cell.leftBottom! > 0;
     }
 
     showRight(): boolean {
-        return this.cell.rightBottom > 0;
+        return this.cell.rightBottom! > 0;
     }
 
     isShowLabel(): boolean {
@@ -94,9 +85,5 @@ export class RungCellComponent implements OnInit {
 
     isShowRung(): boolean {
         return this.showRung;
-    }
-
-    ngOnInit() {
-        this.initialize();
     }
 }

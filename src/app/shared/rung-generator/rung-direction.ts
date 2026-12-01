@@ -1,5 +1,5 @@
 export class RungDirection {
-    private rungIndex: number;
+    private rungIndex!: number;
     private currentColumnIndex = 0;
     private currentRowIndex = 0;
 

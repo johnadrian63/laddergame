@@ -1,5 +1,6 @@
 import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
+
 import { LoadingComponent } from "./loading.component";
 
 @NgModule({
@@ -13,4 +14,4 @@ import { LoadingComponent } from "./loading.component";
         LoadingComponent
     ]
 })
-export class LoadingModule {}
+export class LoadingModule { }

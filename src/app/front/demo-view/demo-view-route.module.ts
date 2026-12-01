@@ -1,7 +1,8 @@
 import { NgModule } from "@angular/core";
 import { RouterModule, Routes } from "@angular/router";
-import { DemoStartViewComponent } from "./demo-start-view/demo-start-view.component";
+
 import { DemoViewComponent } from "./demo-view.component";
+import { DemoStartViewComponent } from "./demo-start-view/demo-start-view.component";
 
 const routes: Routes = [
     {
@@ -16,4 +17,4 @@ const routes: Routes = [
 @NgModule({
     imports: [RouterModule.forChild(routes)],
 })
-export class DemoViewRouteModule {}
+export class DemoViewRouteModule { }

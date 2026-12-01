@@ -1,20 +1,16 @@
 import { get } from "lodash-es";
 import { HttpErrorResponse } from "@angular/common/http";
 import {
-    OK,
-    BAD_GATEWAY,
-    GATEWAY_TIMEOUT,
-    HTTP_VERSION_NOT_SUPPORTED,
     INTERNAL_SERVER_ERROR,
-    BAD_REQUEST,
     FORBIDDEN,
     METHOD_NOT_ALLOWED,
     NOT_FOUND,
     UNAUTHORIZED,
 } from "http-status-codes";
 import { ErrorList } from "../../model/types/error-list";
+
 export class HttpErrorResponseState {
-    constructor(private error: HttpErrorResponse) {}
+    constructor(private error: HttpErrorResponse) { }
 
     getErrorInstance(): HttpErrorResponse {
         return this.error;

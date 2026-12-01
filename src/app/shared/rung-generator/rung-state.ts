@@ -1,8 +1,8 @@
 import { size, get, head, find, isUndefined } from "lodash-es";
-import { RungCell, MODE_ON, MODE_OFF, RungContainer } from "./rung-util";
+import { RungCell, MODE_ON, RungContainer } from "./rung-util";
 import { RungDirection } from "./rung-direction";
-import { Observable, interval, Subject, of } from "rxjs";
-import { map, takeUntil, flatMap } from "rxjs/operators";
+import { Observable, interval, of } from "rxjs";
+import { takeUntil, flatMap } from "rxjs/operators";
 import { SubscriptionAbstract } from "../../core/subscription-abstract";
 import { isFunction } from "util";
 
@@ -19,8 +19,8 @@ export class RungState extends SubscriptionAbstract {
     private currentColumnIndex = 0;
     private currentRowIndex = 0;
     private static columnNumber = 0;
-    private color: string;
-    private completeFunc: Function;
+    private color!: string;
+    private completeFunc!: Function;
 
     constructor(rungs: RungContainer[]) {
         super();
@@ -77,7 +77,7 @@ export class RungState extends SubscriptionAbstract {
         this.setColumnNumber();
         currentCell.borderColorRight = this.getColor();
         currentCell.leftCounter = this.getColumnNumber();
-        const currentObservable = Observable.create((observable) => {
+        const currentObservable = Observable.create((observable: any) => {
             const timeInterval = interval(RungState.MOVE_INTERVAL)
                 .pipe(takeUntil(this.getDestroyInterceptor()))
                 .subscribe(() => {
@@ -104,7 +104,7 @@ export class RungState extends SubscriptionAbstract {
         this.setColumnNumber();
         currentCell.borderColorLeft = this.getColor();
         currentCell.rightCounter = this.getColumnNumber();
-        const currentObservable = Observable.create((observable) => {
+        const currentObservable = Observable.create((observable: any) => {
             const timeInterval = interval(RungState.MOVE_INTERVAL)
                 .pipe(takeUntil(this.getDestroyInterceptor()))
                 .subscribe(() => {
@@ -128,7 +128,7 @@ export class RungState extends SubscriptionAbstract {
             return of(undefined);
         }
         currentCell.borderColorLeftBottom = this.getColor();
-        const currentObservable = Observable.create((observable) => {
+        const currentObservable = Observable.create((observable: any) => {
             const timeInterval = interval(20)
                 .pipe(takeUntil(this.getDestroyInterceptor()))
                 .subscribe(() => {
@@ -152,7 +152,7 @@ export class RungState extends SubscriptionAbstract {
             return of(undefined);
         }
         currentCell.borderColorRightBottom = this.getColor();
-        const currentObservable = Observable.create((observable) => {
+        const currentObservable = Observable.create((observable: any) => {
             const timeInterval = interval(20)
                 .pipe(takeUntil(this.getDestroyInterceptor()))
                 .subscribe(() => {
@@ -275,33 +275,34 @@ export class RungState extends SubscriptionAbstract {
 
     getCurrentCell(): RungCell | undefined {
         const currentColumns = this.getCurrentColumnsByIndex(
-            this.getCurrentColumnIndex()
+            this.getCurrentColumnIndex()!
         );
         return !isUndefined(currentColumns)
-            ? currentColumns[this.getCurrentRowIndex()]
+            ? currentColumns![this.getCurrentRowIndex()!]
             : undefined;
     }
 
     getLeftCell(): RungCell | undefined {
         const currentColumns = this.getCurrentColumnsByIndex(
-            this.getCurrentColumnIndex() - 1
+            this.getCurrentColumnIndex()! - 1
         );
         return !isUndefined(currentColumns)
-            ? currentColumns[this.getCurrentRowIndex()]
+            ? currentColumns![this.getCurrentRowIndex()!]
             : undefined;
     }
 
     getRightCell(): RungCell | undefined {
         const currentColumns = this.getCurrentColumnsByIndex(
-            this.getCurrentColumnIndex() + 1
+            this.getCurrentColumnIndex()! + 1
         );
         return !isUndefined(currentColumns)
-            ? currentColumns[this.getCurrentRowIndex()]
+            ? currentColumns![this.getCurrentRowIndex()!]
             : undefined;
     }
 
-    getCurrentColumnsByIndex(index: number): RungCell[] {
-        const currentColumns = this.getRungs()[index];
+    getCurrentColumnsByIndex(index: number): RungCell[] | undefined {
+        const currentColumns = this.getRungs()![index];
+
         return !isUndefined(currentColumns)
             ? get(currentColumns, "list")
             : undefined;

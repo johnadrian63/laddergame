@@ -1,7 +1,6 @@
 import { isUndefined } from "lodash-es";
 import {
     Component,
-    ElementRef,
     ViewChild,
     OnInit,
     OnDestroy,
@@ -9,10 +8,11 @@ import {
     Output,
     EventEmitter,
 } from "@angular/core";
+import { NgbPopover } from "@ng-bootstrap/ng-bootstrap";
+
+import { Rung } from "../../model/types/rung";
 import { GameSetupService } from "./game-setup.service";
 import { GameSetupStateService } from "./game-setup-state.service";
-import { Rung } from "../../model/types/rung";
-import { NgbPopover } from "@ng-bootstrap/ng-bootstrap";
 
 @Component({
     selector: "app-game-setup",
@@ -21,34 +21,27 @@ import { NgbPopover } from "@ng-bootstrap/ng-bootstrap";
 })
 export class GameSetupComponent implements OnInit, OnDestroy {
     @ViewChild("proceedConfirmPopover", { static: false })
-    proceedConfirmPopover: NgbPopover;
+    proceedConfirmPopover!: NgbPopover;
 
     @ViewChild("saveConfirmPopover", { static: false })
-    saveConfirmPopover: NgbPopover;
-    @Input() accountId: number;
-    @Input() hashKey: string;
+    saveConfirmPopover!: NgbPopover;
+    @Input() accountId!: number;
+    @Input() hashKey!: string;
     @Output() onSaved: EventEmitter<Rung> = new EventEmitter<Rung>();
+
     constructor(
         private gameSetupStateService: GameSetupStateService,
         private gameSetupService: GameSetupService
-    ) {}
+    ) { }
 
     ngOnInit() {
         this.gameSetupService.setDebugMode(false);
-        this.initializeByHashKey();
     }
 
     ngOnDestroy() {
         this.gameSetupStateService.gotoFirstStep();
         this.gameSetupService.setDescription(undefined);
         this.gameSetupService.setError(undefined);
-    }
-
-    private initializeByHashKey(): void {
-        if (!this.hasHashKey()) {
-            return;
-        }
-        this.gameSetupService.initializeByHashKey(this.getHashKey());
     }
 
     getTotalLegs(): number {
@@ -151,9 +144,11 @@ export class GameSetupComponent implements OnInit, OnDestroy {
 
     openSavePopover(): void {
         const popover = this.saveConfirmPopover;
+
         if (!popover) {
             return;
         }
+
         popover.open();
     }
 

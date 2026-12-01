@@ -1,10 +1,10 @@
 import { get } from "lodash-es";
 import { Injectable } from "@angular/core";
 import { HttpErrorResponse } from "@angular/common/http";
-import { Observable, of, from, throwError } from "rxjs";
+import { Observable, of, throwError } from "rxjs";
 import { map, finalize, catchError } from "rxjs/operators";
 import { INTERNAL_SERVER_ERROR } from "http-status-codes";
-import { ContentIdeogramModelService } from "../../model/content/content-ideogram-model.service";
+
 import { Ideogram } from "../../model/types/ideogram";
 
 const IDEOGRAM_LIST = [
@@ -124,15 +124,13 @@ const IDEOGRAM_LIST = [
 
 @Injectable()
 export class IdeogramPickerService {
-    private currentList: Ideogram[];
+    private currentList: Ideogram[] | undefined;
     private initialized: boolean = false;
-    private error: string;
+    private error: string | undefined;
     static readonly ERROR_EMPTY = "ERROR_EMPTY";
     static readonly ERROR_UNAVAILABLE = "ERROR_UNAVAILABLE";
-    private loadingDelete: boolean = false;
-    constructor(
-        private contentIdeogramModelService: ContentIdeogramModelService
-    ) {
+
+    constructor() {
         this.initialize();
     }
 
@@ -144,15 +142,18 @@ export class IdeogramPickerService {
 
     getList(): Observable<Ideogram[]> {
         this.error = undefined;
-        // return this.contentIdeogramModelService.getList({})
+
         return of(IDEOGRAM_LIST).pipe(
             catchError((error: HttpErrorResponse) => {
                 this.currentList = undefined;
+
                 this.setError(error);
+
                 return throwError(error);
             }),
             map((currentList: Ideogram[]) => {
                 this.currentList = currentList;
+
                 return currentList;
             }),
             finalize(() => {
@@ -165,7 +166,7 @@ export class IdeogramPickerService {
         return this.initialized;
     }
 
-    getCurrentList(): Ideogram[] {
+    getCurrentList(): Ideogram[] | undefined {
         return this.currentList;
     }
 

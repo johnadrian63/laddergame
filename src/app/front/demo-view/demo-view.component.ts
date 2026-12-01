@@ -1,32 +1,15 @@
-import { Component, ElementRef, ViewChild, OnInit } from "@angular/core";
-import { RungLegData } from "./../../model/types/rung";
-import { RungGeneratorService } from "./../../shared/rung-generator/rung-generator.service";
-import { GameSetupService } from "./../../shared/game-setup/game-setup.service";
-import { Leg, RungContainer } from "./../../shared/rung-generator/rung-util";
-import { ActivatedRoute, Router, NavigationEnd } from "@angular/router";
-import { isRoute } from "../route";
+import { Component } from "@angular/core";
+import { Router } from "@angular/router";
 
 @Component({
     selector: "app-demo-view",
     templateUrl: "./demo-view.component.html",
     styleUrls: ["./demo-view.component.scss"],
 })
-export class DemoViewComponent implements OnInit {
+export class DemoViewComponent {
     played: boolean = false;
-    constructor(
-        private gameSetupService: GameSetupService,
-        private router: Router,
-        private route: ActivatedRoute
-    ) {}
 
-    ngOnInit() {}
-
-    /*     onPlay(): void {
-        this.played = true;
-        setTimeout(() => {
-            this.played = true;
-        }, 2500);
-    } */
+    constructor(private router: Router) { }
 
     isPlayed(): boolean {
         return this.played;

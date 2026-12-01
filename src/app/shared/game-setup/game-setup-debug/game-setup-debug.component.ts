@@ -1,4 +1,5 @@
-import { Component, ElementRef, ViewChild } from "@angular/core";
+import { Component } from "@angular/core";
+
 import { GameSetupService } from "../game-setup.service";
 
 @Component({
@@ -9,8 +10,7 @@ import { GameSetupService } from "../game-setup.service";
     ]
 })
 export class GameSetupDebugComponent {
-    constructor(private gameSetupService: GameSetupService) {
-    }
+    constructor(private gameSetupService: GameSetupService) { }
 
     getTotalLegs(): number {
         return this.gameSetupService.getTotalLegs();

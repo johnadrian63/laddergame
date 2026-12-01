@@ -1,8 +1,0 @@
-@import "../../../../assets/scss/common/mixin.scss";
-.loading-wrapper {
-    z-index: 2;
-}
-
-.modal-header {
-    @include  elem-box-shadow();
-}

@@ -1,13 +1,6 @@
 import { find } from "lodash-es";
-import {
-    Component,
-    Input,
-    OnInit,
-    OnChanges,
-    SimpleChanges,
-    Output,
-    EventEmitter,
-} from "@angular/core";
+import { Component, Input, } from "@angular/core";
+
 import { Ideogram } from "../../../model/types/ideogram";
 import { IdeogramPickerService } from "../ideogram-picker.service";
 
@@ -16,14 +9,10 @@ import { IdeogramPickerService } from "../ideogram-picker.service";
     templateUrl: "./ideogram-display.component.html",
     styleUrls: ["./ideogram-display.component.scss"],
 })
-export class IdeogramDisplayComponent implements OnInit, OnChanges {
-    @Input() ideogramId: number;
-    private ideogram: Ideogram;
-    constructor(private ideogramPickerService: IdeogramPickerService) {}
+export class IdeogramDisplayComponent {
+    @Input() ideogramId!: number;
 
-    ngOnInit() {}
-
-    ngOnChanges(changes: SimpleChanges) {}
+    constructor(private ideogramPickerService: IdeogramPickerService) { }
 
     getIdeogram(): Ideogram {
         return find(this.getList(), (ideogramItem: Ideogram) => {

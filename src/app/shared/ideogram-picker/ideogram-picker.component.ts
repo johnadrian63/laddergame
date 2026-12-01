@@ -9,12 +9,12 @@ import { IdeogramPickerService } from "./ideogram-picker.service";
     styleUrls: ["./ideogram-picker.component.scss"],
 })
 export class IdeogramPickerComponent {
-    @Input() ideogramId: number;
+    @Input() ideogramId!: number;
     @Output() ideogramIdChange = new EventEmitter<number>();
-    currentIdeogram: Ideogram;
-    constructor(private ideogramPickerService: IdeogramPickerService) {}
+    currentIdeogram!: Ideogram;
+    constructor(private ideogramPickerService: IdeogramPickerService) { }
 
-    getList(): Ideogram[] {
+    getList(): Ideogram[] | undefined {
         return this.ideogramPickerService.getCurrentList();
     }
 

@@ -1,4 +1,5 @@
 import { Injectable } from "@angular/core";
+
 @Injectable()
 export class GameSetupStateService {
     static readonly STEP_LEG: number = 0;
@@ -7,9 +8,6 @@ export class GameSetupStateService {
     static readonly STEP_PREVIEW_DETAILS: number = 3;
     private loading: boolean = false;
     private currentStep: number = GameSetupStateService.STEP_LEG;
-
-    constructor() {
-    }
 
     isStepLeg(): boolean {
         return this.currentStep === GameSetupStateService.STEP_LEG;

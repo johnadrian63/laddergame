@@ -20,4 +20,4 @@ import { RungCellComponent } from "./rung-cell.component";
         RungCellComponent
     ]
 })
-export class RungCellModule {}
+export class RungCellModule { }

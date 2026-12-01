@@ -1,9 +1,0 @@
-@import "../../../assets/scss/common/mixin.scss";
-
-.token-count {
-    padding: 0.1em 0.3em;
-}
-
-.custom-control-label {
-    @include cursor-pointer();
-}

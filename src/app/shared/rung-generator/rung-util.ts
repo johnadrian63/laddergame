@@ -62,7 +62,7 @@ export const generateRungs = (
                     return rungCell;
                 }
 
-                if (acc[colKey - 1].list[rowKey].mode === MODE_ON) {
+                if (acc[colKey - 1].list![rowKey].mode === MODE_ON) {
                     rungCell.mode = MODE_OFF;
                     return rungCell;
                 }
@@ -70,9 +70,11 @@ export const generateRungs = (
                 if (offStateCounter === RUNG_THRESHOLD) {
                     offStateCounter = COUNTER_RESET_VALUE;
                     rungCell.mode = MODE_ON;
+
                     return rungCell;
                 }
                 rungCell.mode = mode;
+
                 return rungCell;
             });
 

@@ -1,16 +1,18 @@
-import { Component, ElementRef, Input, ViewChild } from "@angular/core";
+import { Component, Input } from "@angular/core";
 import { isUndefined } from "lodash-es";
-import { GameSetupService } from "../game-setup.service";
+
 import { Leg } from "../../rung-generator/rung-util";
+import { GameSetupService } from "../game-setup.service";
+
 @Component({
     selector: "app-game-setup-preview-details",
     templateUrl: "./game-setup-preview-details.component.html",
     styleUrls: ["./game-setup-preview-details.component.scss"],
 })
 export class GameSetupPreviewDetailsComponent {
-    @Input() accountId: number;
+    @Input() accountId!: number;
     description: string = "";
-    constructor(private gameSetupService: GameSetupService) {}
+    constructor(private gameSetupService: GameSetupService) { }
 
     getAccountId(): number | undefined {
         return this.accountId;

@@ -5,11 +5,14 @@ export class Emitter {
     static readonly TYPE_EMITTER = "emitter";
     static readonly TYPE_REPLAY = "replay";
     static readonly TYPE_BEHAVIOR = "behavior";
+
     protected observables: Dictionary<Subject<any>> = {};
+
     constructor(
         private type = Emitter.TYPE_EMITTER,
         private replayLength = 1
-    ) {}
+    ) { }
+
     publish(eventName: string, data: any): void {
         this.getObservable(eventName).next(data);
     }
@@ -20,8 +23,8 @@ export class Emitter {
 
     subscribe(
         eventName: string,
-        successFunction: (data?) => void,
-        errorFunction: (error?) => void
+        successFunction: (data: any) => void,
+        errorFunction: (error: any) => void
     ): Subscription {
         return this.getObservable(eventName).subscribe(
             (data) => {
@@ -53,9 +56,10 @@ export class Emitter {
     }
 
     destroy(): void {
-        map(this.observables, (observable) => {
+        map(this.observables, (observable: any) => {
             observable.unsubscribe();
         });
+
         this.observables = {};
     }
 }
